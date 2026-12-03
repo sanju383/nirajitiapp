@@ -15,12 +15,20 @@
     <meta property="og:url" content="https://sanju383.github.io/nirajitiapp/">
     <meta property="og:image" content="https://sanju383.github.io/nirajitiapp/logo.png">
     <link rel="icon" type="image/png" href="logo.png">
+    <!-- Google Fonts: Poppins + Plus Jakarta Sans + Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                        heading: ['"Poppins"', '"Noto Sans Devanagari"', 'sans-serif'],
+                    },
                     colors: {
                         primary: '#f97316', // Orange 500
                         primaryDark: '#ea580c', // Orange 600
@@ -34,6 +42,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        }
         .fade-in { animation: fadeIn 1s ease-in-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
@@ -111,37 +127,228 @@
     <!-- Registration & College Info Section -->
     <section id="register" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-gray-900">App Me Register Kaise Karein?</h2>
-                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Registration aur College Info fill karna bahut aasan hai. Bina kisi jhanjhat ke turant apni padhai shuru karein.</p>
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">App Me Register Kaise Karein?</h2>
+                <p class="text-gray-600 text-base md:text-lg mt-3 max-w-2xl mx-auto">Registration Instructions &amp; Step-by-Step Guide (English &amp; हिंदी) — Bina kisi jhanjhat ke turant apna account banayein aur padhai shuru karein.</p>
                 <div class="h-1 w-20 bg-primary mx-auto mt-4 rounded"></div>
             </div>
 
-            <!-- Registration Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10 mb-16">
-                <div class="md:w-1/2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=Registration+Screen" alt="Registration Screen" class="rounded-2xl shadow-lg max-h-[450px]">
-                </div>
-                <div class="md:w-1/2 space-y-4">
-                    <div class="flex items-center gap-4 mb-2">
-                        <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-primary text-2xl font-bold">1</div>
-                        <h3 class="text-2xl font-bold text-gray-900">Registration Screen</h3>
+            <!-- Screen 1: Registration Instructions / पंजीकरण सूचना -->
+            <div class="mb-20 bg-gradient-to-br from-indigo-50/70 via-white to-orange-50/60 border border-indigo-100 rounded-3xl p-6 md:p-10 shadow-sm">
+                <div class="flex flex-col lg:flex-row items-start gap-10">
+                    <!-- Notice Details (English + Hindi) -->
+                    <div class="lg:w-7/12 space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 shrink-0 bg-indigo-700 text-white rounded-2xl flex items-center justify-center text-xl font-bold shadow">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <span class="inline-block text-xs md:text-sm font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full mb-2">Screen 1: Registration Instructions / पंजीकरण सूचना</span>
+                                <h3 class="text-2xl md:text-3xl font-bold text-gray-900">Important Notice Before Registration / पंजीकरण से पहले आवश्यक सूचना</h3>
+                                <p class="text-base text-gray-700 mt-2"><strong>English:</strong> Please read the instructions below carefully before starting the registration process.</p>
+                                <p class="text-base text-gray-700 mt-1"><strong>हिंदी:</strong> कृपया पंजीकरण प्रक्रिया शुरू करने से पहले नीचे दिए गए निर्देशों को ध्यानपूर्वक पढ़ें।</p>
+                            </div>
+                        </div>
+
+                        <!-- 1. Instructions for Students -->
+                        <div class="bg-white rounded-2xl p-5 md:p-6 border border-blue-100 shadow-sm space-y-3.5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-lg"><i class="fas fa-user-graduate"></i></span>
+                                <h4 class="text-xl font-bold text-blue-900">1. Instructions for Students / छात्रों के लिए निर्देश</h4>
+                            </div>
+                            <div class="bg-blue-50/70 rounded-xl p-4 text-base md:text-[17px] text-gray-800 leading-relaxed space-y-1.5">
+                                <p class="font-bold text-blue-900">English Guidelines:</p>
+                                <p>Please enter your <strong>Name, Father's Name, Trade, Roll Number</strong>, and all details <strong>EXACTLY</strong> as given in your college records. This ensures your chosen teacher can easily identify and verify your profile without any delay.</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-4 text-base md:text-[17px] text-gray-800 leading-relaxed space-y-2">
+                                <p class="font-bold text-blue-900">हिंदी निर्देश:</p>
+                                <p>• <strong>नाम, पिता का नाम और विवरण:</strong> आप अपना नाम, पिता का नाम, ट्रेड, रोल नंबर एवं अन्य विवरण ठीक वही भरें जो आपने अपने ITI / कॉलेज में दिए हैं।</p>
+                                <p>• <strong>शिक्षक सत्यापन (Teacher Verification):</strong> यह विवरण आपके द्वारा चुने गए शिक्षक (Teacher) के पास जाएगा, ताकि वे आपको आसानी से पहचान सकें और आपकी प्रोफाइल को बिना किसी परेशानी के वेरीफाई कर सकें।</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Instructions for Teachers & Staff -->
+                        <div class="bg-white rounded-2xl p-5 md:p-6 border border-emerald-100 shadow-sm space-y-3.5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg"><i class="fas fa-chalkboard-teacher"></i></span>
+                                <h4 class="text-xl font-bold text-emerald-900">2. Instructions for Teachers &amp; Staff / शिक्षकों एवं स्टाफ के लिए निर्देश</h4>
+                            </div>
+                            <div class="bg-emerald-50/70 rounded-xl p-4 text-base md:text-[17px] text-gray-800 leading-relaxed space-y-1.5">
+                                <p class="font-bold text-emerald-900">English Guidelines:</p>
+                                <p>Teachers and Instructors are requested to enter accurate <strong>official details, designation, and college name</strong> so your students can identify and select you without confusion.</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-4 text-base md:text-[17px] text-gray-800 leading-relaxed space-y-1.5">
+                                <p class="font-bold text-emerald-900">हिंदी निर्देश:</p>
+                                <p>• <strong>सही जानकारी दर्ज करें:</strong> शिक्षक / इंस्ट्रक्टर भी अपना सही नाम, पद (Designation) और कॉलेज का विवरण बिल्कुल सही दर्ज करें, ताकि आपके संस्थान के छात्र आपको आसानी से पहचान सकें और वेरीफिकेशन में कोई दिक्कत न हो।</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Important Note & Mandatory Checkboxes -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 md:p-5 text-base md:text-[17px] text-amber-950 leading-relaxed space-y-1.5">
+                            <p class="font-bold flex items-center gap-2 text-lg"><i class="fas fa-info-circle text-amber-600"></i> Important Note / महत्वपूर्ण सूचना</p>
+                            <p><strong>English:</strong> Details filled will be forwarded to your selected teacher/institute for approval.</p>
+                            <p><strong>हिंदी:</strong> आपके द्वारा भरा गया विवरण आपके चुने गए शिक्षक/संस्थान के पास सत्यापन हेतु भेजा जाएगा।</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 md:p-6 border border-gray-200 shadow-sm space-y-3.5 text-base md:text-[17px] text-gray-800 leading-relaxed">
+                            <h4 class="text-lg md:text-xl font-bold text-gray-900 flex items-center gap-2">
+                                <i class="fas fa-check-square text-indigo-700"></i> Terms &amp; Agreement / सहमति और शर्तें (2 Mandatory Checkboxes)
+                            </h4>
+                            <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
+                                <p class="font-bold text-gray-900">☑ 1. Terms &amp; Conditions / नियम एवं शर्तें</p>
+                                <p><strong>English:</strong> "I agree to the Terms &amp; Conditions and confirm that all details provided are correct." <em>(Includes accurate details, teacher/admin verification, no fake registration, and educational content rights.)</em></p>
+                                <p><strong>हिंदी:</strong> "मैं नियम एवं शर्तों (Terms &amp; Conditions) से सहमत हूँ और पुष्टि करता/करती हूँ कि दी गई सभी जानकारी कॉलेज रिकॉर्ड के अनुसार सही है।"</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 space-y-1.5">
+                                <p class="font-bold text-gray-900">☑ 2. Privacy Policy / गोपनीयता नीति</p>
+                                <p><strong>English:</strong> "I agree to the Privacy Policy and authorize sharing my profile details for verification." <em>(Includes data collection, sharing with your selected teacher for verification, data security, and editing via Edit Profile.)</em></p>
+                                <p><strong>हिंदी:</strong> "मैं गोपनीयता नीति (Privacy Policy) से सहमत हूँ और अपना विवरण सत्यापन हेतु चुने गए शिक्षक के साथ साझा करने की अनुमति देता/देती हूँ।"</p>
+                            </div>
+                            <p class="text-sm md:text-base text-indigo-700 font-semibold pt-1">
+                                <i class="fas fa-arrow-circle-right mr-1"></i> Both checkboxes must be ticked to enable the <strong>"आगे बढ़ें / Proceed to Register"</strong> button.
+                            </p>
+                        </div>
                     </div>
-                    <p class="text-gray-600 text-lg">App ko open karte hi aapko registration screen dikhegi. Yahan aapko apna naam, mobile number aur basic details dalni hain. Ek baar details submit karne ke baad aapka account secure tarike se ban jayega. Isme baar-baar login/logout karne ki jarurat nahi padegi.</p>
+
+                    <!-- Enhanced First Screen Screenshot -->
+                    <div class="lg:w-5/12 w-full flex flex-col items-center lg:sticky lg:top-24">
+                        <img src="register-notice-screen.png" alt="Niraj ITI App Registration Instructions Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                        <span class="mt-2 text-sm font-medium text-gray-500">First Screen: Registration Instructions / पंजीकरण सूचना</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- College Info Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10">
-                <div class="md:w-1/2 order-2 md:order-1 space-y-4 text-right md:text-left">
-                    <div class="flex items-center md:justify-start justify-end gap-4 mb-2">
-                        <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-primary text-2xl font-bold">2</div>
-                        <h3 class="text-2xl font-bold text-gray-900">College Info Screen</h3>
-                    </div>
-                    <p class="text-gray-600 text-lg">Registration ke baad aapko apni <strong>ITI College ki information</strong> fill karni hogi. Is screen me aap apna Trade (Electrician, Fitter, etc.), Session (Year), aur College ka naam select karenge. Isse app ka content aapke trade aur saal ke hisab se customize ho jayega.</p>
+            <!-- Screen 2: Registration Screen + Step-by-Step Guide (English First, Then Hindi) -->
+            <div class="flex flex-col lg:flex-row items-start gap-12 mb-16">
+                <!-- Enhanced Registration Screen Screenshot -->
+                <div class="lg:w-5/12 w-full flex flex-col items-center lg:sticky lg:top-24">
+                    <img src="register-screen.png" alt="Niraj ITI App Registration Screen" class="w-full max-w-[340px] object-contain hover:scale-[1.02] transition duration-300">
+                    <span class="mt-2 text-sm font-medium text-gray-500">Registration Screen (Photo, Basic Details, OTP &amp; Password)</span>
                 </div>
-                <div class="md:w-1/2 order-1 md:order-2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=College+Info+Screen" alt="College Info Screen" class="rounded-2xl shadow-lg max-h-[450px]">
+
+                <!-- Step-by-Step Registration Guide -->
+                <div class="lg:w-7/12 w-full space-y-8">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 shrink-0 bg-secondary rounded-full flex items-center justify-center text-primary text-2xl font-bold">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-gray-900">Registration Screen &amp; Step-by-Step Guide</h3>
+                            <p class="text-base text-gray-600 font-medium mt-0.5">First in English, followed by Hindi (पहले अंग्रेजी फिर हिंदी में पूरी प्रक्रिया)</p>
+                        </div>
+                    </div>
+
+                    <!-- English Step-by-Step Guide -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-7 space-y-5">
+                        <h4 class="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="px-3 py-1 text-xs md:text-sm font-bold uppercase bg-indigo-600 text-white rounded-full">English</span>
+                            How to Register — Step by Step
+                        </h4>
+                        <ol class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">1</span>
+                                <div><strong class="text-gray-900">Open App &amp; Accept Notice:</strong> Open Niraj ITI App and tap <em>Register</em> on the login screen. Read all details on the <strong class="text-gray-900">Registration Instructions</strong> screen, tick both checkboxes (<em>Terms &amp; Conditions</em> and <em>Privacy Policy</em>), and tap <strong class="text-gray-900">आगे बढ़ें / Proceed to Register</strong>.</div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">2</span>
+                                <div><strong class="text-gray-900">Upload Photo &amp; Basic Details (Step 1):</strong> Tap the <strong class="text-gray-900">Photo *</strong> circle to upload your clear profile photo. Enter your <strong class="text-gray-900">First Name</strong>, <strong class="text-gray-900">Last Name</strong>, and select your <strong class="text-gray-900">Gender</strong> (<em>Male</em> or <em>Female</em>).</div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">3</span>
+                                <div><strong class="text-gray-900">Verify Mobile Number &amp; Email ID:</strong> Enter your <strong class="text-gray-900">10-digit Phone Number</strong> and verify it with the <strong class="text-gray-900">4-digit OTP</strong>. Next, enter your <strong class="text-gray-900">Email ID</strong> and verify it using the <strong class="text-gray-900">5-character Email Verification Code</strong> (3 digits &amp; 2 letters).</div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">4</span>
+                                <div><strong class="text-gray-900">Date of Birth &amp; Password:</strong> Select your <strong class="text-gray-900">Date of Birth (DD/MM/YYYY)</strong> using the calendar icon, create a strong <strong class="text-gray-900">Set Password</strong> (minimum 6 characters), re-enter it in <strong class="text-gray-900">Confirm Password</strong>, and tap <strong class="text-gray-900">Continue</strong>.</div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">5</span>
+                                <div><strong class="text-gray-900">Select Category &amp; Fill College / Teacher Info (Step 2):</strong> Choose your category:
+                                    <ul class="list-disc ml-5 mt-2 space-y-2 text-[15px] md:text-base text-gray-700 leading-relaxed">
+                                        <li><strong class="text-gray-900">Present ITI Student:</strong> Enter Father's Name, State/UT, District (Zila), College Type (Government/Private), College Name, Trade Type (Engineering/Non-Engineering), Trade, Year (First/Second Year), Class Teacher, and Unit (Section).</li>
+                                        <li><strong class="text-gray-900">ITI Trade Class Teacher:</strong> Select State/UT, District, College Type, College Name, Trade Type, Trade, Units (Sections), and Year.</li>
+                                        <li><strong class="text-gray-900">Passout Ya Other:</strong> Select this option directly if you are a passout student or other learner.</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">6</span>
+                                <div><strong class="text-gray-900">Submit &amp; Teacher Verification:</strong> Tap <strong class="text-gray-900">Continue</strong> to save your profile. Your details will be sent to your chosen Class Teacher / Institute for verification, and you can immediately start learning on Niraj ITI App!</div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Hindi Step-by-Step Guide -->
+                    <div class="bg-orange-50/70 border border-orange-200 rounded-2xl p-6 md:p-7 space-y-5">
+                        <h4 class="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="px-3 py-1 text-xs md:text-sm font-bold bg-primary text-white rounded-full">हिंदी</span>
+                            रजिस्ट्रेशन कैसे करें — चरण-दर-चरण (Step by Step)
+                        </h4>
+                        <ol class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">1</span>
+                                <div><strong class="text-gray-900">ऐप खोलें और सूचना स्वीकार करें:</strong> Niraj ITI App खोलें और लॉगिन स्क्रीन पर <em>Register</em> पर टैप करें। सबसे पहले आने वाली <strong class="text-gray-900">Registration Instructions / पंजीकरण सूचना</strong> स्क्रीन के सभी निर्देश पढ़ें, दोनों बॉक्स (<em>Terms &amp; Conditions</em> और <em>Privacy Policy</em>) पर टिक (✓) करें और <strong class="text-gray-900">आगे बढ़ें / Proceed to Register</strong> बटन दबाएं।</div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">2</span>
+                                <div><strong class="text-gray-900">फोटो और बेसिक जानकारी भरें (Step 1):</strong> सबसे ऊपर गोल <strong class="text-gray-900">Photo *</strong> आइकन पर टैप करके अपनी स्पष्ट फोटो चुनें। इसके बाद अपना <strong class="text-gray-900">First Name (पहला नाम)</strong>, <strong class="text-gray-900">Last Name (अंतिम नाम)</strong> भरें और <strong class="text-gray-900">Gender</strong> (<em>Male / Female</em>) चुनें।</div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">3</span>
+                                <div><strong class="text-gray-900">मोबाइल नंबर और ईमेल वेरीफाई करें:</strong> अपना चालू <strong class="text-gray-900">10 अंकों का Phone Number</strong> डालें और <strong class="text-gray-900">4 अंकों के OTP</strong> से सत्यापित करें। फिर अपनी <strong class="text-gray-900">Email ID</strong> दर्ज करें और <strong class="text-gray-900">5 अक्षर/अंक वाले वेरिफिकेशन कोड</strong> (3 अंक और 2 अक्षर) से ईमेल सत्यापित करें।</div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">4</span>
+                                <div><strong class="text-gray-900">जन्मतिथि और पासवर्ड सेट करें:</strong> कैलेंडर आइकन से अपनी <strong class="text-gray-900">Date of Birth (DD/MM/YYYY)</strong> चुनें, कम से कम 6 अक्षरों का <strong class="text-gray-900">Set Password</strong> और <strong class="text-gray-900">Confirm Password</strong> भरें तथा <strong class="text-gray-900">Continue</strong> पर टैप करें।</div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">5</span>
+                                <div><strong class="text-gray-900">अपनी श्रेणी (Category) और कॉलेज / ट्रेड चुनें (Step 2):</strong> अपनी सही श्रेणी चुनें:
+                                    <ul class="list-disc ml-5 mt-2 space-y-2 text-[15px] md:text-base text-gray-700 leading-relaxed">
+                                        <li><strong class="text-gray-900">Present ITI Student (वर्तमान आईटीआई छात्र):</strong> Father's Name (पिता का नाम), राज्य (State/UT), जिला (District), College Type (Government/Private), College Name, Trade Type (Engineering/Non-Engineering), Trade, Year (First/Second Year), अपने Class Teacher और Unit (Section) चुनें।</li>
+                                        <li><strong class="text-gray-900">ITI Trade Class Teacher (आईटीआई शिक्षक):</strong> राज्य, जिला, College Type, College Name, Trade Type, Trade, अपने Units (सेक्शन) और Year चुनें।</li>
+                                        <li><strong class="text-gray-900">Passout Ya Other:</strong> यदि आप पासआउट छात्र या अन्य यूज़र हैं, तो यह विकल्प चुनें।</li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="flex gap-3.5">
+                                <span class="w-8 h-8 shrink-0 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-0.5">6</span>
+                                <div><strong class="text-gray-900">सबमिट करें और शिक्षक सत्यापन:</strong> अंत में <strong class="text-gray-900">Continue</strong> पर टैप करके विवरण सेव करें। आपकी प्रोफाइल सत्यापन के लिए आपके चुने गए शिक्षक/संस्थान के पास भेज दी जाएगी और आप तुरंत ऐप पर अपनी पढ़ाई शुरू कर सकते हैं!</div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 Overview Card: College & Category Info -->
+            <div class="bg-gradient-to-r from-secondary via-white to-secondary border border-orange-200 rounded-3xl p-6 md:p-8 shadow-sm">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-3 md:w-2/3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold">2</div>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900">College &amp; Profile Info (Step 2 Customization)</h3>
+                        </div>
+                        <p class="text-gray-800 text-base md:text-[17px] leading-relaxed">
+                            <strong>English:</strong> Selecting your exact ITI College, Trade, Year, Unit, and Class Teacher customizes your study content and routes your profile to the right teacher for verification. <em>(If your teacher is not listed, ask them to register first.)</em>
+                        </p>
+                        <p class="text-gray-800 text-base md:text-[17px] leading-relaxed">
+                            <strong>हिंदी:</strong> अपना सही ITI कॉलेज, ट्रेड, वर्ष, यूनिट और क्लास टीचर चुनने से ऐप का कंटेंट आपके ट्रेड के अनुसार सेट हो जाता है और आपकी प्रोफाइल सही शिक्षक के पास वेरीफिकेशन के लिए जाती है। <em>(यदि शिक्षक का नाम न दिखे, तो उनसे ऐप पर रजिस्टर करने को कहें।)</em>
+                        </p>
+                    </div>
+                    <div class="md:w-1/3 w-full grid grid-cols-1 gap-2.5 text-sm font-semibold">
+                        <div class="bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
+                            <i class="fas fa-user-graduate text-primary text-lg"></i>
+                            <span>Present ITI Student (10 Fields + Teacher Verification)</span>
+                        </div>
+                        <div class="bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
+                            <i class="fas fa-chalkboard-teacher text-indigo-600 text-lg"></i>
+                            <span>ITI Trade Class Teacher (College, Trade &amp; Multi-Units)</span>
+                        </div>
+                        <div class="bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
+                            <i class="fas fa-award text-emerald-600 text-lg"></i>
+                            <span>Passout Ya Other (Direct Access)</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -157,45 +364,484 @@
             </div>
 
             <!-- 1. Home / Dashboard Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10 mb-20">
-                <div class="md:w-1/2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=Dashboard+Screen" alt="Dashboard Screen" class="rounded-2xl shadow-xl max-h-[450px]">
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <div class="lg:w-5/12 w-full flex flex-col items-center">
+                    <img src="dashboard-screen.png" alt="Niraj ITI App Home Dashboard Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <span class="mt-2 text-sm font-medium text-gray-500">Home / Dashboard Screen</span>
                 </div>
-                <div class="md:w-1/2">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-home text-primary mr-2"></i> Home / Dashboard Screen</h3>
-                    <p class="text-gray-600 mb-4 leading-relaxed text-lg">
-                        Yeh app ka main screen hai jahan se aap sabhi features ko access kar sakte hain. Yahan par ek attractive aur modern UI diya gaya hai jisme Trades, Tests, News, aur Games ke liye alag-alag buttons aur banners show hote hain.
-                    </p>
+                <div class="lg:w-7/12 w-full space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-home"></i></span>
+                            <span>Home / Dashboard Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for Home Screen">
+                            <button type="button" id="home-btn-en" onclick="setHomeScreenLang('en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="home-btn-hi" onclick="setHomeScreenLang('hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="home-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            The <strong>Home / Dashboard Screen</strong> is your all-in-one control center inside <strong>Niraj ITI App</strong>. Designed with a clean, student-friendly layout, it gives you instant one-tap access to every learning tool right after opening the app:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Top Bar &amp; Greeting:</strong> Displays a personalized welcome (<em>Hello</em>), quick slide-out navigation menu (☰), and real-time <strong>Notifications</strong> bell.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>6 Quick-Access Feature Cards:</strong> Jump directly to <strong>Trade</strong>, <strong>CBT Test &amp; Quiz</strong>, <strong>DGT Update</strong>, <strong>Your Site</strong>, <strong>Social Link</strong>, and <strong>View Syllabus</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Play Games &amp; Learn Banner:</strong> A dedicated shortcut to fun educational ITI mini-games to refresh your mind while practicing concepts.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Recently Studied &amp; Attempted Tests:</strong> Resume your last chapters, notes, and mock tests right where you left off, plus view student ratings &amp; feedback.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>5-Tab Bottom Navigation:</strong> Effortlessly switch anytime between <strong>Chat</strong>, <strong>Home</strong>, <strong>Trade</strong>, <strong>Test</strong>, and <strong>H-News</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="home-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            <strong>होम / डैशबोर्ड स्क्रीन (Home / Dashboard Screen)</strong> पूरे <strong>Niraj ITI App</strong> का मुख्य केंद्र है। इसे बेहद आसान और आधुनिक डिज़ाइन के साथ बनाया गया है, ताकि ऐप खोलते ही आपको पढ़ाई से जुड़े सभी फीचर्स एक ही जगह पर मिल जाएं:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>टॉप बार और नोटिफिकेशन:</strong> सबसे ऊपर आपका नाम (<em>Hello</em>), साइड मेन्यू (☰) और तुरंत अलर्ट पाने के लिए <strong>Notification</strong> आइकन दिया गया है।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>6 प्रमुख फीचर कार्ड्स:</strong> एक टैप में सीधे <strong>Trade</strong>, <strong>CBT Test &amp; Quiz</strong>, <strong>DGT Update</strong>, <strong>Your Site</strong>, <strong>Social Link</strong> और <strong>View Syllabus</strong> खोलें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Play Games &amp; Learn बैनर:</strong> पढ़ाई के साथ-साथ मज़ेदार शैक्षणिक ITI गेम्स खेलने के लिए अलग शॉर्टकट बैनर दिया गया है।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Recently Studied और Attempted Tests:</strong> अपनी पिछली पढ़ी गई सामग्री और दिए गए मॉक टेस्ट को वहीं से दोबारा शुरू करें, साथ ही स्टूडेंट रिव्यू और फीडबैक भी देखें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>नीचे का नेविगेशन बार:</strong> ऐप में कहीं से भी तुरंत <strong>Chat</strong>, <strong>Home</strong>, <strong>Trade</strong>, <strong>Test</strong> और <strong>H-News</strong> सेक्शन में जाएं।</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
-            <!-- 2. Trades Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10 mb-20">
-                <div class="md:w-1/2 order-2 md:order-1">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-tools text-primary mr-2"></i> All Trades Screen</h3>
-                    <p class="text-gray-600 mb-4 leading-relaxed text-lg">
-                        Is screen par aapko sabhi ITI trades ki list milegi (jaise Electrician, Fitter, Welder, Copa). Apna trade select karte hi aapko uske chapter-wise theory, syllabus, aur important study guides ek hi jagah par mil jayenge.
-                    </p>
+            <!-- 2. Trade Screen -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <div class="lg:w-7/12 w-full order-2 lg:order-1 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-tools"></i></span>
+                            <span>Trade Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for Trade Screen">
+                            <button type="button" id="trade-btn-en" onclick="setScreenLang('trade', 'en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="trade-btn-hi" onclick="setScreenLang('trade', 'hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="trade-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            The <strong>Trade Screen</strong> is your complete subject-wise study hub customized for your selected ITI Trade (such as <em>Electrician, Fitter, Electronic Mechanic, COPA, Welder</em>, etc.). Everything you need for theory and practical exams is neatly organized here:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>1st Year / 2nd Year Switch:</strong> Easily switch between <strong>1st Year</strong> and <strong>2nd Year</strong> at the top to view year-specific study content.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>All 6 Core Subject Cards:</strong> Direct access to <strong>Trade Theory</strong>, <strong>W.C.S</strong> (Workshop Calculation &amp; Science), <strong>E.D</strong> (Engineering Drawing), <strong>E.S</strong> (Employability Skills), <strong>Practical</strong>, and <strong>Extra Material</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Chapter-Wise Photos, PDFs &amp; Videos:</strong> Open any subject to explore chapter-wise diagrams, HD notes, PDFs, and video lectures in one place.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Teacher &amp; Monitor Media Upload (+):</strong> Authorized teachers and class monitors can upload, edit, or organize Photos, PDFs, and Videos by Year, Semester, Subject, and Chapter.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Quick Access &amp; Social Links:</strong> Fast shortcuts at the bottom for saved resources, downloads, and important study channels.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="trade-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            <strong>ट्रेड स्क्रीन (Trade Screen)</strong> आपके चुने गए ITI ट्रेड (जैसे <em>Electrician, Fitter, Electronic Mechanic, COPA, Welder</em> आदि) के लिए विषय-वार पढ़ाई का पूरा केंद्र है। यहाँ थ्योरी और प्रैक्टिकल परीक्षा की पूरी सामग्री व्यवस्थित रूप से मिलती है:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>1st Year / 2nd Year चयन:</strong> ऊपर दिए गए बटन से आसानी से <strong>1st Year</strong> और <strong>2nd Year</strong> चुनें और अपने वर्ष के अनुसार विषय देखें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>सभी 6 मुख्य विषय कार्ड्स:</strong> एक टैप में <strong>Trade Theory</strong>, <strong>W.C.S</strong> (वर्कशॉप कैलकुलेशन), <strong>E.D</strong> (इंजीनियरिंग ड्राइंग), <strong>E.S</strong> (एम्प्लॉयबिलिटी स्किल्स), <strong>Practical</strong> और <strong>Extra Material</strong> खोलें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>चैप्टर-वाइज फोटो, PDF और वीडियो:</strong> किसी भी विषय को खोलकर हर अध्याय के डायग्राम, नोट्स, PDF और वीडियो लेक्चर एक साथ पढ़ें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>शिक्षक / मॉनिटर अपलोड (+) सुविधा:</strong> ऊपर दिए गए <strong>+</strong> बटन से शिक्षक व मॉनिटर Year, Semester, Subject और Chapter के अनुसार फोटो, PDF या वीडियो अपलोड व अपडेट कर सकते हैं।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Quick Access और Social Links:</strong> नीचे दिए गए शॉर्टकट्स से सेव सामग्री और ज़रूरी स्टडी लिंक्स तुरंत खोलें।</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="md:w-1/2 order-1 md:order-2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=Trades+Screen" alt="Trades Screen" class="rounded-2xl shadow-xl max-h-[450px]">
+                <div class="lg:w-5/12 w-full order-1 lg:order-2 flex flex-col items-center">
+                    <img src="trade-screen.png" alt="Niraj ITI App Trade Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <span class="mt-2 text-sm font-medium text-gray-500">Trade Screen (1st/2nd Year, Subjects &amp; Study Material)</span>
                 </div>
             </div>
 
-            <!-- 3. Test Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10 mb-20">
-                <div class="md:w-1/2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=Test+Screen" alt="Test Screen" class="rounded-2xl shadow-xl max-h-[450px]">
+            <!-- 3. W.C.S Subject Material Screen (Photo, Video, PDF, Link) -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <div class="lg:w-5/12 w-full flex flex-col items-center">
+                    <img src="wcs-material-screen.png" alt="Niraj ITI App W.C.S Subject Material Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <span class="mt-2 text-sm font-medium text-gray-500">W.C.S Subject Screen (All, Photo, Video, PDF &amp; Link)</span>
                 </div>
-                <div class="md:w-1/2">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-tasks text-primary mr-2"></i> Mock Test Screen</h3>
-                    <p class="text-gray-600 mb-4 leading-relaxed text-lg">
-                        NCVT/SCVT CBT exams ki taiyari ke liye yeh sabse important feature hai. Yahan aap time-based mock tests de sakte hain, previous year question papers solve kar sakte hain, aur test submit karne ke baad apna score aur sahi answers (Result) dekh sakte hain.
-                    </p>
+                <div class="lg:w-7/12 w-full space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-photo-video"></i></span>
+                            <span>W.C.S Subject Material Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for W.C.S Subject Screen">
+                            <button type="button" id="wcs-btn-en" onclick="setScreenLang('wcs', 'en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="wcs-btn-hi" onclick="setScreenLang('wcs', 'hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="wcs-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            When you open any subject such as <strong>W.C.S (Workshop Calculation &amp; Science)</strong> from the Trade Screen, all study resources appear cleanly organized in one feed with smart category tabs:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>All / Photo / Video / PDF / Link Tabs:</strong> Filter study material in a single tap—view everything together under <strong>All</strong>, or browse only <strong>HD Photos</strong>, <strong>Video Lectures</strong>, <strong>PDF Notes</strong>, or <strong>Important Links</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>In-App Viewer &amp; Player:</strong> Open circuit diagrams &amp; machine charts in full-screen zoom, read solved papers with the built-in PDF reader, watch practical video lectures, or open Bharat Skills portal links directly.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Star Favorites &amp; Quick Search (🔍):</strong> Bookmark important diagrams, PDFs, or videos with the star icon (⭐) and search any topic instantly.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>+ Add Material Button:</strong> Teachers and authorized monitors can upload new Photos, Videos, PDFs, or external Links directly into the subject by semester and chapter.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="wcs-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            ट्रेड स्क्रीन से जब आप <strong>W.C.S (Workshop Calculation &amp; Science)</strong> या कोई भी विषय खोलते हैं, तो उस विषय की पूरी स्टडी सामग्री अलग-अलग टैब्स के साथ एक ही जगह दिखाई देती है:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>All / Photo / Video / PDF / Link टैब्स:</strong> एक क्लिक में फ़िल्टर करें — <strong>All</strong> में सभी सामग्री देखें, या केवल <strong>Photo</strong> (डायग्राम), <strong>Video</strong> (प्रैक्टिकल लेक्चर), <strong>PDF</strong> (सॉल्व्ड पेपर व नोट्स) या <strong>Link</strong> (वेब पोर्टल) चुनें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>ऐप के अंदर ही देखें और पढ़ें:</strong> HD डायग्राम ज़ूम करके देखें, बिल्ट-इन PDF रीडर में पेपर पढ़ें, वीडियो प्लेयर में लेक्चर देखें और Bharat Skills जैसे ज़रूरी लिंक सीधे खोलें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>स्टार बुकमार्क (⭐) और सर्च (🔍):</strong> किसी भी ज़रूरी फोटो, वीडियो या PDF को स्टार लगाकर सेव करें और सर्च बार से तुरंत खोजें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>+ Add सुविधा:</strong> शिक्षक या मॉनिटर ऊपर दिए <strong>+ Add</strong> बटन से सेमेस्टर और चैप्टर के अनुसार नई Photo, Video, PDF या Link जोड़ सकते हैं।</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
-            <!-- 4. News Screen -->
+            <!-- 4. CBT Test & Mock Quiz Screen -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <div class="lg:w-7/12 w-full order-2 lg:order-1 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-tasks"></i></span>
+                            <span>CBT Test &amp; Mock Quiz Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for CBT Test Screen">
+                            <button type="button" id="cbt-btn-en" onclick="setScreenLang('cbt', 'en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="cbt-btn-hi" onclick="setScreenLang('cbt', 'hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="cbt-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            Built specifically for <strong>NCVT / SCVT CBT Exam preparation</strong>, the <strong>CBT Test &amp; Mock Quiz Screen</strong> gives students a real exam-like testing experience directly on their mobile phone:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>36 Engineering &amp; Non-Engineering Trades:</strong> Filter by <em>All</em>, <em>Engineering</em>, or <em>Non-Engineering</em>, or use instant search to find Electrician, Fitter, Electronic Mechanic, COPA, Welder, and more.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>NCVT CBT Exam Mode Sets:</strong> Practice structured quiz sets (20 Questions &bull; 20 Minutes each) arranged set-by-set for focused revision.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Live Countdown Timer &amp; MCQ Interface:</strong> Real-time exam countdown clock, progress bar (e.g., <em>Question 1 of 20</em>), clean <strong>A / B / C / D</strong> options, and <strong>Previous / Next</strong> navigation.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Instant Result &amp; Test History:</strong> Review your score, correct answers, and past CBT test performance anytime using the History button.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="cbt-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            <strong>NCVT / SCVT CBT परीक्षा</strong> की पक्की तैयारी के लिए बनाया गया <strong>CBT Test और Mock Quiz सेक्शन</strong> छात्रों को मोबाइल पर बिल्कुल असली कंप्यूटर-आधारित परीक्षा (CBT) जैसा अनुभव देता है:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>36 Engineering और Non-Engineering ट्रेड:</strong> Electrician, Fitter, Electronic Mechanic, COPA, Welder आदि सभी ट्रेड में से अपना ट्रेड चुनें या सर्च बार से तुरंत खोजें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>NCVT CBT Exam Mode सेट्स:</strong> हर ट्रेड के लिए अलग-अलग प्रैक्टिस सेट (20 प्रश्न &bull; 20 मिनट) दिए गए हैं ताकि आप आसानी से अभ्यास कर सकें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>लाइव टाइमर और MCQ स्क्रीन:</strong> परीक्षा के दौरान लाइव काउंटडाउन टाइमर, प्रश्न प्रगति (जैसे <em>Question 1 of 20</em>), साफ <strong>A / B / C / D</strong> विकल्प और <strong>Previous / Next</strong> बटन मिलते हैं।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>तुरंत रिज़ल्ट और Test History:</strong> टेस्ट सबमिट करते ही अपना स्कोर और सही उत्तर देखें, तथा History से अपने पुराने टेस्ट रिकॉर्ड कभी भी जांचें।</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="lg:w-5/12 w-full order-1 lg:order-2 flex flex-col items-center">
+                    <img id="cbt-preview-img" src="cbt-test-screen.png" alt="Niraj ITI App CBT Test Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <span id="cbt-preview-caption" class="mt-2 text-sm font-medium text-gray-500">Live CBT Test Exam Screen (Timer &amp; MCQs)</span>
+                    <!-- Interactive Screen Preview Switcher -->
+                    <div class="mt-3 inline-flex flex-wrap justify-center gap-1.5 bg-gray-100 p-1.5 rounded-full border border-gray-200">
+                        <button type="button" id="cbt-tab-live" onclick="setCbtPreview('live')" class="px-3.5 py-1 rounded-full text-xs font-bold transition bg-primary text-white shadow-sm">Live CBT Test</button>
+                        <button type="button" id="cbt-tab-trades" onclick="setCbtPreview('trades')" class="px-3.5 py-1 rounded-full text-xs font-bold transition text-gray-700 hover:text-primary">36 Trades</button>
+                        <button type="button" id="cbt-tab-sets" onclick="setCbtPreview('sets')" class="px-3.5 py-1 rounded-full text-xs font-bold transition text-gray-700 hover:text-primary">Quiz Sets</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Chat & Community Messages Screen -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <div class="lg:w-5/12 w-full flex flex-col items-center">
+                    <img src="chat-screen.png" alt="Niraj ITI App Chat Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <span class="mt-2 text-sm font-medium text-gray-500">Chat Screen (Messages, Trade Groups &amp; Mentors)</span>
+                </div>
+                <div class="lg:w-7/12 w-full space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-comments"></i></span>
+                            <span>Chat &amp; Community Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for Chat Screen">
+                            <button type="button" id="chat-btn-en" onclick="setScreenLang('chat', 'en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="chat-btn-hi" onclick="setScreenLang('chat', 'hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="chat-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            The built-in <strong>Chat &amp; Community Screen</strong> connects ITI students directly with their <strong>Class Teachers, Trade Mentors, and Batchmates</strong> so doubts are solved fast without leaving the app:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Personal &amp; Trade Group Chats:</strong> Switch smoothly between <strong>All</strong>, <strong>Unread</strong>, and <strong>Groups</strong> tabs to join trade discussions like <em>Electrician CBT Group</em>, <em>Workshop Practical Doubts</em>, and <em>NCVT Exam Prep</em>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Pinned Important Chats:</strong> Keep official channels like <strong>Niraj ITI Official</strong> and your active study groups pinned right at the top for quick updates.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Privacy &amp; Smart Controls:</strong> Includes <strong>Archived</strong> and <strong>Locked Chats</strong> folders, instant message search, filters, and custom chat settings.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Direct Teacher Mentorship:</strong> Message your verified trade instructor or mentor one-on-one for notes, practical tips, and exam guidance.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="chat-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            ऐप के अंदर दी गई <strong>चैट और कम्युनिटी स्क्रीन (Chat &amp; Community Screen)</strong> ITI छात्रों को सीधे उनके <strong>शिक्षकों (Teachers), ट्रेड मेंटर्स और सहपाठियों</strong> से जोड़ती है, ताकि पढ़ाई से जुड़े डाउट तुरंत हल हो सकें:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>पर्सनल और ट्रेड ग्रुप चैट्स:</strong> ऊपर दिए <strong>All</strong>, <strong>Unread</strong> और <strong>Groups</strong> टैब्स से <em>Electrician CBT Group</em>, <em>Workshop Practical Doubts</em> और <em>NCVT Exam Prep</em> जैसे ग्रुप्स में जुड़ें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Pinned Chats सुविधा:</strong> <strong>Niraj ITI Official</strong> और अपने ज़रूरी स्टडी ग्रुप्स को सबसे ऊपर पिन करके रखें ताकि कोई भी ज़रूरी अपडेट न छूटे।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>प्राइवेसी और स्मार्ट कंट्रोल्स:</strong> चैट्स को सुरक्षित रखने के लिए <strong>Archived</strong> और <strong>Locked Chats</strong> फ़ोल्डर, तेज़ सर्च बार और फ़िल्टर विकल्प मिलते हैं।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>शिक्षकों से सीधा मार्गदर्शन:</strong> अपने वेरिफाइड ट्रेड टीचर या मेंटर को सीधे मैसेज करके नोट्स, प्रैक्टिकल और परीक्षा से जुड़े सवाल पूछें।</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Your Site (Saved Sites & Web Portals) Screen -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <div class="lg:w-5/12 w-full flex flex-col items-center">
+                    <img src="view-site-screen.png" alt="Niraj ITI App View Saved Sites Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <span class="mt-2 text-sm font-medium text-gray-500">Your Site Screen (Official Portals &amp; Saved Links)</span>
+                </div>
+                <div class="lg:w-7/12 w-full space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-globe"></i></span>
+                            <span>Your Site (Saved Sites &amp; Portals) Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for Your Site Screen">
+                            <button type="button" id="site-btn-en" onclick="setScreenLang('site', 'en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="site-btn-hi" onclick="setScreenLang('site', 'hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="site-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            The <strong>Your Site (Saved Sites) Screen</strong> serves as a centralized web portal manager inside <strong>Niraj ITI App</strong>, placing all vital NCVT/SCVT official portals and your personal study bookmarks right at your fingertips:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Official Govt &amp; Exam Portals:</strong> One-tap direct access to <strong>NCVT MIS Portal</strong>, <strong>Apprenticeship India Portal</strong>, <strong>DGT Official Site</strong>, and <strong>NIMI Online Learning</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Custom Site Bookmarks &amp; Notes:</strong> Easily save your ITI college portals, exam result sites, or online study links along with your user credentials, emails, and custom notes.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Category Filtering &amp; Live Search:</strong> Quickly filter saved links by category (<em>Portals</em>, <em>Exams</em>, <em>Govt Sites</em>, <em>Study Material</em>) or find any saved URL instantly using the search bar.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>One-Tap In-App Open &amp; Copy URL:</strong> Launch external portals in your browser, copy URLs to clipboard with one click, or edit and manage saved entries anytime.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="site-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            ऐप की <strong>"Your Site" (Saved Sites) स्क्रीन</strong> ITI छात्रों के लिए एक संपूर्ण वेब पोर्टल मैनेजर है, जहाँ सभी जरूरी सरकारी पोर्टल्स और आपकी पसंद की वेबसाइट लिंक्स एक जगह सुरक्षित रहती हैं:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>ऑफिशियल सरकारी और परीक्षा पोर्टल्स:</strong> <strong>NCVT MIS Portal</strong>, <strong>Apprenticeship India</strong>, <strong>DGT पोर्टल</strong> और <strong>NIMI Learning Portal</strong> पर एक टैप में पहुँचें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>कस्टम वेबसाइट लिंक्स और नोट्स:</strong> अपने कॉलेज की वेबसाइट, एडमिट कार्ड / रिजल्ट पोर्टल और स्टडी लिंक्स को अपने यूजर आईडी, ईमेल और पर्सनल नोट्स के साथ सेव करें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>कैटेगरी फ़िल्टर और इंस्टेंट सर्च:</strong> अपनी सेव की हुई साइट्स को कैटेगरी वाइज फ़िल्टर करें (<em>Portals</em>, <em>Exams</em>, <em>Study Links</em>) और सर्च बार से तुरंत खोजें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>वन-टैप ओपन और कॉपी लिंक:</strong> ऐप से सीधे ब्राउज़र में वेबसाइट खोलें, 1-क्लिक में लिंक कॉपी करें या अपनी सुविधानुसार लिंक्स को एडिट/डिलीट करें।</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. News Screen -->
             <div class="flex flex-col md:flex-row items-center gap-10 mb-20">
                 <div class="md:w-1/2 order-2 md:order-1">
                     <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-newspaper text-primary mr-2"></i> News & Updates Screen</h3>
@@ -208,7 +854,7 @@
                 </div>
             </div>
 
-            <!-- 5. Extra Materials Screen -->
+            <!-- 8. Extra Materials Screen -->
             <div class="flex flex-col md:flex-row items-center gap-10 mb-20">
                 <div class="md:w-1/2 flex justify-center">
                     <img src="https://placehold.co/350x650/f97316/ffffff?text=Extra+Material+Screen" alt="Extra Materials Screen" class="rounded-2xl shadow-xl max-h-[450px]">
@@ -221,20 +867,7 @@
                 </div>
             </div>
 
-            <!-- 6. Your Site Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10 mb-20">
-                <div class="md:w-1/2 order-2 md:order-1">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-globe text-primary mr-2"></i> "Your Site" (Web Portal) Screen</h3>
-                    <p class="text-gray-600 mb-4 leading-relaxed text-lg">
-                        Yeh ek special screen hai jahan important external links aur websites (jaise NCVT MIS portal, apprenticeship portal) ek sath list kiye gaye hain. Aap app ke andar hi apni jarurat ki websites aur portals ko directly access kar sakte hain.
-                    </p>
-                </div>
-                <div class="md:w-1/2 order-1 md:order-2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=Your+Site+Screen" alt="Your Site Screen" class="rounded-2xl shadow-xl max-h-[450px]">
-                </div>
-            </div>
-
-            <!-- 7. Games Section -->
+            <!-- 9. Fun Learning Games Screen -->
             <div class="flex flex-col md:flex-row items-center gap-10">
                 <div class="md:w-1/2 flex justify-center">
                     <img src="https://placehold.co/350x650/f97316/ffffff?text=Games+Screen" alt="Games Screen" class="rounded-2xl shadow-xl max-h-[450px]">
@@ -1671,6 +2304,82 @@
                 window.loadNimiModule(manifest[0].id);
             }
         })();
+
+        // Language Toggle for App Showcase Screens (Default: English)
+        function setScreenLang(prefix, lang) {
+            const enBox = document.getElementById(prefix + '-desc-en');
+            const hiBox = document.getElementById(prefix + '-desc-hi');
+            const btnEn = document.getElementById(prefix + '-btn-en');
+            const btnHi = document.getElementById(prefix + '-btn-hi');
+            if (!enBox || !hiBox || !btnEn || !btnHi) return;
+
+            const activeClasses = ['bg-primary', 'text-white', 'shadow-sm'];
+            const inactiveClasses = ['text-gray-700', 'hover:text-primary'];
+
+            if (lang === 'hi') {
+                enBox.classList.add('hidden');
+                hiBox.classList.remove('hidden');
+                btnHi.classList.add(...activeClasses);
+                btnHi.classList.remove(...inactiveClasses);
+                btnEn.classList.remove(...activeClasses);
+                btnEn.classList.add(...inactiveClasses);
+            } else {
+                hiBox.classList.add('hidden');
+                enBox.classList.remove('hidden');
+                btnEn.classList.add(...activeClasses);
+                btnEn.classList.remove(...inactiveClasses);
+                btnHi.classList.remove(...activeClasses);
+                btnHi.classList.add(...inactiveClasses);
+            }
+        }
+
+        function setHomeScreenLang(lang) {
+            setScreenLang('home', lang);
+        }
+
+        // Preview Switcher for CBT Test Section
+        function setCbtPreview(mode) {
+            const img = document.getElementById('cbt-preview-img');
+            const cap = document.getElementById('cbt-preview-caption');
+            const tabs = {
+                live: {
+                    el: document.getElementById('cbt-tab-live'),
+                    src: 'cbt-test-screen.png',
+                    alt: 'Niraj ITI App Live CBT Test Screen',
+                    caption: 'Live CBT Test Exam Screen (Timer & MCQs)'
+                },
+                trades: {
+                    el: document.getElementById('cbt-tab-trades'),
+                    src: 'test-trades-screen.png',
+                    alt: 'Niraj ITI App 36 Trades Test Screen',
+                    caption: 'Test Tab: Select Trade (36 Engineering & Non-Engineering Trades)'
+                },
+                sets: {
+                    el: document.getElementById('cbt-tab-sets'),
+                    src: 'cbt-quiz-sets-screen.png',
+                    alt: 'Niraj ITI App NCVT CBT Quiz Sets Screen',
+                    caption: 'NCVT CBT Exam Mode: Select a Quiz Set'
+                }
+            };
+            const item = tabs[mode];
+            if (!img || !cap || !item) return;
+
+            img.src = item.src;
+            img.alt = item.alt;
+            cap.textContent = item.caption;
+
+            Object.keys(tabs).forEach(k => {
+                const btn = tabs[k].el;
+                if (!btn) return;
+                if (k === mode) {
+                    btn.classList.add('bg-primary', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-gray-700', 'hover:text-primary');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-gray-700', 'hover:text-primary');
+                }
+            });
+        }
     </script>
 </body>
 </html>
