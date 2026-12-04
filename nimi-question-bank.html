@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIMI Question Bank - Niraj ITI &amp; ITI Learning Platform</title>
+    <meta name="description" content="Niraj ITI App - Free ITI Electronic Mechanic NIMI Question Bank (1004 MCQs with Hindi &amp; Diagrams), Tata Excellent Basic Electronics 200 MCQs, Subjective Q&amp;A, Mock Tests &amp; Study Material.">
+    <meta name="keywords" content="Niraj ITI, Niraj ITI App, ITI Electronic Mechanic, NIMI Question Bank Hindi, Tata Excellent Basic Electronics MCQ, ITI Mock Test, Electronic Mechanic MCQ PDF">
+    <meta name="author" content="Niraj ITI App">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sanju383.github.io/nirajitiapp/">
+    <meta property="og:title" content="NIMI Question Bank - Niraj ITI &amp; Learning Platform">
+    <meta property="og:description" content="Free ITI Electronic Mechanic NIMI Question Bank (Sem 1-4, 38 Modules, 1004 MCQs), Tata Excellent Basic Electronics MCQs &amp; Subjective Notes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sanju383.github.io/nirajitiapp/">
+    <meta property="og:image" content="https://sanju383.github.io/nirajitiapp/logo.png">
+    <link rel="icon" type="image/png" href="logo.png">
+    <!-- Google Fonts: Poppins + Plus Jakarta Sans + Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                        heading: ['"Poppins"', '"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#f97316', // Orange 500
+                        primaryDark: '#ea580c', // Orange 600
+                        secondary: '#fff7ed', // Orange 50
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans selection:bg-primary selection:text-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-50 top-0 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-2 text-primary hover:text-primaryDark">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="pt-16">
+    <!-- NIMI Electronic Mechanic Official Question Bank (Module-Wise with Images) -->
+    <section id="nimi-bank" class="py-16 bg-gradient-to-b from-gray-50 to-orange-50/40 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-gray-900 text-orange-400 font-bold px-4 py-1.5 rounded-full text-sm mb-3">
+                    <i class="fas fa-book-open-reader mr-1"></i> Official NIMI Question Bank • 4 Semesters • 38 Modules • 1,004 MCQs + Diagrams
+                </span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Electronic Mechanic — Module-Wise Question Bank</h2>
+                <p class="text-gray-600 mt-3 max-w-3xl mx-auto">
+                    सभी सवाल एक साथ लोड नहीं किए गए हैं — नीचे से पहले अपना <strong>Semester</strong> और फिर एक-एक करके अपना <strong>Module</strong> चुनें (Module 1, Module 2, Module 3...). हर Module के साथ उसके आधिकारिक चित्र (Diagrams) भी शामिल हैं।
+                </p>
+                <div class="h-1 w-24 bg-primary mx-auto mt-4 rounded"></div>
+            </div>
+
+            <!-- Semester Switcher -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-6" id="nimi-sem-tabs"></div>
+
+            <!-- Module Selector Grid (for selected Semester) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="font-bold text-gray-900 text-base sm:text-lg flex items-center gap-2">
+                        <i class="fas fa-layer-group text-primary"></i>
+                        <span id="nimi-sem-heading">Semester 1 Modules</span>
+                    </h3>
+                    <span class="text-xs text-gray-500">किसी भी Module पर क्लिक करें</span>
+                </div>
+                <div id="nimi-module-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <!-- Active Module Banner & Controls -->
+            <div class="bg-white rounded-2xl shadow-md p-4 sm:p-5 mb-6 border border-orange-100">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4 pb-4 border-b border-gray-100">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1" id="nimi-active-badge">Semester 1 • Module 1</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900" id="nimi-active-title">Loading module...</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="navigateNimiModule(-1)" id="nimi-prev-top" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gray-200 text-gray-700 hover:bg-gray-100 transition disabled:opacity-40">
+                            <i class="fas fa-arrow-left mr-1"></i> Prev Module
+                        </button>
+                        <button onclick="navigateNimiModule(1)" id="nimi-next-top" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white hover:bg-primaryDark transition disabled:opacity-40">
+                            Next Module <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                    <div class="md:col-span-5 relative">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input id="nimi-search" type="text" aria-label="Module में सवाल खोजें" placeholder="इस Module में सवाल खोजें..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-primary text-sm">
+                    </div>
+                    <div class="md:col-span-7 flex flex-wrap gap-2 justify-start md:justify-end">
+                        <button id="nimi-img-filter-btn" onclick="toggleNimiImgFilter()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition">
+                            <i class="fas fa-image mr-1"></i> Only Diagram Questions
+                        </button>
+                        <button id="nimi-toggle-answers-btn" onclick="toggleNimiAllAnswers()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-primary text-primary bg-secondary hover:bg-orange-100 transition">
+                            <i class="fas fa-eye mr-1"></i> सभी उत्तर देखें
+                        </button>
+                        <button onclick="resetNimiModuleScore()" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-gray-200 text-gray-600 hover:bg-gray-100 transition" title="Reset Module Score">
+                            <i class="fas fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Module Score & Count -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-gray-100 text-xs sm:text-sm text-gray-600">
+                    <span id="nimi-count-label" class="font-medium">Loading...</span>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-green-50 text-green-700 px-3 py-1 rounded-full font-semibold border border-green-200">
+                            सही: <span id="nimi-score-correct">0</span>
+                        </span>
+                        <span class="bg-red-50 text-red-700 px-3 py-1 rounded-full font-semibold border border-red-200">
+                            गलत: <span id="nimi-score-wrong">0</span>
+                        </span>
+                        <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full font-semibold">
+                            Attempted: <span id="nimi-score-attempted">0</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Module Questions Grid -->
+            <div id="nimi-questions-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+            <!-- Bottom Module Next/Prev Navigation -->
+            <div class="mt-8 flex flex-wrap justify-between items-center gap-3 bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
+                <button onclick="navigateNimiModule(-1)" id="nimi-prev-bottom" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-gray-300 text-gray-700 hover:bg-gray-100 transition disabled:opacity-40">
+                    <i class="fas fa-arrow-left mr-2"></i> पिछला Module
+                </button>
+                <span id="nimi-bottom-indicator" class="text-sm font-semibold text-gray-600">Module 1 of 38</span>
+                <button onclick="navigateNimiModule(1)" id="nimi-next-bottom" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-primary text-white hover:bg-primaryDark transition disabled:opacity-40">
+                    अगला Module <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Zoom Lightbox Modal -->
+    <div id="nimi-img-modal" onclick="closeNimiImage()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full bg-white rounded-2xl p-3 sm:p-4 shadow-2xl" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeNimiImage()" aria-label="Close image preview" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-primary text-white font-bold shadow-lg hover:bg-primaryDark flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="nimi-modal-img" src="" alt="Question Diagram" class="w-full max-h-[80vh] object-contain mx-auto rounded-lg">
+            <p id="nimi-modal-caption" class="text-center text-xs sm:text-sm text-gray-600 mt-2 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- About -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="logo.png" alt="Niraj ITI Logo" class="w-10 h-10 rounded-full object-contain bg-white p-1">
+                    <span class="font-bold text-xl text-white">Niraj ITI App</span>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    ITI students ke liye sabse best platform jahan test, news, trade syllabus, games, aur extra materials sab ek jagah par uplabdh hai.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Important Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-primary transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Terms & Conditions</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Help & Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Contact Us</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope text-primary w-6"></i>
+                        <a href="mailto:nirajitiapp@gmail.com" class="hover:text-primary transition">nirajitiapp@gmail.com</a>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-headset text-primary w-6"></i>
+                        <span>24/7 Student Support</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
+            &copy; 2026-27 Niraj ITI App. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="nimi/data/manifest.js"></script>
+    <script>
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        (function () {
+            const nimiCache = {};
+            const nimiAnswers = {};
+            let activeSem = 1;
+            let activeModuleId = null;
+            let nimiShowAllAnswers = false;
+            let nimiImgOnly = false;
+
+            const semTabsEl = document.getElementById('nimi-sem-tabs');
+            const semHeadingEl = document.getElementById('nimi-sem-heading');
+            const moduleListEl = document.getElementById('nimi-module-list');
+            const activeBadgeEl = document.getElementById('nimi-active-badge');
+            const activeTitleEl = document.getElementById('nimi-active-title');
+            const qContainerEl = document.getElementById('nimi-questions-container');
+            const countLabelEl = document.getElementById('nimi-count-label');
+            const searchEl = document.getElementById('nimi-search');
+            const imgFilterBtn = document.getElementById('nimi-img-filter-btn');
+            const toggleAnsBtn = document.getElementById('nimi-toggle-answers-btn');
+            const bottomIndEl = document.getElementById('nimi-bottom-indicator');
+
+            window.registerNimiModule = function (modObj) {
+                nimiCache[modObj.id] = modObj;
+                if (activeModuleId === modObj.id) {
+                    renderActiveNimiModule();
+                }
+            };
+
+            function getManifest() {
+                return Array.isArray(window.NIMI_MANIFEST) ? window.NIMI_MANIFEST : [];
+            }
+
+            function renderSemTabs() {
+                const manifest = getManifest();
+                const semStats = [1, 2, 3, 4].map(s => {
+                    const mods = manifest.filter(m => m.sem === s);
+                    const totalQ = mods.reduce((sum, m) => sum + m.count, 0);
+                    return { sem: s, mods: mods.length, q: totalQ };
+                });
+
+                semTabsEl.innerHTML = semStats.map(st => {
+                    const isActive = st.sem === activeSem;
+                    return `
+                        <button type="button" onclick="selectNimiSemester(${st.sem})" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition shadow-sm ${isActive ? 'bg-primary text-white' : 'bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary'}">
+                            Semester ${st.sem} <span class="opacity-85 font-normal">(${st.mods} Modules • ${st.q} Q)</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            function renderModuleList() {
+                const manifest = getManifest();
+                const mods = manifest.filter(m => m.sem === activeSem);
+                semHeadingEl.textContent = `Semester ${activeSem} Modules (${mods.length} Modules)`;
+
+                moduleListEl.innerHTML = mods.map(m => {
+                    const isActive = m.id === activeModuleId;
+                    return `
+                        <button type="button" onclick="loadNimiModule('${m.id}')" class="text-left p-3 rounded-xl border transition flex items-start justify-between gap-2 ${isActive ? 'border-primary bg-secondary shadow-sm' : 'border-gray-200 bg-gray-50/70 hover:bg-orange-50/60 hover:border-orange-300'}">
+                            <div>
+                                <div class="text-xs font-bold ${isActive ? 'text-primary' : 'text-gray-500'}">Module ${m.mod_num}</div>
+                                <div class="text-xs sm:text-sm font-bold text-gray-900 leading-snug mt-0.5">${escapeHtml(m.title)}</div>
+                            </div>
+                            <div class="shrink-0 text-right">
+                                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-primary text-white' : 'bg-white text-gray-700 border border-gray-200'}">${m.count} Q</span>
+                                ${m.img_count > 0 ? `<div class="text-[11px] text-indigo-700 font-semibold mt-1"><i class="fas fa-image"></i> ${m.img_count}</div>` : ''}
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            window.selectNimiSemester = function (semNum) {
+                activeSem = semNum;
+                const mods = getManifest().filter(m => m.sem === semNum);
+                renderSemTabs();
+                if (mods.length > 0) {
+                    window.loadNimiModule(mods[0].id);
+                }
+            };
+
+            window.loadNimiModule = function (modId) {
+                const manifest = getManifest();
+                const meta = manifest.find(m => m.id === modId);
+                if (!meta) return;
+
+                activeSem = meta.sem;
+                activeModuleId = modId;
+                nimiImgOnly = false;
+                updateImgFilterBtn();
+                searchEl.value = '';
+
+                renderSemTabs();
+                renderModuleList();
+                updateNavButtons();
+
+                activeBadgeEl.textContent = `Semester ${meta.sem} • Module ${meta.mod_num}`;
+                activeTitleEl.textContent = meta.title;
+
+                if (nimiCache[modId]) {
+                    renderActiveNimiModule();
+                } else {
+                    qContainerEl.innerHTML = `
+                        <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-gray-200 text-gray-600">
+                            <i class="fas fa-spinner fa-spin text-2xl text-primary mb-2"></i>
+                            <p class="font-semibold">Loading ${escapeHtml(meta.title)}...</p>
+                        </div>
+                    `;
+                    const s = document.createElement('script');
+                    s.src = `nimi/data/${modId}.js`;
+                    s.onerror = function () {
+                        qContainerEl.innerHTML = `<div class="col-span-full bg-red-50 text-red-700 p-6 rounded-2xl border border-red-200 text-center font-semibold">Module file load karne me samasya aayi (${modId}.js).</div>`;
+                    };
+                    document.body.appendChild(s);
+                }
+            };
+
+            window.navigateNimiModule = function (delta) {
+                const manifest = getManifest();
+                const idx = manifest.findIndex(m => m.id === activeModuleId);
+                if (idx === -1) return;
+                const nextIdx = idx + delta;
+                if (nextIdx >= 0 && nextIdx < manifest.length) {
+                    window.loadNimiModule(manifest[nextIdx].id);
+                    document.getElementById('nimi-active-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            };
+
+            function updateNavButtons() {
+                const manifest = getManifest();
+                const idx = manifest.findIndex(m => m.id === activeModuleId);
+                const disablePrev = idx <= 0;
+                const disableNext = idx === -1 || idx >= manifest.length - 1;
+                ['nimi-prev-top', 'nimi-prev-bottom'].forEach(id => {
+                    const b = document.getElementById(id);
+                    if (b) b.disabled = disablePrev;
+                });
+                ['nimi-next-top', 'nimi-next-bottom'].forEach(id => {
+                    const b = document.getElementById(id);
+                    if (b) b.disabled = disableNext;
+                });
+                if (idx !== -1) {
+                    bottomIndEl.textContent = `Module ${idx + 1} of ${manifest.length}`;
+                }
+            }
+
+            window.toggleNimiImgFilter = function () {
+                nimiImgOnly = !nimiImgOnly;
+                updateImgFilterBtn();
+                renderActiveNimiModule();
+            };
+
+            function updateImgFilterBtn() {
+                imgFilterBtn.className = nimiImgOnly
+                    ? 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-600 bg-indigo-600 text-white transition shadow-sm'
+                    : 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition';
+            }
+
+            window.toggleNimiAllAnswers = function () {
+                nimiShowAllAnswers = !nimiShowAllAnswers;
+                toggleAnsBtn.innerHTML = nimiShowAllAnswers
+                    ? '<i class="fas fa-eye-slash mr-1"></i> उत्तर छुपाएं'
+                    : '<i class="fas fa-eye mr-1"></i> सभी उत्तर देखें';
+                renderActiveNimiModule();
+            };
+
+            window.selectNimiOption = function (modId, qNum, optIdx) {
+                if (!nimiAnswers[modId]) nimiAnswers[modId] = {};
+                nimiAnswers[modId][qNum] = optIdx;
+                renderActiveNimiModule();
+                updateNimiScoreUI();
+            };
+
+            window.resetNimiModuleScore = function () {
+                if (activeModuleId) {
+                    nimiAnswers[activeModuleId] = {};
+                    renderActiveNimiModule();
+                    updateNimiScoreUI();
+                }
+            };
+
+            function updateNimiScoreUI() {
+                const mod = nimiCache[activeModuleId];
+                if (!mod) return;
+                const ansMap = nimiAnswers[activeModuleId] || {};
+                let correct = 0, wrong = 0;
+                Object.entries(ansMap).forEach(([qNum, chosen]) => {
+                    const q = mod.questions.find(item => item.n === qNum);
+                    if (q) {
+                        if (chosen === q.a) correct++;
+                        else wrong++;
+                    }
+                });
+                document.getElementById('nimi-score-correct').textContent = correct;
+                document.getElementById('nimi-score-wrong').textContent = wrong;
+                document.getElementById('nimi-score-attempted').textContent = correct + wrong;
+            }
+
+            window.openNimiImage = function (src, caption) {
+                const modal = document.getElementById('nimi-img-modal');
+                document.getElementById('nimi-modal-img').src = src;
+                document.getElementById('nimi-modal-caption').textContent = caption;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            };
+
+            window.closeNimiImage = function () {
+                const modal = document.getElementById('nimi-img-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            function formatBilingualText(text) {
+                const parts = text.split('|');
+                if (parts.length >= 2) {
+                    const eng = parts[0].trim();
+                    const hin = parts.slice(1).join('|').trim();
+                    return `${escapeHtml(eng)}${hin ? ` <span class="block text-gray-600 font-medium text-sm mt-1">${escapeHtml(hin)}</span>` : ''}`;
+                }
+                return escapeHtml(text);
+            }
+
+            function renderActiveNimiModule() {
+                const mod = nimiCache[activeModuleId];
+                if (!mod) return;
+                updateNimiScoreUI();
+
+                const query = searchEl.value.trim().toLowerCase();
+                const ansMap = nimiAnswers[activeModuleId] || {};
+                const letters = ['A', 'B', 'C', 'D'];
+
+                const filtered = mod.questions.filter(item => {
+                    if (nimiImgOnly && (!item.imgs || item.imgs.length === 0)) return false;
+                    if (query) {
+                        const hay = (item.n + ' ' + item.q + ' ' + item.o.join(' ')).toLowerCase();
+                        if (!hay.includes(query)) return false;
+                    }
+                    return true;
+                });
+
+                countLabelEl.textContent = `Showing ${filtered.length} of ${mod.questions.length} questions in this module`;
+
+                if (filtered.length === 0) {
+                    qContainerEl.innerHTML = `
+                        <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-gray-200 text-gray-500">
+                            <i class="fas fa-search text-3xl text-gray-300 mb-3"></i>
+                            <p class="font-semibold">इस filter से कोई सवाल नहीं मिला।</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                qContainerEl.innerHTML = filtered.map(item => {
+                    const chosen = ansMap[item.n];
+                    const hasAnswered = chosen !== undefined;
+                    const reveal = nimiShowAllAnswers || hasAnswered;
+
+                    const imgsHtml = (item.imgs && item.imgs.length > 0)
+                        ? `<div class="my-3 space-y-2">
+                               ${item.imgs.map(src => `
+                                   <div class="bg-gray-50 border border-gray-200 rounded-xl p-2 text-center">
+                                       <img src="${src}" alt="Question ${escapeHtml(item.n)} Diagram" loading="lazy" onclick="openNimiImage('${src}', 'Sem ${mod.sem} • Q.${escapeHtml(item.n)}')" class="max-h-56 mx-auto rounded-lg cursor-zoom-in hover:opacity-95 transition object-contain">
+                                       <span class="block text-[11px] text-gray-400 mt-1"><i class="fas fa-magnifying-glass-plus"></i> Click image to zoom</span>
+                                   </div>
+                               `).join('')}
+                           </div>`
+                        : '';
+
+                    const optsHtml = item.o.map((optText, idx) => {
+                        let btnStyle = 'border-gray-200 bg-gray-50 hover:bg-orange-50 hover:border-primary text-gray-800';
+                        let badgeStyle = 'bg-white border-gray-300 text-gray-700';
+
+                        if (reveal) {
+                            if (idx === item.a) {
+                                btnStyle = 'border-green-500 bg-green-50 text-green-900 font-semibold';
+                                badgeStyle = 'bg-green-600 border-green-600 text-white';
+                            } else if (hasAnswered && idx === chosen && chosen !== item.a) {
+                                btnStyle = 'border-red-400 bg-red-50 text-red-900';
+                                badgeStyle = 'bg-red-500 border-red-500 text-white';
+                            }
+                        }
+
+                        return `
+                            <button type="button" onclick="selectNimiOption('${mod.id}', '${item.n}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border transition flex items-start gap-2.5 text-sm ${btnStyle}">
+                                <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeStyle}">${letters[idx]}</span>
+                                <span class="leading-snug">${escapeHtml(optText)}</span>
+                            </button>
+                        `;
+                    }).join('');
+
+                    const ansFooter = reveal && item.a >= 0 && item.o[item.a] !== undefined
+                        ? `<div class="mt-3 pt-2.5 border-t border-gray-100 text-xs sm:text-sm font-bold text-green-700">
+                               ✅ उत्तर: ${letters[item.a]}) ${escapeHtml(item.o[item.a])}
+                           </div>`
+                        : '';
+
+                    return `
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 hover:shadow-md transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-xs font-bold text-primary bg-secondary px-2.5 py-0.5 rounded-full">Q.${escapeHtml(item.n)}</span>
+                                    ${(item.imgs && item.imgs.length > 0) ? '<span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200"><i class="fas fa-image mr-1"></i>Diagram</span>' : ''}
+                                </div>
+                                <h4 class="font-bold text-gray-900 text-base leading-snug mb-3">${formatBilingualText(item.q)}</h4>
+                                ${imgsHtml}
+                                <div class="space-y-2 mt-2">
+                                    ${optsHtml}
+                                </div>
+                            </div>
+                            ${ansFooter}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            searchEl.addEventListener('input', renderActiveNimiModule);
+
+            // Initialize with Semester 1, Module 1 only (module-by-module loading)
+            const manifest = getManifest();
+            if (manifest.length > 0) {
+                window.loadNimiModule(manifest[0].id);
+            }
+
+    </script>
+</body>
+</html>
