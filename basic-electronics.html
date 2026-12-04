@@ -44,23 +44,48 @@
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-
-            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
         }
         h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans selection:bg-primary selection:text-white">
     <!-- Navigation -->
-    <nav class="bg-white shadow-sm fixed w-full z-50 top-0 border-b border-gray-100">
+    <nav class="bg-white shadow-md fixed w-full z-50 top-0 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center gap-3">
-                    <a href="index.html" class="flex items-center gap-2 text-primary hover:text-primaryDark">
+                    <a href="index.html" class="flex items-center gap-2 font-semibold text-primary hover:text-primaryDark transition">
                         <i class="fas fa-arrow-left"></i> Back to Home
                     </a>
                 </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html#register" class="text-gray-600 hover:text-primary transition text-sm font-medium">How to Register</a>
+                    <a href="index.html#screens" class="text-gray-600 hover:text-primary transition text-sm font-medium">All Screens</a>
+                    <a href="basic-electronics.html" class="text-primary font-bold transition text-sm">Basic Electronics</a>
+                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (38 Modules)</a>
+                    <a href="index.html#download" class="bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm">
+                        <i class="fa-brands fa-android mr-2"></i> Download App
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Menu" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
             </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <a href="index.html#register" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">How to Register</a>
+            <a href="index.html#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">All Screens &amp; Features</a>
+            <a href="basic-electronics.html" class="block px-4 py-3 text-primary font-semibold bg-secondary/60">Basic Electronics MCQ &amp; Q&amp;A</a>
+            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (38 Modules)</a>
+            <a href="index.html#download" class="block px-4 py-3 text-primary font-bold hover:bg-secondary"><i class="fa-brands fa-android mr-2"></i> Download App</a>
         </div>
     </nav>
     <div class="pt-16">
@@ -209,6 +234,8 @@
     </section>
 
 
+    </div>
+
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -256,10 +283,19 @@
     </footer>
 
     <script>
-
-        function escapeHtml(text) {
-            return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
         }
+
         // ================= MCQ DATA =================
         const mcqData = {
             set1: {
@@ -636,7 +672,7 @@
         }
 
         function escapeHtml(text) {
-            return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
 
         function renderMcqs() {
@@ -1028,9 +1064,6 @@
 
         populateSubjectiveCategories();
         renderSubjective();
-    </script>
-
-
     </script>
 </body>
 </html>

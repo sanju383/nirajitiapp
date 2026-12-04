@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live CBT Mock Test - Niraj ITI App</title>
+    <meta name="description" content="Free ITI Electronic Mechanic Live NCVT CBT Mock Test with Countdown Timer, 20-Question Sets, Diagrams, Instant Result &amp; Test History on Niraj ITI App.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="logo.png">
+    <!-- Google Fonts: Poppins + Plus Jakarta Sans + Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                        heading: ['"Poppins"', '"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#f97316',
+                        primaryDark: '#ea580c',
+                        secondary: '#fff7ed',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans selection:bg-primary selection:text-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50 top-0 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-2 font-semibold text-primary hover:text-primaryDark transition">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html#register" class="text-gray-600 hover:text-primary transition text-sm font-medium">How to Register</a>
+                    <a href="index.html#screens" class="text-gray-600 hover:text-primary transition text-sm font-medium">All Screens</a>
+                    <a href="basic-electronics.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">Basic Electronics</a>
+                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (38 Modules)</a>
+                    <a href="index.html#download" class="bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm">
+                        <i class="fa-brands fa-android mr-2"></i> Download App
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Menu" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <a href="index.html#register" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">How to Register</a>
+            <a href="index.html#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">All Screens &amp; Features</a>
+            <a href="basic-electronics.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">Basic Electronics MCQ &amp; Q&amp;A</a>
+            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (38 Modules)</a>
+            <a href="index.html#download" class="block px-4 py-3 text-primary font-bold hover:bg-secondary"><i class="fa-brands fa-android mr-2"></i> Download App</a>
+        </div>
+    </nav>
+
+    <div class="pt-16 min-h-screen">
+        <section class="py-10 sm:py-14">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- SETUP VIEW -->
+                <div id="cbt-setup-view">
+                    <div class="text-center mb-8">
+                        <span class="inline-block bg-secondary text-primary font-bold px-4 py-1.5 rounded-full text-sm mb-3 border border-orange-200">
+                            <i class="fas fa-laptop-code mr-1"></i> NCVT / SCVT CBT Exam Practice
+                        </span>
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900">Live CBT Mock Test</h1>
+                        <p class="text-gray-600 mt-2 max-w-2xl mx-auto">
+                            अपना Semester और Quiz Set / Module चुनें और असली CBT परीक्षा की तरह लाइव टाइमर के साथ टेस्ट दें।
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-md border border-gray-200 p-6 sm:p-8 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="cbt-sem-select" class="block text-sm font-bold text-gray-700 mb-2">
+                                    1. Semester चुनें
+                                </label>
+                                <select id="cbt-sem-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-medium">
+                                    <option value="1">Semester 1 (Basic Workshop, AC/DC, Batteries, Instruments)</option>
+                                    <option value="2">Semester 2 (Amplifiers, Oscillators, Digital, IC, CRO)</option>
+                                    <option value="3">Semester 3 (Communication, Microcontroller, Sensors, Fiber)</option>
+                                    <option value="4">Semester 4 (SMPS, UPS, Inverter, Solar, LCD/LED TV)</option>
+                                    <option value="all">All Semesters Mixed (Random 20 Questions)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="cbt-mod-select" class="block text-sm font-bold text-gray-700 mb-2">
+                                    2. Module / Set चुनें
+                                </label>
+                                <select id="cbt-mod-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-medium">
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-orange-50/70 border border-orange-100 rounded-2xl p-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-white text-primary flex items-center justify-center shadow-sm"><i class="fas fa-list-ol"></i></span>
+                                <div>
+                                    <div class="text-xs text-gray-500 font-semibold">Questions</div>
+                                    <div id="setup-q-count" class="text-sm font-extrabold text-gray-900">20 Questions</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-white text-primary flex items-center justify-center shadow-sm"><i class="fas fa-clock"></i></span>
+                                <div>
+                                    <div class="text-xs text-gray-500 font-semibold">Exam Timer</div>
+                                    <div id="setup-time-limit" class="text-sm font-extrabold text-gray-900">20 Minutes</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-white text-primary flex items-center justify-center shadow-sm"><i class="fas fa-language"></i></span>
+                                <div>
+                                    <div class="text-xs text-gray-500 font-semibold">Language</div>
+                                    <div class="text-sm font-extrabold text-gray-900">English + हिंदी</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                            <p class="text-xs sm:text-sm text-gray-500">
+                                <i class="fas fa-info-circle text-primary mr-1"></i>
+                                कोई Negative Marking नहीं है। समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।
+                            </p>
+                            <button id="start-cbt-btn" type="button" onclick="startCbtTest()" class="w-full sm:w-auto bg-primary hover:bg-primaryDark text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+                                <i class="fas fa-play-circle"></i> Start CBT Test Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Test History -->
+                    <div id="cbt-history-box" class="mt-8 bg-white rounded-3xl shadow-sm border border-gray-200 p-6 hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                                <i class="fas fa-history text-primary"></i> Recent CBT Test History
+                            </h2>
+                            <button type="button" onclick="clearCbtHistory()" class="text-xs font-semibold text-red-600 hover:underline">
+                                Clear History
+                            </button>
+                        </div>
+                        <div id="cbt-history-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- LOADING VIEW -->
+                <div id="cbt-loading-view" class="hidden bg-white rounded-3xl shadow-md border border-gray-200 p-12 text-center">
+                    <i class="fas fa-spinner fa-spin text-4xl text-primary mb-4"></i>
+                    <h2 class="text-xl font-bold text-gray-900">CBT Test तैयार हो रहा है...</h2>
+                    <p class="text-sm text-gray-500 mt-1">कृपया प्रतीक्षा करें, प्रश्न लोड हो रहे हैं।</p>
+                </div>
+
+                <!-- LIVE EXAM VIEW -->
+                <div id="cbt-exam-view" class="hidden space-y-5">
+                    <!-- Top Exam Header -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div id="exam-set-label" class="text-xs font-bold uppercase tracking-wider text-primary">NCVT CBT Mock Test</div>
+                                <div id="exam-progress-text" class="text-base sm:text-lg font-extrabold text-gray-900">Question 1 of 20</div>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div id="exam-timer-badge" class="px-4 py-2 rounded-xl bg-orange-50 border border-orange-200 text-primary font-extrabold text-sm sm:text-base flex items-center gap-2">
+                                    <i class="fas fa-stopwatch"></i>
+                                    <span id="exam-timer">20:00</span>
+                                </div>
+                                <button type="button" onclick="confirmSubmitCbt()" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition shadow-sm">
+                                    Submit Test
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-gray-100 h-2 rounded-full mt-4 overflow-hidden">
+                            <div id="exam-progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 5%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="bg-white rounded-3xl shadow-md border border-gray-200 p-5 sm:p-8">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span id="exam-q-badge" class="text-xs font-bold text-primary bg-secondary px-3 py-1 rounded-full">Question 1</span>
+                            <span id="exam-q-status" class="text-xs font-semibold text-gray-500">Not Answered</span>
+                        </div>
+
+                        <h2 id="exam-q-text" class="text-lg sm:text-xl font-bold text-gray-900 leading-relaxed mb-5"></h2>
+
+                        <div id="exam-q-images" class="mb-5 space-y-3 hidden"></div>
+
+                        <div id="exam-options" class="space-y-3"></div>
+
+                        <!-- Navigation Footer -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-5 border-t border-gray-100">
+                            <button id="exam-prev-btn" type="button" onclick="moveCbtQuestion(-1)" class="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold text-sm hover:bg-gray-100 transition disabled:opacity-40">
+                                <i class="fas fa-arrow-left mr-1.5"></i> Previous
+                            </button>
+
+                            <button type="button" onclick="clearCurrentCbtAnswer()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-500 hover:text-red-600 hover:bg-red-50 transition">
+                                Clear Selection
+                            </button>
+
+                            <button id="exam-next-btn" type="button" onclick="moveCbtQuestion(1)" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition shadow-sm">
+                                Next <i class="fas fa-arrow-right ml-1.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Palette -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-sm font-bold text-gray-900">Question Palette</span>
+                            <div class="flex items-center gap-3 text-xs text-gray-600">
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-green-500 inline-block"></span> Answered</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-primary inline-block"></span> Current</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-gray-200 inline-block"></span> Pending</span>
+                            </div>
+                        </div>
+                        <div id="exam-palette" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- RESULT VIEW -->
+                <div id="cbt-result-view" class="hidden space-y-6">
+                    <div class="bg-white rounded-3xl shadow-md border border-gray-200 p-6 sm:p-8 text-center">
+                        <div id="result-badge-icon" class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl mb-4">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">CBT Test Result</h2>
+                        <p id="result-subtitle" class="text-gray-600 mt-1 text-sm sm:text-base"></p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6">
+                            <div class="bg-green-50 border border-green-200 rounded-2xl p-4">
+                                <div class="text-xs font-semibold text-green-700">Correct (सही)</div>
+                                <div id="res-correct" class="text-2xl font-extrabold text-green-800 mt-1">0</div>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
+                                <div class="text-xs font-semibold text-red-700">Wrong (गलत)</div>
+                                <div id="res-wrong" class="text-2xl font-extrabold text-red-800 mt-1">0</div>
+                            </div>
+                            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4">
+                                <div class="text-xs font-semibold text-gray-600">Unattempted</div>
+                                <div id="res-skipped" class="text-2xl font-extrabold text-gray-800 mt-1">0</div>
+                            </div>
+                            <div class="bg-orange-50 border border-orange-200 rounded-2xl p-4">
+                                <div class="text-xs font-semibold text-primary">Score (%)</div>
+                                <div id="res-percent" class="text-2xl font-extrabold text-primaryDark mt-1">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-3 mt-7">
+                            <button type="button" onclick="retakeSameCbtTest()" class="px-6 py-3 rounded-full bg-primary hover:bg-primaryDark text-white font-bold text-sm shadow transition">
+                                <i class="fas fa-rotate-right mr-1.5"></i> Retake This Test
+                            </button>
+                            <button type="button" onclick="backToCbtSetup()" class="px-6 py-3 rounded-full border-2 border-primary text-primary hover:bg-secondary font-bold text-sm transition">
+                                <i class="fas fa-sliders mr-1.5"></i> Choose Another Set
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Answer Review -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-200 p-5 sm:p-7">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fas fa-clipboard-check text-primary"></i> Answer Review
+                        </h3>
+                        <div id="result-review-list" class="space-y-4"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Image Zoom Lightbox Modal -->
+    <div id="cbt-img-modal" onclick="closeCbtImage()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full bg-white rounded-2xl p-3 sm:p-4 shadow-2xl" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeCbtImage()" aria-label="Close image preview" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-primary text-white font-bold shadow-lg hover:bg-primaryDark flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="cbt-modal-img" src="" alt="Question Diagram" class="w-full max-h-[80vh] object-contain mx-auto rounded-lg">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-10 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-400">
+            &copy; 2026-27 Niraj ITI App. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="nimi/data/manifest.js"></script>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        function escapeHtml(text) {
+            return String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        (function () {
+            const moduleCache = {};
+            const pendingWaiters = {};
+            const HISTORY_KEY = 'niraj_iti_cbt_history_v1';
+
+            let examQuestions = [];
+            let examAnswers = {};
+            let currentIdx = 0;
+            let timerInterval = null;
+            let secondsLeft = 1200;
+            let totalSeconds = 1200;
+            let currentTestTitle = '';
+            let lastSelection = null;
+
+            const semSelect = document.getElementById('cbt-sem-select');
+            const modSelect = document.getElementById('cbt-mod-select');
+            const setupQCount = document.getElementById('setup-q-count');
+            const setupTimeLimit = document.getElementById('setup-time-limit');
+
+            const setupView = document.getElementById('cbt-setup-view');
+            const loadingView = document.getElementById('cbt-loading-view');
+            const examView = document.getElementById('cbt-exam-view');
+            const resultView = document.getElementById('cbt-result-view');
+
+            window.registerNimiModule = function (modObj) {
+                moduleCache[modObj.id] = modObj;
+                if (pendingWaiters[modObj.id]) {
+                    pendingWaiters[modObj.id].forEach(cb => cb(modObj));
+                    delete pendingWaiters[modObj.id];
+                }
+            };
+
+            function getManifest() {
+                return Array.isArray(window.NIMI_MANIFEST) ? window.NIMI_MANIFEST : [];
+            }
+
+            function loadModuleScript(modId) {
+                return new Promise((resolve, reject) => {
+                    if (moduleCache[modId]) {
+                        resolve(moduleCache[modId]);
+                        return;
+                    }
+                    if (!pendingWaiters[modId]) pendingWaiters[modId] = [];
+                    pendingWaiters[modId].push(resolve);
+
+                    const s = document.createElement('script');
+                    s.src = `nimi/data/${modId}.js`;
+                    s.onerror = () => reject(new Error(`Failed to load ${modId}`));
+                    document.body.appendChild(s);
+                });
+            }
+
+            function populateModuleOptions() {
+                const manifest = getManifest();
+                const semVal = semSelect.value;
+                if (semVal === 'all') {
+                    modSelect.innerHTML = `<option value="mixed_all">All 38 Modules Mixed (20 Random Questions)</option>`;
+                    setupQCount.textContent = '20 Questions';
+                    setupTimeLimit.textContent = '20 Minutes';
+                    return;
+                }
+
+                const semNum = Number(semVal);
+                const mods = manifest.filter(m => m.sem === semNum);
+                modSelect.innerHTML =
+                    `<option value="mixed_sem_${semNum}">Semester ${semNum} Mixed CBT Set (20 Random Questions)</option>` +
+                    mods.map(m => `<option value="${m.id}">${escapeHtml(m.title)} (${m.count} Q)</option>`).join('');
+                updateSetupSummary();
+            }
+
+            function updateSetupSummary() {
+                const val = modSelect.value;
+                if (val.startsWith('mixed_')) {
+                    setupQCount.textContent = '20 Questions';
+                    setupTimeLimit.textContent = '20 Minutes';
+                } else {
+                    const meta = getManifest().find(m => m.id === val);
+                    const qCount = meta ? Math.min(meta.count, 25) : 20;
+                    setupQCount.textContent = meta && meta.count > 25 ? `25 of ${meta.count} Questions` : `${qCount} Questions`;
+                    setupTimeLimit.textContent = `${qCount} Minutes`;
+                }
+            }
+
+            function shuffleArray(arr) {
+                const copy = arr.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            function showView(name) {
+                setupView.classList.add('hidden');
+                loadingView.classList.add('hidden');
+                examView.classList.add('hidden');
+                resultView.classList.add('hidden');
+                if (name === 'setup') setupView.classList.remove('hidden');
+                if (name === 'loading') loadingView.classList.remove('hidden');
+                if (name === 'exam') examView.classList.remove('hidden');
+                if (name === 'result') resultView.classList.remove('hidden');
+            }
+
+            window.startCbtTest = async function () {
+                const manifest = getManifest();
+                if (manifest.length === 0) return;
+
+                const semVal = semSelect.value;
+                const modVal = modSelect.value;
+                lastSelection = { semVal, modVal };
+
+                showView('loading');
+
+                try {
+                    let pool = [];
+                    let targetCount = 20;
+
+                    if (modVal === 'mixed_all') {
+                        currentTestTitle = 'All Semesters Mixed CBT Mock Test';
+                        const pickedMods = shuffleArray(manifest).slice(0, 8);
+                        const loaded = await Promise.all(pickedMods.map(m => loadModuleScript(m.id)));
+                        loaded.forEach(m => { pool = pool.concat(m.questions); });
+                    } else if (modVal.startsWith('mixed_sem_')) {
+                        const semNum = Number(semVal);
+                        currentTestTitle = `Semester ${semNum} Mixed CBT Mock Test`;
+                        const semMods = manifest.filter(m => m.sem === semNum);
+                        const loaded = await Promise.all(semMods.map(m => loadModuleScript(m.id)));
+                        loaded.forEach(m => { pool = pool.concat(m.questions); });
+                    } else {
+                        const mod = await loadModuleScript(modVal);
+                        currentTestTitle = `Sem ${mod.sem} • ${mod.title}`;
+                        pool = mod.questions.slice();
+                        targetCount = Math.min(pool.length, 25);
+                    }
+
+                    examQuestions = shuffleArray(pool).slice(0, targetCount);
+                    examAnswers = {};
+                    currentIdx = 0;
+                    totalSeconds = examQuestions.length * 60;
+                    secondsLeft = totalSeconds;
+
+                    startExamTimer();
+                    renderExamQuestion();
+                    showView('exam');
+                } catch (err) {
+                    alert('प्रश्न लोड करने में समस्या आई। कृपया पुनः प्रयास करें।');
+                    showView('setup');
+                }
+            };
+
+            function formatTime(sec) {
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+
+            function startExamTimer() {
+                if (timerInterval) clearInterval(timerInterval);
+                updateTimerUI();
+                timerInterval = setInterval(() => {
+                    secondsLeft--;
+                    updateTimerUI();
+                    if (secondsLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        finishCbtTest(true);
+                    }
+                }, 1000);
+            }
+
+            function updateTimerUI() {
+                const timerEl = document.getElementById('exam-timer');
+                const badgeEl = document.getElementById('exam-timer-badge');
+                timerEl.textContent = formatTime(Math.max(0, secondsLeft));
+                if (secondsLeft <= 120) {
+                    badgeEl.className = 'px-4 py-2 rounded-xl bg-red-50 border border-red-300 text-red-600 font-extrabold text-sm sm:text-base flex items-center gap-2 animate-pulse';
+                } else {
+                    badgeEl.className = 'px-4 py-2 rounded-xl bg-orange-50 border border-orange-200 text-primary font-extrabold text-sm sm:text-base flex items-center gap-2';
+                }
+            }
+
+            function formatBilingualText(text) {
+                const parts = String(text ?? '').split('|');
+                if (parts.length >= 2) {
+                    const eng = parts[0].trim();
+                    const hin = parts.slice(1).join('|').trim();
+                    return `${escapeHtml(eng)}${hin ? `<span class="block text-gray-600 font-medium text-base mt-1.5">${escapeHtml(hin)}</span>` : ''}`;
+                }
+                return escapeHtml(text);
+            }
+
+            function renderExamQuestion() {
+                const q = examQuestions[currentIdx];
+                if (!q) return;
+                const total = examQuestions.length;
+                const chosen = examAnswers[currentIdx];
+                const letters = ['A', 'B', 'C', 'D'];
+
+                document.getElementById('exam-set-label').textContent = currentTestTitle;
+                document.getElementById('exam-progress-text').textContent = `Question ${currentIdx + 1} of ${total}`;
+                document.getElementById('exam-progress-bar').style.width = `${Math.round(((currentIdx + 1) / total) * 100)}%`;
+                document.getElementById('exam-q-badge').textContent = `Question ${currentIdx + 1}`;
+                document.getElementById('exam-q-status').textContent = chosen !== undefined ? `Selected: ${letters[chosen]}` : 'Not Answered';
+                document.getElementById('exam-q-status').className = chosen !== undefined ? 'text-xs font-bold text-green-700' : 'text-xs font-semibold text-gray-500';
+                document.getElementById('exam-q-text').innerHTML = formatBilingualText(q.q);
+
+                const imgsBox = document.getElementById('exam-q-images');
+                if (q.imgs && q.imgs.length > 0) {
+                    imgsBox.classList.remove('hidden');
+                    imgsBox.innerHTML = q.imgs.map(src => `
+                        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3 text-center">
+                            <img src="${src}" alt="Question Diagram" onclick="openCbtImage('${src}')" class="max-h-60 mx-auto rounded-lg cursor-zoom-in object-contain">
+                            <span class="block text-xs text-gray-400 mt-1"><i class="fas fa-magnifying-glass-plus"></i> Click image to zoom</span>
+                        </div>
+                    `).join('');
+                } else {
+                    imgsBox.classList.add('hidden');
+                    imgsBox.innerHTML = '';
+                }
+
+                document.getElementById('exam-options').innerHTML = q.o.map((opt, idx) => {
+                    const isSelected = chosen === idx;
+                    const rowCls = isSelected
+                        ? 'border-primary bg-secondary text-gray-900 font-semibold shadow-sm'
+                        : 'border-gray-200 bg-gray-50 hover:bg-orange-50/70 hover:border-primary text-gray-800';
+                    const badgeCls = isSelected
+                        ? 'bg-primary border-primary text-white'
+                        : 'bg-white border-gray-300 text-gray-700';
+                    return `
+                        <button type="button" onclick="selectCbtOption(${idx})" class="w-full text-left px-4 py-3.5 rounded-2xl border transition flex items-start gap-3 text-sm sm:text-base ${rowCls}">
+                            <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
+                            <span class="leading-snug">${escapeHtml(opt)}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                document.getElementById('exam-prev-btn').disabled = currentIdx === 0;
+                const nextBtn = document.getElementById('exam-next-btn');
+                if (currentIdx === total - 1) {
+                    nextBtn.innerHTML = 'Finish &amp; Submit <i class="fas fa-check ml-1.5"></i>';
+                    nextBtn.className = 'px-6 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition shadow-sm';
+                } else {
+                    nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right ml-1.5"></i>';
+                    nextBtn.className = 'px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition shadow-sm';
+                }
+
+                renderPalette();
+            }
+
+            function renderPalette() {
+                const paletteEl = document.getElementById('exam-palette');
+                paletteEl.innerHTML = examQuestions.map((_, i) => {
+                    const isCur = i === currentIdx;
+                    const isAns = examAnswers[i] !== undefined;
+                    let cls = 'bg-gray-100 text-gray-700 border-gray-200 hover:border-primary';
+                    if (isAns) cls = 'bg-green-500 text-white border-green-500';
+                    if (isCur) cls = 'bg-primary text-white border-primary ring-2 ring-orange-200';
+                    return `<button type="button" onclick="jumpCbtQuestion(${i})" class="w-9 h-9 rounded-lg border text-xs font-bold transition ${cls}">${i + 1}</button>`;
+                }).join('');
+            }
+
+            window.selectCbtOption = function (optIdx) {
+                examAnswers[currentIdx] = optIdx;
+                renderExamQuestion();
+            };
+
+            window.clearCurrentCbtAnswer = function () {
+                delete examAnswers[currentIdx];
+                renderExamQuestion();
+            };
+
+            window.moveCbtQuestion = function (delta) {
+                if (delta > 0 && currentIdx === examQuestions.length - 1) {
+                    confirmSubmitCbt();
+                    return;
+                }
+                const next = currentIdx + delta;
+                if (next >= 0 && next < examQuestions.length) {
+                    currentIdx = next;
+                    renderExamQuestion();
+                }
+            };
+
+            window.jumpCbtQuestion = function (idx) {
+                if (idx >= 0 && idx < examQuestions.length) {
+                    currentIdx = idx;
+                    renderExamQuestion();
+                }
+            };
+
+            window.confirmSubmitCbt = function () {
+                const answeredCount = Object.keys(examAnswers).length;
+                const total = examQuestions.length;
+                if (answeredCount < total) {
+                    const ok = confirm(`आपने ${total} में से ${answeredCount} प्रश्नों के उत्तर दिए हैं। क्या आप टेस्ट सबमिट करना चाहते हैं?`);
+                    if (!ok) return;
+                }
+                finishCbtTest(false);
+            };
+
+            function finishCbtTest(autoSubmitted) {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+
+                let correct = 0;
+                let wrong = 0;
+                let skipped = 0;
+                const letters = ['A', 'B', 'C', 'D'];
+
+                examQuestions.forEach((q, idx) => {
+                    const chosen = examAnswers[idx];
+                    if (chosen === undefined) skipped++;
+                    else if (chosen === q.a) correct++;
+                    else wrong++;
+                });
+
+                const total = examQuestions.length;
+                const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+                const timeSpentSec = Math.max(1, totalSeconds - Math.max(0, secondsLeft));
+
+                document.getElementById('res-correct').textContent = correct;
+                document.getElementById('res-wrong').textContent = wrong;
+                document.getElementById('res-skipped').textContent = skipped;
+                document.getElementById('res-percent').textContent = `${percent}%`;
+                document.getElementById('result-subtitle').textContent =
+                    `${currentTestTitle} • Time Taken: ${formatTime(timeSpentSec)}${autoSubmitted ? ' (Auto-Submitted)' : ''}`;
+
+                const iconBox = document.getElementById('result-badge-icon');
+                iconBox.className = percent >= 33
+                    ? 'w-16 h-16 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl mb-4'
+                    : 'w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mb-4';
+
+                document.getElementById('result-review-list').innerHTML = examQuestions.map((q, idx) => {
+                    const chosen = examAnswers[idx];
+                    const isRight = chosen === q.a;
+                    const statusBadge = chosen === undefined
+                        ? '<span class="text-xs font-bold bg-gray-100 text-gray-600 px-2.5 py-0.5 rounded-full">Unattempted</span>'
+                        : isRight
+                            ? '<span class="text-xs font-bold bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full">✓ Correct</span>'
+                            : '<span class="text-xs font-bold bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full">✗ Wrong</span>';
+
+                    return `
+                        <div class="rounded-2xl border ${isRight ? 'border-green-200 bg-green-50/20' : chosen === undefined ? 'border-gray-200 bg-gray-50/40' : 'border-red-200 bg-red-50/20'} p-4 sm:p-5">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-primary bg-secondary px-2.5 py-0.5 rounded-full">Q.${idx + 1}</span>
+                                ${statusBadge}
+                            </div>
+                            <div class="font-bold text-gray-900 text-sm sm:text-base mb-2">${formatBilingualText(q.q)}</div>
+                            <div class="text-xs sm:text-sm space-y-1">
+                                ${chosen !== undefined ? `<div class="${isRight ? 'text-green-700' : 'text-red-600'} font-semibold">Your Answer: ${letters[chosen]}) ${escapeHtml(q.o[chosen])}</div>` : ''}
+                                <div class="text-green-700 font-bold">Correct Answer: ${letters[q.a]}) ${escapeHtml(q.o[q.a])}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                saveHistoryItem({
+                    title: currentTestTitle,
+                    correct,
+                    total,
+                    percent,
+                    date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+                });
+
+                showView('result');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function saveHistoryItem(item) {
+                try {
+                    const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+                    list.unshift(item);
+                    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 10)));
+                    renderHistory();
+                } catch (e) {}
+            }
+
+            function renderHistory() {
+                const box = document.getElementById('cbt-history-box');
+                const listEl = document.getElementById('cbt-history-list');
+                try {
+                    const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+                    if (!list.length) {
+                        box.classList.add('hidden');
+                        return;
+                    }
+                    box.classList.remove('hidden');
+                    listEl.innerHTML = list.map(h => `
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm">
+                            <div>
+                                <div class="font-bold text-gray-900">${escapeHtml(h.title)}</div>
+                                <div class="text-xs text-gray-500">${escapeHtml(h.date)}</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${h.percent >= 33 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                                ${h.correct}/${h.total} (${h.percent}%)
+                            </span>
+                        </div>
+                    `).join('');
+                } catch (e) {
+                    box.classList.add('hidden');
+                }
+            }
+
+            window.clearCbtHistory = function () {
+                try {
+                    localStorage.removeItem(HISTORY_KEY);
+                    renderHistory();
+                } catch (e) {}
+            };
+
+            window.retakeSameCbtTest = function () {
+                if (lastSelection) {
+                    semSelect.value = lastSelection.semVal;
+                    populateModuleOptions();
+                    modSelect.value = lastSelection.modVal;
+                }
+                window.startCbtTest();
+            };
+
+            window.backToCbtSetup = function () {
+                showView('setup');
+                renderHistory();
+            };
+
+            window.openCbtImage = function (src) {
+                const modal = document.getElementById('cbt-img-modal');
+                document.getElementById('cbt-modal-img').src = src;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            };
+
+            window.closeCbtImage = function () {
+                const modal = document.getElementById('cbt-img-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            semSelect.addEventListener('change', populateModuleOptions);
+            modSelect.addEventListener('change', updateSetupSummary);
+
+            populateModuleOptions();
+            renderHistory();
+        })();
+    </script>
+</body>
+</html>
