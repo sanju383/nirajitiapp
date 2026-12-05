@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Niraj ITI App - Electronic Mechanic NIMI Question Bank &amp; ITI Learning Platform</title>
-    <meta name="description" content="Niraj ITI App - Free ITI Electronic Mechanic NIMI Question Bank (1004 MCQs with Hindi &amp; Diagrams), Tata Excellent Basic Electronics 200 MCQs, Subjective Q&amp;A, Mock Tests &amp; Study Material.">
-    <meta name="keywords" content="Niraj ITI, Niraj ITI App, ITI Electronic Mechanic, NIMI Question Bank Hindi, Tata Excellent Basic Electronics MCQ, ITI Mock Test, Electronic Mechanic MCQ PDF">
+    <meta name="description" content="Niraj ITI App - Free ITI Electronic Mechanic (38 Modules, 1,004 MCQs), Electrician (26 Modules, 1,033 MCQs) &amp; Fitter (16 Modules, 984 MCQs) NIMI Question Bank with Hindi &amp; Diagrams, Live CBT Mock Tests, Tata Excellent Basic Electronics MCQs &amp; Subjective Q&amp;A.">
+    <meta name="keywords" content="Niraj ITI, Niraj ITI App, ITI Electronic Mechanic, ITI Electrician, ITI Fitter, NIMI Question Bank Hindi, Tata Excellent Basic Electronics MCQ, ITI Live CBT Mock Test, Electronic Mechanic MCQ PDF, Electrician NIMI MCQ, Fitter NIMI MCQ">
     <meta name="author" content="Niraj ITI App">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sanju383.github.io/nirajitiapp/">
-    <meta property="og:title" content="Niraj ITI App - Electronic Mechanic NIMI Question Bank &amp; Learning Platform">
-    <meta property="og:description" content="Free ITI Electronic Mechanic NIMI Question Bank (Sem 1-4, 38 Modules, 1004 MCQs), Tata Excellent Basic Electronics MCQs &amp; Subjective Notes.">
+    <meta property="og:title" content="Niraj ITI App - NIMI Question Bank (80 Modules), Live CBT Test &amp; Learning Platform">
+    <meta property="og:description" content="Free ITI Electronic Mechanic, Electrician &amp; Fitter NIMI Question Bank (80 Modules, 3,021 MCQs), Live CBT Mock Tests, Tata Excellent Basic Electronics MCQs &amp; Subjective Notes.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sanju383.github.io/nirajitiapp/">
     <meta property="og:image" content="https://sanju383.github.io/nirajitiapp/logo.png">
@@ -66,22 +66,23 @@
                 <!-- Logo & Title -->
                 <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
                     <img src="logo.png" alt="Niraj ITI Logo" class="w-12 h-12 rounded-full object-contain bg-white p-1 shadow-sm">
-                    <span class="font-bold text-xl text-gray-900">Niraj ITI App</span>
+                    <span class="font-bold text-xl text-gray-900 whitespace-nowrap">Niraj ITI App</span>
                 </div>
 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-6 items-center">
+                <div class="hidden lg:flex space-x-5 items-center whitespace-nowrap">
                     <a href="#register" class="text-gray-600 hover:text-primary transition text-sm font-medium">How to Register</a>
                     <a href="#screens" class="text-gray-600 hover:text-primary transition text-sm font-medium">All Screens</a>
+                    <a href="cbt-test.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">Live CBT Test</a>
                     <a href="basic-electronics.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">Basic Electronics</a>
-                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (38 Modules)</a>
+                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (80 Modules)</a>
                     <a href="#download" class="bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm">
                         <i class="fa-brands fa-android mr-2"></i> Download App
                     </a>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
+                <div class="lg:hidden flex items-center">
                     <button id="mobile-menu-btn" aria-label="Menu" class="text-gray-600 hover:text-primary focus:outline-none">
                         <i class="fas fa-bars text-2xl"></i>
                     </button>
@@ -90,11 +91,12 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100">
             <a href="#register" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">How to Register</a>
-            <a href="#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">All Screens & Features</a>
+            <a href="#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">All Screens &amp; Features</a>
+            <a href="cbt-test.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">Live CBT Mock Test</a>
             <a href="basic-electronics.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">Basic Electronics MCQ &amp; Q&amp;A</a>
-            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (38 Modules)</a>
+            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (80 Modules)</a>
             <a href="#download" class="block px-4 py-3 text-primary font-bold hover:bg-secondary"><i class="fa-brands fa-android mr-2"></i> Download App</a>
         </div>
     </nav>
@@ -115,6 +117,17 @@
                     </a>
                     <a href="#screens" class="bg-white text-primary border-2 border-primary px-8 py-3 rounded-full font-bold text-lg hover:bg-secondary transition flex items-center justify-center">
                         View All Screens
+                    </a>
+                </div>
+                <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-2.5">
+                    <a href="cbt-test.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                        <i class="fas fa-laptop-code text-primary"></i> Live CBT Test
+                    </a>
+                    <a href="nimi-question-bank.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                        <i class="fas fa-book-open text-primary"></i> NIMI Bank (80 Modules)
+                    </a>
+                    <a href="basic-electronics.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                        <i class="fas fa-microchip text-primary"></i> Basic Electronics (200 MCQs)
                     </a>
                 </div>
             </div>
@@ -862,42 +875,451 @@
                 </div>
             </div>
 
-            <!-- 7. News Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10 mb-20">
-                <div class="md:w-1/2 order-2 md:order-1">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-newspaper text-primary mr-2"></i> News & Updates Screen</h3>
-                    <p class="text-gray-600 mb-4 leading-relaxed text-lg">
-                        Students ko hamesha updated rakhne ke liye yeh News screen banayi gayi hai. Yahan par ITI exams, admit cards, result announcements, Rozgar Mela (Job Fairs), aur apprenticeship ki latest news aur notifications show hoti hain.
-                    </p>
+            <!-- 7. H-News & Updates Screen -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <div class="lg:w-7/12 w-full order-2 lg:order-1 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-newspaper"></i></span>
+                            <span>H-News &amp; Updates Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for H-News Screen">
+                            <button type="button" id="news-btn-en" onclick="setScreenLang('news', 'en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="news-btn-hi" onclick="setScreenLang('news', 'hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="news-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            Stay ahead with the <strong>H-News &amp; Updates Screen</strong> inside <strong>Niraj ITI App</strong>. Built like a clean, fast technical news feed for ITI students, it brings exam notifications, trade updates, and job alerts right to your phone:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Trade &amp; Exam Filter Chips:</strong> Switch effortlessly across <em>All</em>, <em>Trending</em>, <em>Electrician</em>, <em>Fitter</em>, <em>Welder</em>, <em>COPA</em>, <em>Electronic Mechanic</em>, <em>CBT Exam</em>, and <em>Jobs</em>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Rich News Cards &amp; 30-Sec Video Clips:</strong> Read crisp summaries with key bullet points, official NCVT/DGT portal links, and watch quick 30-second animated/practical explainer videos.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Search, Likes, Comments &amp; Bookmarks:</strong> Search any exam or job update instantly, bookmark important notices for later, like posts, and discuss in comments.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Create &amp; Share Content:</strong> Post verified ITI updates, trade notes, or short clips directly from the top bar and manage all your uploaded updates in <em>Your Content</em>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="news-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            <strong>H-News और अपडेट्स स्क्रीन (H-News &amp; Updates Screen)</strong> ITI छात्रों को परीक्षा, ट्रेड सिलेबस और सरकारी नौकरियों से जुड़ी हर ताज़ा खबर तुरंत उपलब्ध कराती है:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>ट्रेड और परीक्षा कैटेगरी फ़िल्टर:</strong> <em>All</em>, <em>Trending</em>, <em>Electrician</em>, <em>Fitter</em>, <em>Welder</em>, <em>COPA</em>, <em>Electronic Mechanic</em>, <em>CBT Exam</em> और <em>Jobs</em> में से अपनी पसंद की खबरें तुरंत देखें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Key Points और 30-सेकंड वीडियो क्लिप्स:</strong> हर खबर के साथ आसान सारांश, मुख्य बिंदु (Key Points), ऑफिशियल NCVT/DGT लिंक और 30-सेकंड के प्रैक्टिकल वीडियो क्लिप्स मिलते हैं।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>सर्च, लाइक, कमेंट और बुकमार्क:</strong> सर्च बार से कोई भी अपडेट खोजें, ज़रूरी नोटिस सेव (Bookmark) करें, लाइक करें और कमेंट सेक्शन में चर्चा करें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>अपनी पोस्ट शेयर करें (+ Create):</strong> ऊपर दिए विकल्प से नए ITI अपडेट्स या जानकारी शेयर करें और <em>Your Content</em> में अपनी पोस्ट्स मैनेज करें।</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="md:w-1/2 order-1 md:order-2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=News+Screen" alt="News Screen" class="rounded-2xl shadow-xl max-h-[450px]">
+
+                <!-- Realistic H-News Phone UI Mockup -->
+                <div class="lg:w-5/12 w-full order-1 lg:order-2 flex flex-col items-center">
+                    <div class="w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-gray-50 shadow-2xl overflow-hidden">
+                        <!-- Status Bar -->
+                        <div class="bg-white px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-bold text-gray-800">
+                            <span>9:41</span>
+                            <div class="w-16 h-3.5 bg-gray-900 rounded-full"></div>
+                            <div class="flex items-center gap-1"><i class="fas fa-signal text-[10px]"></i><i class="fas fa-wifi text-[10px]"></i><i class="fas fa-battery-full text-[10px]"></i></div>
+                        </div>
+                        <!-- App Top Bar -->
+                        <div class="bg-white px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-primary text-white flex items-center justify-center text-xs"><i class="fas fa-newspaper"></i></span>
+                                <span class="font-extrabold text-gray-900 text-sm">H-News</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600 text-xs">
+                                <span class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center"><i class="fas fa-search"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-secondary text-primary font-bold text-[11px]"><i class="fas fa-plus mr-1"></i>Post</span>
+                            </div>
+                        </div>
+                        <!-- Category Chips -->
+                        <div class="px-3 py-2 bg-white flex gap-1.5 overflow-hidden text-[11px] font-bold border-b border-gray-100">
+                            <span class="px-2.5 py-1 rounded-full bg-primary text-white shrink-0">All</span>
+                            <span class="px-2.5 py-1 rounded-full bg-orange-50 text-gray-700 shrink-0">🔥 Trending</span>
+                            <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 shrink-0">Electrician</span>
+                            <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 shrink-0">Fitter</span>
+                            <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 shrink-0">💼 Jobs</span>
+                        </div>
+                        <!-- Feed Body -->
+                        <div class="p-3 space-y-3">
+                            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                                <div class="relative h-28 bg-gradient-to-br from-slate-800 via-indigo-900 to-orange-700 p-3 flex flex-col justify-between text-white">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2 py-0.5 rounded-full bg-primary text-[10px] font-bold">Electrician</span>
+                                        <span class="px-2 py-0.5 rounded-full bg-black/60 text-[10px] font-bold flex items-center gap-1"><i class="fas fa-play text-[8px]"></i> 0:30</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] text-orange-200 font-semibold">Niraj ITI Official • 1h ago</div>
+                                        <div class="text-xs font-extrabold leading-snug">NCVT CBT Exam 2025 Paper Pattern &amp; Important MCQs</div>
+                                    </div>
+                                </div>
+                                <div class="p-2.5 space-y-1.5">
+                                    <div class="text-[11px] text-gray-700 flex items-start gap-1.5"><i class="fas fa-circle text-[5px] text-primary mt-1.5"></i><span>50 MCQs from Trade Theory &amp; W.C.S</span></div>
+                                    <div class="text-[11px] text-gray-700 flex items-start gap-1.5"><i class="fas fa-circle text-[5px] text-primary mt-1.5"></i><span>No negative marking in CBT Exam</span></div>
+                                    <div class="pt-1.5 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500 font-semibold">
+                                        <span class="text-rose-500"><i class="fas fa-heart mr-1"></i>384</span>
+                                        <span><i class="far fa-comment mr-1"></i>28</span>
+                                        <span><i class="far fa-bookmark mr-1"></i>Save</span>
+                                        <span class="text-primary font-bold">NCVT <i class="fas fa-external-link-alt text-[9px]"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl border border-gray-200 p-2.5 shadow-sm flex items-center gap-2.5">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shrink-0">
+                                    <i class="fas fa-briefcase text-base"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">💼 Jobs • 5h ago</span>
+                                    <div class="text-xs font-bold text-gray-900 truncate mt-0.5">Railway Technician &amp; ALP: 18,000+ Posts</div>
+                                    <div class="text-[10px] text-gray-500">Electrician, Fitter, Welder eligible</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Bottom Navigation -->
+                        <div class="bg-white border-t border-gray-200 px-3 py-2 flex justify-around text-[10px] font-semibold text-gray-400">
+                            <div class="flex flex-col items-center"><i class="fas fa-comments text-xs mb-0.5"></i>Chat</div>
+                            <div class="flex flex-col items-center"><i class="fas fa-home text-xs mb-0.5"></i>Home</div>
+                            <div class="flex flex-col items-center"><i class="fas fa-tools text-xs mb-0.5"></i>Trade</div>
+                            <div class="flex flex-col items-center"><i class="fas fa-tasks text-xs mb-0.5"></i>Test</div>
+                            <div class="flex flex-col items-center text-primary font-bold"><i class="fas fa-newspaper text-xs mb-0.5"></i>H-News</div>
+                        </div>
+                    </div>
+                    <span class="mt-2.5 text-sm font-medium text-gray-500">H-News Screen (Trade Filter, 30s Clips &amp; Job Alerts)</span>
                 </div>
             </div>
 
-            <!-- 8. Extra Materials Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10 mb-20">
-                <div class="md:w-1/2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=Extra+Material+Screen" alt="Extra Materials Screen" class="rounded-2xl shadow-xl max-h-[450px]">
+            <!-- 8. Extra Material Screen -->
+            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <!-- Realistic Extra Material Phone UI Mockup -->
+                <div class="lg:w-5/12 w-full flex flex-col items-center">
+                    <div class="w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-slate-50 shadow-2xl overflow-hidden">
+                        <!-- Status Bar -->
+                        <div class="bg-indigo-50 px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-bold text-gray-800">
+                            <span>9:41</span>
+                            <div class="w-16 h-3.5 bg-gray-900 rounded-full"></div>
+                            <div class="flex items-center gap-1"><i class="fas fa-signal text-[10px]"></i><i class="fas fa-wifi text-[10px]"></i><i class="fas fa-battery-full text-[10px]"></i></div>
+                        </div>
+                        <!-- Top Header -->
+                        <div class="bg-indigo-50 px-4 py-2.5 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-700 text-xs"><i class="fas fa-arrow-left"></i></span>
+                                <span class="font-extrabold text-gray-900 text-sm">Extra Material</span>
+                            </div>
+                            <span class="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center text-xs shadow-sm"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <!-- Search Bar -->
+                        <div class="px-3 pt-2 pb-1.5">
+                            <div class="bg-white rounded-xl border border-gray-200 px-3 py-1.5 flex items-center gap-2 text-[11px] text-gray-400">
+                                <i class="fas fa-search"></i>
+                                <span>Search photos, PDFs, videos...</span>
+                            </div>
+                        </div>
+                        <!-- Tabs: All / Photo / PDF / Video -->
+                        <div class="px-3 py-1.5 flex gap-1.5 text-[11px] font-bold">
+                            <span class="px-3 py-1 rounded-full bg-primary text-white shadow-sm">All</span>
+                            <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700">Photo</span>
+                            <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700">PDF</span>
+                            <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700">Video</span>
+                        </div>
+                        <!-- Material Cards -->
+                        <div class="p-3 space-y-2.5">
+                            <!-- Featured Banner -->
+                            <div class="rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white p-3 shadow-sm flex items-center justify-between">
+                                <div>
+                                    <div class="text-[10px] uppercase tracking-wider font-bold text-orange-100">Exam Special Pack</div>
+                                    <div class="text-xs font-extrabold">ITI Formula &amp; Symbols Charts</div>
+                                </div>
+                                <i class="fas fa-layer-group text-xl text-white/90"></i>
+                            </div>
+                            <!-- Item 1: Photo -->
+                            <div class="bg-white rounded-2xl border border-gray-200 p-2.5 flex items-center gap-2.5 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i class="fas fa-image"></i></div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-bold text-gray-900 truncate">Engineering Drawing Symbols &amp; Charts</div>
+                                    <div class="text-[10px] text-gray-500">Photo • 1.8 MB • 12 Oct</div>
+                                </div>
+                                <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">View</span>
+                            </div>
+                            <!-- Item 2: PDF -->
+                            <div class="bg-white rounded-2xl border border-gray-200 p-2.5 flex items-center gap-2.5 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0"><i class="fas fa-file-pdf"></i></div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-bold text-gray-900 truncate">ITI All Trades Extra Study Notes PDF</div>
+                                    <div class="text-[10px] text-gray-500">PDF • 4.2 MB • 28 Pages</div>
+                                </div>
+                                <span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Read</span>
+                            </div>
+                            <!-- Item 3: Video -->
+                            <div class="bg-white rounded-2xl border border-gray-200 p-2.5 flex items-center gap-2.5 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-orange-50 text-primary flex items-center justify-center shrink-0"><i class="fas fa-play-circle"></i></div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-bold text-gray-900 truncate">Transformer Working Principle Video</div>
+                                    <div class="text-[10px] text-gray-500">Video • 12:45 Mins</div>
+                                </div>
+                                <span class="text-[10px] font-bold text-primary bg-orange-50 px-2 py-0.5 rounded-full">Play</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="mt-2.5 text-sm font-medium text-gray-500">Extra Material Screen (Photo, PDF &amp; Video Hub)</span>
                 </div>
-                <div class="md:w-1/2">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-book-open text-primary mr-2"></i> Extra Material Screen</h3>
-                    <p class="text-gray-600 mb-4 leading-relaxed text-lg">
-                        Regular course ke alawa, is screen me aapko extra study materials milenge. Jaise PDF notes, workshop calculation & science formulas, engineering drawing ke tips, aur short notes jo exam time me revision ke kaam aate hain.
-                    </p>
+
+                <div class="lg:w-7/12 w-full space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-book-open"></i></span>
+                            <span>Extra Material Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for Extra Material Screen">
+                            <button type="button" id="extra-btn-en" onclick="setScreenLang('extra', 'en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="extra-btn-hi" onclick="setScreenLang('extra', 'hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="extra-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            Beyond the standard syllabus, the <strong>Extra Material Screen</strong> gives students a dedicated vault of high-yield revision charts, solved question banks, PDF notes, and practical demo videos:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>All / Photo / PDF / Video Filter Tabs:</strong> Filter resources cleanly by format—browse <strong>HD Circuit &amp; ED Symbol Photos</strong>, <strong>Multi-page Study PDFs</strong>, or <strong>Practical Demo Videos</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Instant Search &amp; Smart Cards:</strong> Quickly search any formula sheet, wiring diagram, or CBT question bank PDF with clear file size, page count, and duration badges.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Built-In Photo, PDF &amp; Video Viewers:</strong> Open photos in full-screen preview, read PDF study notes inside the app, and play practical videos seamlessly.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>+ Add &amp; Manage Resources:</strong> Teachers and authorized users can add new Photos, PDFs, or Videos with one tap on the <strong>+</strong> button and manage saved items anytime.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="extra-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            नियमित सिलेबस के अलावा, <strong>एक्स्ट्रा मटेरियल स्क्रीन (Extra Material Screen)</strong> छात्रों को परीक्षा के समय तेज़ रिवीजन के लिए ज़रूरी चार्ट्स, PDF नोट्स और प्रैक्टिकल वीडियो एक जगह देती है:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>All / Photo / PDF / Video टैब्स:</strong> एक टैप में सामग्री चुनें — <strong>Photo</strong> (डायग्राम और सिंबल चार्ट), <strong>PDF</strong> (रिवीजन नोट्स व प्रश्न बैंक) और <strong>Video</strong> (प्रैक्टिकल डेमो लेक्चर)।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>तेज़ सर्च बार और स्पष्ट विवरण:</strong> सर्च बार से कोई भी टॉपिक तुरंत खोजें और हर फाइल का साइज, पेज संख्या या वीडियो समय देखें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>ऐप के अंदर ही व्यूअर व प्लेयर:</strong> डायग्राम को फुल-स्क्रीन में देखें, PDF नोट्स पढ़ें और बिना बाहर जाए प्रैक्टिकल वीडियो चलाएं।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>+ Add और मैनेजमेंट सुविधा:</strong> ऊपर दिए <strong>+</strong> बटन से नई Photo, PDF या Video जोड़ें और अपनी स्टडी सामग्री को आसानी से व्यवस्थित रखें।</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
             <!-- 9. Fun Learning Games Screen -->
-            <div class="flex flex-col md:flex-row items-center gap-10">
-                <div class="md:w-1/2 flex justify-center">
-                    <img src="https://placehold.co/350x650/f97316/ffffff?text=Games+Screen" alt="Games Screen" class="rounded-2xl shadow-xl max-h-[450px]">
+            <div class="flex flex-col lg:flex-row items-center gap-10 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+                <div class="lg:w-7/12 w-full order-2 lg:order-1 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center"><i class="fas fa-gamepad"></i></span>
+                            <span>Fun Learning Games Screen</span>
+                        </h3>
+
+                        <!-- Language Toggle (Default: English) -->
+                        <div class="inline-flex items-center bg-gray-100 p-1 rounded-full border border-gray-200 shadow-inner" role="group" aria-label="Language Toggle for Games Screen">
+                            <button type="button" id="games-btn-en" onclick="setScreenLang('games', 'en')" class="px-4 py-1.5 rounded-full text-sm font-bold transition bg-primary text-white shadow-sm">
+                                English
+                            </button>
+                            <button type="button" id="games-btn-hi" onclick="setScreenLang('games', 'hi')" class="px-4 py-1.5 rounded-full text-sm font-bold transition text-gray-700 hover:text-primary">
+                                हिंदी
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- English Description (Shown by Default) -->
+                    <div id="games-desc-en" class="space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            Learning technical concepts doesn't have to be boring! The <strong>Fun Learning Games Screen</strong> turns ITI revision into a rewarding game zone with <strong>6 interactive mini-games</strong>, XP levels, and leaderboards:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>6 Exciting ITI &amp; Brain Mini-Games:</strong> Play <strong>Rapid Fire Blitz</strong> (30s timed MCQs), <strong>Circuit Connect</strong> (wiring &amp; switch logic puzzle), <strong>Symbol Matcher</strong> (tools &amp; electrical symbols), <strong>True / False Master</strong>, <strong>Tic Tac Toe</strong>, and <strong>Bubble Tubs</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Coins, XP Points &amp; Daily Streak:</strong> Earn bonus Coins and XP on every completed round, maintain your daily study streak, and complete the <em>Daily Quest</em>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Student Leaderboard &amp; Sound Controls:</strong> Compete with top learners across trades on the live rank board and toggle game sound effects anytime.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Concept Reinforcement:</strong> Every quiz &amp; puzzle gives instant explanations so you memorize safety rules, electrical circuits, and tools effortlessly.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hindi Description (Hidden by Default, Toggled via Button) -->
+                    <div id="games-desc-hi" class="hidden space-y-4 text-gray-800 text-base md:text-[17px] leading-relaxed">
+                        <p>
+                            अब पढ़ाई के साथ-साथ मज़ेदार तरीके से अभ्यास करें! <strong>फन लर्निंग गेम्स स्क्रीन (Fun Learning Games Screen)</strong> में <strong>6 शानदार शैक्षणिक मिनी-गेम्स</strong>, कॉइन्स, XP और लीडरबोर्ड दिए गए हैं:
+                        </p>
+                        <ul class="space-y-2.5">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>6 मज़ेदार मिनी-गेम्स:</strong> <strong>Rapid Fire Blitz</strong> (30 सेकंड क्विज़), <strong>Circuit Connect</strong> (वायरिंग सर्किट पहेली), <strong>Symbol Matcher</strong> (टूल्स और सिंबल मैच), <strong>True / False Master</strong>, <strong>Tic Tac Toe</strong> और <strong>Bubble Tubs</strong> खेलें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>Coins, XP और Daily Streak:</strong> हर गेम जीतकर Coins और XP कमाएं, अपना Daily Streak बढ़ाएं और <em>Daily Quest</em> पूरा करके बोनस पाएं।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>लीडरबोर्ड और साउंड कंट्रोल:</strong> अन्य ITI छात्रों के साथ रैंक मुकाबला करें और एक टैप में साउंड ऑन/ऑफ करें।</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-primary mt-1.5 shrink-0"></i>
+                                <span><strong>खेल-खेल में पक्की तैयारी:</strong> हर सवाल व पहेली के बाद सही व्याख्या मिलती है जिससे सेफ्टी नियम, सर्किट और टूल्स आसानी से याद हो जाते हैं।</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="md:w-1/2">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4"><i class="fas fa-gamepad text-primary mr-2"></i> Fun Learning Games Screen</h3>
-                    <p class="text-gray-600 mb-4 leading-relaxed text-lg">
-                        Padhai ke beech thoda break lene ke liye Games screen add ki gayi hai. Yahan aap educational mini-games khel sakte hain jo aapke dimag ko refresh karte hain aur technical knowledge ko majedar tarike se badhate hain.
-                    </p>
+
+                <!-- Realistic Fun Learning Games Phone UI Mockup -->
+                <div class="lg:w-5/12 w-full order-1 lg:order-2 flex flex-col items-center">
+                    <div class="w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-slate-50 shadow-2xl overflow-hidden">
+                        <!-- Status Bar -->
+                        <div class="bg-indigo-950 px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-bold text-white">
+                            <span>9:41</span>
+                            <div class="w-16 h-3.5 bg-black rounded-full"></div>
+                            <div class="flex items-center gap-1"><i class="fas fa-signal text-[10px]"></i><i class="fas fa-wifi text-[10px]"></i><i class="fas fa-battery-full text-[10px]"></i></div>
+                        </div>
+                        <!-- Dark Indigo Game Header -->
+                        <div class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-800 text-white px-3.5 py-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[10px]"><i class="fas fa-arrow-left"></i></span>
+                                    <span class="font-extrabold text-xs">ITI Game Zone</span>
+                                </div>
+                                <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[10px]"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 text-center">
+                                <div class="bg-white/10 rounded-xl py-1 px-1.5">
+                                    <div class="text-[9px] text-amber-200 font-bold"><i class="fas fa-coins mr-0.5"></i>Coins</div>
+                                    <div class="text-xs font-extrabold">350</div>
+                                </div>
+                                <div class="bg-white/10 rounded-xl py-1 px-1.5">
+                                    <div class="text-[9px] text-indigo-200 font-bold"><i class="fas fa-star mr-0.5"></i>XP</div>
+                                    <div class="text-xs font-extrabold">1,420</div>
+                                </div>
+                                <div class="bg-white/10 rounded-xl py-1 px-1.5">
+                                    <div class="text-[9px] text-orange-200 font-bold"><i class="fas fa-fire mr-0.5"></i>Streak</div>
+                                    <div class="text-xs font-extrabold">5 Days</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Games Grid -->
+                        <div class="p-3 space-y-2.5">
+                            <div class="flex items-center justify-between text-[11px] font-extrabold text-gray-800">
+                                <span>🎮 Choose Mini Game</span>
+                                <span class="text-indigo-600">6 Games Active</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-white">
+                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-orange-500 to-amber-500 shadow-sm">
+                                    <div class="flex justify-between items-center mb-1"><i class="fas fa-bolt text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">HOT</span></div>
+                                    <div class="text-[11px] font-extrabold leading-tight">Rapid Fire Blitz</div>
+                                    <div class="text-[9px] text-orange-100 mt-0.5">+50 Coins</div>
+                                </div>
+                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-indigo-600 to-blue-500 shadow-sm">
+                                    <div class="flex justify-between items-center mb-1"><i class="fas fa-plug text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">PUZZLE</span></div>
+                                    <div class="text-[11px] font-extrabold leading-tight">Circuit Connect</div>
+                                    <div class="text-[9px] text-blue-100 mt-0.5">+75 Coins</div>
+                                </div>
+                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-teal-600 to-green-500 shadow-sm">
+                                    <div class="flex justify-between items-center mb-1"><i class="fas fa-tools text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">POPULAR</span></div>
+                                    <div class="text-[11px] font-extrabold leading-tight">Symbol Matcher</div>
+                                    <div class="text-[9px] text-green-100 mt-0.5">+40 Coins</div>
+                                </div>
+                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-purple-600 to-pink-500 shadow-sm">
+                                    <div class="flex justify-between items-center mb-1"><i class="fas fa-brain text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">FUN</span></div>
+                                    <div class="text-[11px] font-extrabold leading-tight">True / False</div>
+                                    <div class="text-[9px] text-pink-100 mt-0.5">+30 Coins</div>
+                                </div>
+                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-violet-700 to-purple-500 shadow-sm">
+                                    <div class="flex justify-between items-center mb-1"><i class="fas fa-th text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">NEW</span></div>
+                                    <div class="text-[11px] font-extrabold leading-tight">Tic Tac Toe</div>
+                                    <div class="text-[9px] text-purple-100 mt-0.5">+40 Coins</div>
+                                </div>
+                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-rose-600 to-pink-500 shadow-sm">
+                                    <div class="flex justify-between items-center mb-1"><i class="fas fa-braille text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">NEW</span></div>
+                                    <div class="text-[11px] font-extrabold leading-tight">Bubble Tubs</div>
+                                    <div class="text-[9px] text-rose-100 mt-0.5">+60 Coins</div>
+                                </div>
+                            </div>
+                            <!-- Mini Leaderboard Strip -->
+                            <div class="bg-white rounded-xl border border-gray-200 p-2 flex items-center justify-between text-[10px]">
+                                <div class="flex items-center gap-1.5 font-bold text-gray-800">
+                                    <i class="fas fa-trophy text-amber-500"></i>
+                                    <span>#1 Rahul Sharma (Electrician)</span>
+                                </div>
+                                <span class="font-extrabold text-indigo-600">2,450 XP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="mt-2.5 text-sm font-medium text-gray-500">Fun Learning Games Lobby (6 Mini-Games &amp; Leaderboard)</span>
                 </div>
             </div>
 
@@ -909,10 +1331,10 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl md:text-4xl font-bold mb-6">Apni ITI ki taiyari aaj hi shuru karein!</h2>
             <p class="text-lg text-orange-100 mb-8">Niraj ITI App download karein aur upar diye gaye sabhi modern features aur screens ka faida uthayein. Bilkul free aur easy to use!</p>
-            <button class="bg-white text-primary px-10 py-4 rounded-full font-bold text-xl hover:bg-gray-100 transition shadow-xl transform hover:scale-105 flex items-center mx-auto">
+            <button type="button" onclick="openInfoModal('download')" class="bg-white text-primary px-10 py-4 rounded-full font-bold text-xl hover:bg-gray-100 transition shadow-xl transform hover:scale-105 flex items-center mx-auto">
                 <i class="fa-brands fa-android mr-3 text-2xl"></i> Download APK Now
             </button>
-            <p class="mt-4 text-sm text-orange-200">* Available for Android Smartphones</p>
+            <p class="mt-4 text-sm text-orange-200">* Available for Android Smartphones &bull; <a href="cbt-test.html" class="underline hover:text-white">Or start Live CBT Mock Test online</a></p>
         </div>
     </section>
 
@@ -936,9 +1358,12 @@
             <div>
                 <h3 class="text-lg font-bold text-white mb-4">Important Links</h3>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="#" class="hover:text-primary transition">Privacy Policy</a></li>
-                    <li><a href="#" class="hover:text-primary transition">Terms & Conditions</a></li>
-                    <li><a href="#" class="hover:text-primary transition">Help & Support</a></li>
+                    <li><a href="cbt-test.html" class="hover:text-primary transition">Live CBT Mock Test</a></li>
+                    <li><a href="nimi-question-bank.html" class="hover:text-primary transition">NIMI Question Bank (80 Modules)</a></li>
+                    <li><a href="basic-electronics.html" class="hover:text-primary transition">Basic Electronics MCQ &amp; Q&amp;A</a></li>
+                    <li><button type="button" id="privacy" onclick="openInfoModal('privacy')" class="hover:text-primary transition text-left">Privacy Policy</button></li>
+                    <li><button type="button" id="terms" onclick="openInfoModal('terms')" class="hover:text-primary transition text-left">Terms &amp; Conditions</button></li>
+                    <li><button type="button" id="support" onclick="openInfoModal('support')" class="hover:text-primary transition text-left">Help &amp; Support</button></li>
                 </ul>
             </div>
 
@@ -962,6 +1387,23 @@
             &copy; 2026-27 Niraj ITI App. All rights reserved.
         </div>
     </footer>
+
+    <!-- Info / Download / Policy Modal -->
+    <div id="site-info-modal" onclick="closeInfoModal()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="relative max-w-lg w-full bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-gray-100" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeInfoModal()" aria-label="Close dialog" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-primary flex items-center justify-center transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <span id="info-modal-icon" class="w-11 h-11 rounded-2xl bg-secondary text-primary flex items-center justify-center text-xl">
+                    <i class="fas fa-info-circle"></i>
+                </span>
+                <h3 id="info-modal-title" class="text-xl font-extrabold text-gray-900">Niraj ITI App</h3>
+            </div>
+            <div id="info-modal-body" class="text-sm sm:text-base text-gray-700 leading-relaxed space-y-3"></div>
+            <div id="info-modal-actions" class="mt-6 flex flex-wrap justify-end gap-2.5"></div>
+        </div>
+    </div>
 
     <!-- JavaScript for Mobile Menu & Basic Electronics MCQs -->
     <script>
@@ -1213,6 +1655,81 @@
             renderCbtSlide(false);
             updateCbtPauseUI();
             startCbtAutoScroll();
+        })();
+
+        // Info / Download / Policy Modal
+        const infoModalContent = {
+            download: {
+                icon: '<i class="fa-brands fa-android"></i>',
+                title: 'Download Niraj ITI Android App',
+                body: `
+                    <p><strong>Niraj ITI App</strong> Android APK is currently being distributed through your ITI Instructor / Official Student Channel.</p>
+                    <p>To get the latest signed APK link directly, email us at <a href="mailto:nirajitiapp@gmail.com?subject=Request%20Niraj%20ITI%20App%20APK" class="text-primary font-bold underline">nirajitiapp@gmail.com</a>.</p>
+                    <p class="bg-orange-50 border border-orange-200 rounded-xl p-3 text-sm text-gray-800">
+                        <strong>Use Web Study Tools Now:</strong> You can already practice all <strong>80 NIMI Modules (3,021 MCQs)</strong>, <strong>Live CBT Mock Tests</strong>, and <strong>Basic Electronics MCQs</strong> right here in your browser!
+                    </p>
+                `,
+                actions: `
+                    <a href="cbt-test.html" class="px-4 py-2 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primaryDark transition">Start Live CBT Test</a>
+                    <a href="mailto:nirajitiapp@gmail.com?subject=Request%20Niraj%20ITI%20App%20APK" class="px-4 py-2 rounded-xl border border-primary text-primary font-bold text-sm hover:bg-secondary transition">Request APK via Email</a>
+                `
+            },
+            privacy: {
+                icon: '<i class="fas fa-user-shield"></i>',
+                title: 'Privacy Policy',
+                body: `
+                    <p>Niraj ITI App collects only essential student/teacher registration details (Name, Father's Name, Trade, College, Unit, Phone &amp; Email) strictly for profile verification by your chosen Class Teacher / Institute.</p>
+                    <p>Your profile details are never sold or shared with unauthorized third parties. You can update your details anytime from the Edit Profile section inside the app.</p>
+                `,
+                actions: `<button type="button" onclick="closeInfoModal()" class="px-5 py-2 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primaryDark transition">Close</button>`
+            },
+            terms: {
+                icon: '<i class="fas fa-file-contract"></i>',
+                title: 'Terms & Conditions',
+                body: `
+                    <p>All users must provide accurate details matching their ITI college records during registration. Fake or duplicate registrations may be rejected during teacher/admin verification.</p>
+                    <p>Study materials, NIMI question banks, and mock tests provided on Niraj ITI App and website are meant solely for educational and NCVT/SCVT exam preparation.</p>
+                `,
+                actions: `<button type="button" onclick="closeInfoModal()" class="px-5 py-2 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primaryDark transition">Close</button>`
+            },
+            support: {
+                icon: '<i class="fas fa-headset"></i>',
+                title: 'Help & Student Support',
+                body: `
+                    <p>Need help with registration, teacher verification, CBT tests, or trade study materials?</p>
+                    <p>Reach out to our support team anytime at <a href="mailto:nirajitiapp@gmail.com" class="text-primary font-bold underline">nirajitiapp@gmail.com</a>. Please include your Name, Trade, and College Name for faster assistance.</p>
+                `,
+                actions: `
+                    <a href="mailto:nirajitiapp@gmail.com" class="px-4 py-2 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primaryDark transition">Email Support</a>
+                    <button type="button" onclick="closeInfoModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 font-bold text-sm hover:bg-gray-100 transition">Close</button>
+                `
+            }
+        };
+
+        function openInfoModal(type) {
+            const modal = document.getElementById('site-info-modal');
+            const data = infoModalContent[type];
+            if (!modal || !data) return;
+            document.getElementById('info-modal-icon').innerHTML = data.icon;
+            document.getElementById('info-modal-title').textContent = data.title;
+            document.getElementById('info-modal-body').innerHTML = data.body;
+            document.getElementById('info-modal-actions').innerHTML = data.actions;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('site-info-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        (function checkHashModal() {
+            const hash = window.location.hash.replace('#', '');
+            if (['privacy', 'terms', 'support'].includes(hash)) {
+                openInfoModal(hash);
+            }
         })();
     </script>
 </body>

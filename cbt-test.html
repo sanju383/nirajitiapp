@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live CBT Mock Test - Niraj ITI App</title>
-    <meta name="description" content="Free ITI Electronic Mechanic Live NCVT CBT Mock Test with Countdown Timer, 20-Question Sets, Diagrams, Instant Result &amp; Test History on Niraj ITI App.">
+    <meta name="description" content="Free ITI Electronic Mechanic (38 Modules), Electrician (26 Modules) &amp; Fitter (16 Modules) Live NCVT CBT Mock Test with Countdown Timer, 20-Question Sets, Diagrams, Instant Result &amp; Test History on Niraj ITI App.">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sanju383.github.io/nirajitiapp/cbt-test.html">
     <link rel="icon" type="image/png" href="logo.png">
     <!-- Google Fonts: Poppins + Plus Jakarta Sans + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,18 +53,19 @@
                 </div>
 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-6 items-center">
+                <div class="hidden lg:flex space-x-5 items-center whitespace-nowrap">
                     <a href="index.html#register" class="text-gray-600 hover:text-primary transition text-sm font-medium">How to Register</a>
                     <a href="index.html#screens" class="text-gray-600 hover:text-primary transition text-sm font-medium">All Screens</a>
+                    <a href="cbt-test.html" class="text-primary font-bold transition text-sm">Live CBT Test</a>
                     <a href="basic-electronics.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">Basic Electronics</a>
-                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (38 Modules)</a>
+                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (80 Modules)</a>
                     <a href="index.html#download" class="bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm">
                         <i class="fa-brands fa-android mr-2"></i> Download App
                     </a>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
+                <div class="lg:hidden flex items-center">
                     <button id="mobile-menu-btn" aria-label="Menu" class="text-gray-600 hover:text-primary focus:outline-none">
                         <i class="fas fa-bars text-2xl"></i>
                     </button>
@@ -72,11 +74,12 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100">
             <a href="index.html#register" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">How to Register</a>
             <a href="index.html#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">All Screens &amp; Features</a>
+            <a href="cbt-test.html" class="block px-4 py-3 text-primary font-semibold bg-secondary/60">Live CBT Mock Test</a>
             <a href="basic-electronics.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">Basic Electronics MCQ &amp; Q&amp;A</a>
-            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (38 Modules)</a>
+            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (80 Modules)</a>
             <a href="index.html#download" class="block px-4 py-3 text-primary font-bold hover:bg-secondary"><i class="fa-brands fa-android mr-2"></i> Download App</a>
         </div>
     </nav>
@@ -107,9 +110,12 @@
 
                         <div id="cbt-trade-notice" class="hidden bg-orange-50 border border-orange-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div class="text-sm text-gray-700">
-                                <span class="font-bold text-gray-900" id="cbt-notice-trade-name">Trade</span> के CBT Mock Test सेट जल्द ही वेबसाइट पर जोड़े जा रहे हैं। अभी <strong>Electronic Mechanic (4 Semesters)</strong> और <strong>Fitter (4 Semesters)</strong> के लाइव CBT टेस्ट उपलब्ध हैं।
+                                <span class="font-bold text-gray-900" id="cbt-notice-trade-name">Trade</span> के CBT Mock Test सेट जल्द ही वेबसाइट पर जोड़े जा रहे हैं। अभी <strong>Electronic Mechanic (4 Semesters)</strong>, <strong>Electrician (4 Semesters)</strong> और <strong>Fitter (4 Semesters)</strong> के लाइव CBT टेस्ट उपलब्ध हैं।
                             </div>
                             <div class="flex flex-wrap gap-2 shrink-0">
+                                <button type="button" onclick="selectCbtTrade('electrician'); document.getElementById('cbt-sem-select').value='1'; document.getElementById('cbt-sem-select').dispatchEvent(new Event('change'));" class="px-3.5 py-2 rounded-xl bg-white border border-primary text-primary hover:bg-secondary font-bold text-xs sm:text-sm transition">
+                                    Electrician
+                                </button>
                                 <button type="button" onclick="selectCbtTrade('fitter'); document.getElementById('cbt-sem-select').value='1'; document.getElementById('cbt-sem-select').dispatchEvent(new Event('change'));" class="px-3.5 py-2 rounded-xl bg-white border border-primary text-primary hover:bg-secondary font-bold text-xs sm:text-sm transition">
                                     Fitter
                                 </button>
@@ -331,12 +337,18 @@
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 py-10 mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-400">
-            &copy; 2026-27 Niraj ITI App. All rights reserved.
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+            <span>&copy; 2026-27 Niraj ITI App. All rights reserved.</span>
+            <div class="flex flex-wrap gap-5">
+                <a href="index.html#privacy" class="hover:text-primary transition">Privacy Policy</a>
+                <a href="index.html#terms" class="hover:text-primary transition">Terms &amp; Conditions</a>
+                <a href="index.html#support" class="hover:text-primary transition">Help &amp; Support</a>
+            </div>
         </div>
     </footer>
 
     <script src="nimi/data/manifest.js"></script>
+    <script src="nimi/data/electrician/manifest.js"></script>
     <script src="nimi/data/fitter/manifest.js"></script>
     <script>
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -359,7 +371,7 @@
         (function () {
             const CBT_TRADES = [
                 { id: 'electronic_mechanic', name: 'Electronic Mechanic', semesters: 4, available: true, liveLabel: '1,004 MCQs' },
-                { id: 'electrician', name: 'Electrician', semesters: 4, available: false },
+                { id: 'electrician', name: 'Electrician', semesters: 4, available: true, liveLabel: '1,033 MCQs' },
                 { id: 'fitter', name: 'Fitter', semesters: 4, available: true, liveLabel: '984 MCQs' },
                 { id: 'wireman', name: 'Wireman', semesters: 4, available: false },
                 { id: 'welder', name: 'Welder', semesters: 2, available: false },
@@ -435,6 +447,9 @@
                 if (tradeId === 'electronic_mechanic') {
                     return Array.isArray(window.NIMI_MANIFEST) ? window.NIMI_MANIFEST : [];
                 }
+                if (tradeId === 'electrician') {
+                    return Array.isArray(window.NIMI_MANIFEST_ELECTRICIAN) ? window.NIMI_MANIFEST_ELECTRICIAN : [];
+                }
                 if (tradeId === 'fitter') {
                     return Array.isArray(window.NIMI_MANIFEST_FITTER) ? window.NIMI_MANIFEST_FITTER : [];
                 }
@@ -473,6 +488,15 @@
                         <option value="2">Semester 2 (Amplifiers, Oscillators, Digital, IC, CRO)</option>
                         <option value="3">Semester 3 (Communication, Microcontroller, Sensors, Fiber)</option>
                         <option value="4">Semester 4 (SMPS, UPS, Inverter, Solar, LCD/LED TV)</option>
+                        <option value="all">All Semesters Mixed (Random 20 Questions)</option>
+                    `;
+                } else if (trade.id === 'electrician') {
+                    semSelect.disabled = false;
+                    semSelect.innerHTML = `
+                        <option value="1">Semester 1 (Safety, Workshop, Wires &amp; Cables, Basic Electrical, Magnetism, AC Circuits)</option>
+                        <option value="2">Semester 2 (Cells &amp; Batteries, Wiring, Earthing, Illumination, Instruments, Domestic, Transformer)</option>
+                        <option value="3">Semester 3 (DC Generator, DC Motor, AC 3-Phase &amp; 1-Phase Motors, Alternator, Synchronous Motor)</option>
+                        <option value="4">Semester 4 (Electronics, Control Panel, Drives, Inverter &amp; UPS, Power Generation, T&amp;D, Relays)</option>
                         <option value="all">All Semesters Mixed (Random 20 Questions)</option>
                     `;
                 } else if (trade.id === 'fitter') {
