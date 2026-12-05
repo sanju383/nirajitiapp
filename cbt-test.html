@@ -93,15 +93,36 @@
                         </span>
                         <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900">Live CBT Mock Test</h1>
                         <p class="text-gray-600 mt-2 max-w-2xl mx-auto">
-                            अपना Semester और Quiz Set / Module चुनें और असली CBT परीक्षा की तरह लाइव टाइमर के साथ टेस्ट दें।
+                            अपना Trade, Semester और Quiz Set / Module चुनें और असली CBT परीक्षा की तरह लाइव टाइमर के साथ टेस्ट दें।
                         </p>
                     </div>
 
                     <div class="bg-white rounded-3xl shadow-md border border-gray-200 p-6 sm:p-8 space-y-6">
+                        <div>
+                            <label for="cbt-trade-select" class="block text-sm font-bold text-gray-700 mb-2">
+                                1. Trade चुनें (Select ITI Trade)
+                            </label>
+                            <select id="cbt-trade-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-semibold text-gray-800"></select>
+                        </div>
+
+                        <div id="cbt-trade-notice" class="hidden bg-orange-50 border border-orange-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div class="text-sm text-gray-700">
+                                <span class="font-bold text-gray-900" id="cbt-notice-trade-name">Trade</span> के CBT Mock Test सेट जल्द ही वेबसाइट पर जोड़े जा रहे हैं। अभी <strong>Electronic Mechanic (4 Semesters)</strong> और <strong>Fitter (4 Semesters)</strong> के लाइव CBT टेस्ट उपलब्ध हैं।
+                            </div>
+                            <div class="flex flex-wrap gap-2 shrink-0">
+                                <button type="button" onclick="selectCbtTrade('fitter'); document.getElementById('cbt-sem-select').value='1'; document.getElementById('cbt-sem-select').dispatchEvent(new Event('change'));" class="px-3.5 py-2 rounded-xl bg-white border border-primary text-primary hover:bg-secondary font-bold text-xs sm:text-sm transition">
+                                    Fitter
+                                </button>
+                                <button type="button" onclick="selectCbtTrade('electronic_mechanic')" class="px-4 py-2 rounded-xl bg-primary hover:bg-primaryDark text-white font-bold text-xs sm:text-sm transition">
+                                    Electronic Mechanic
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
                                 <label for="cbt-sem-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                    1. Semester चुनें
+                                    2. Semester चुनें
                                 </label>
                                 <select id="cbt-sem-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-medium">
                                     <option value="1">Semester 1 (Basic Workshop, AC/DC, Batteries, Instruments)</option>
@@ -114,7 +135,7 @@
 
                             <div>
                                 <label for="cbt-mod-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                    2. Module / Set चुनें
+                                    3. Module / Set चुनें
                                 </label>
                                 <select id="cbt-mod-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-medium">
                                 </select>
@@ -150,7 +171,7 @@
                                 <i class="fas fa-info-circle text-primary mr-1"></i>
                                 कोई Negative Marking नहीं है। समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।
                             </p>
-                            <button id="start-cbt-btn" type="button" onclick="startCbtTest()" class="w-full sm:w-auto bg-primary hover:bg-primaryDark text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+                            <button id="start-cbt-btn" type="button" onclick="startCbtTest()" class="w-full sm:w-auto bg-primary hover:bg-primaryDark text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
                                 <i class="fas fa-play-circle"></i> Start CBT Test Now
                             </button>
                         </div>
@@ -316,6 +337,7 @@
     </footer>
 
     <script src="nimi/data/manifest.js"></script>
+    <script src="nimi/data/fitter/manifest.js"></script>
     <script>
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -335,6 +357,45 @@
         }
 
         (function () {
+            const CBT_TRADES = [
+                { id: 'electronic_mechanic', name: 'Electronic Mechanic', semesters: 4, available: true, liveLabel: '1,004 MCQs' },
+                { id: 'electrician', name: 'Electrician', semesters: 4, available: false },
+                { id: 'fitter', name: 'Fitter', semesters: 4, available: true, liveLabel: '984 MCQs' },
+                { id: 'wireman', name: 'Wireman', semesters: 4, available: false },
+                { id: 'welder', name: 'Welder', semesters: 2, available: false },
+                { id: 'copa', name: 'Computer Operator & Programming Assistant (COPA)', semesters: 2, available: false },
+                { id: 'mmv', name: 'Mechanic Motor Vehicle (MMV)', semesters: 4, available: false },
+                { id: 'mechanic_diesel', name: 'Mechanic Diesel', semesters: 2, available: false },
+                { id: 'turner', name: 'Turner', semesters: 4, available: false },
+                { id: 'machinist', name: 'Machinist', semesters: 4, available: false },
+                { id: 'machinist_grinder', name: 'Machinist (Grinder)', semesters: 4, available: false },
+                { id: 'draughtsman_civil', name: 'Draughtsman (Civil)', semesters: 4, available: false },
+                { id: 'draughtsman_mechanical', name: 'Draughtsman (Mechanical)', semesters: 4, available: false },
+                { id: 'instrument_mechanic', name: 'Instrument Mechanic', semesters: 4, available: false },
+                { id: 'ictsm', name: 'Information & Communication Tech (ICTSM)', semesters: 4, available: false },
+                { id: 'plumber', name: 'Plumber', semesters: 2, available: false },
+                { id: 'rac', name: 'Refrigeration & Air Conditioning (RAC)', semesters: 4, available: false },
+                { id: 'tool_die_maker', name: 'Tool & Die Maker (Press Tools & Jigs)', semesters: 4, available: false },
+                { id: 'surveyor', name: 'Surveyor', semesters: 4, available: false },
+                { id: 'sheet_metal_worker', name: 'Sheet Metal Worker', semesters: 2, available: false },
+                { id: 'carpenter', name: 'Carpenter', semesters: 2, available: false },
+                { id: 'mason', name: 'Mason (Building Constructor)', semesters: 2, available: false },
+                { id: 'foundryman', name: 'Foundryman', semesters: 2, available: false },
+                { id: 'mechanic_agri', name: 'Mechanic Agricultural Machinery', semesters: 4, available: false },
+                { id: 'steno_english', name: 'Stenographer & Secretarial Assistant (English)', semesters: 2, available: false },
+                { id: 'steno_hindi', name: 'Stenographer & Secretarial Assistant (Hindi)', semesters: 2, available: false },
+                { id: 'dressmaking', name: 'Dressmaking', semesters: 2, available: false },
+                { id: 'sewing_tech', name: 'Sewing Technology', semesters: 2, available: false },
+                { id: 'fashion_design', name: 'Fashion Design & Technology', semesters: 2, available: false },
+                { id: 'digital_photographer', name: 'Digital Photographer', semesters: 2, available: false },
+                { id: 'dtp', name: 'Desktop Publishing Operator (DTP)', semesters: 2, available: false },
+                { id: 'basic_cosmetology', name: 'Basic Cosmetology', semesters: 2, available: false },
+                { id: 'food_production', name: 'Food Production (General)', semesters: 2, available: false },
+                { id: 'health_sanitary', name: 'Health Sanitary Inspector', semesters: 2, available: false },
+                { id: 'secretarial_practice', name: 'Secretarial Practice (English)', semesters: 2, available: false },
+                { id: 'cad_embroidery', name: 'Computer Aided Embroidery & Designing', semesters: 2, available: false }
+            ];
+
             const moduleCache = {};
             const pendingWaiters = {};
             const HISTORY_KEY = 'niraj_iti_cbt_history_v1';
@@ -348,6 +409,10 @@
             let currentTestTitle = '';
             let lastSelection = null;
 
+            const tradeSelect = document.getElementById('cbt-trade-select');
+            const tradeNotice = document.getElementById('cbt-trade-notice');
+            const noticeTradeName = document.getElementById('cbt-notice-trade-name');
+            const startCbtBtn = document.getElementById('start-cbt-btn');
             const semSelect = document.getElementById('cbt-sem-select');
             const modSelect = document.getElementById('cbt-mod-select');
             const setupQCount = document.getElementById('setup-q-count');
@@ -366,11 +431,17 @@
                 }
             };
 
-            function getManifest() {
-                return Array.isArray(window.NIMI_MANIFEST) ? window.NIMI_MANIFEST : [];
+            function getManifest(tradeId = tradeSelect.value) {
+                if (tradeId === 'electronic_mechanic') {
+                    return Array.isArray(window.NIMI_MANIFEST) ? window.NIMI_MANIFEST : [];
+                }
+                if (tradeId === 'fitter') {
+                    return Array.isArray(window.NIMI_MANIFEST_FITTER) ? window.NIMI_MANIFEST_FITTER : [];
+                }
+                return [];
             }
 
-            function loadModuleScript(modId) {
+            function loadModuleScript(modId, tradeId = tradeSelect.value) {
                 return new Promise((resolve, reject) => {
                     if (moduleCache[modId]) {
                         resolve(moduleCache[modId]);
@@ -379,18 +450,75 @@
                     if (!pendingWaiters[modId]) pendingWaiters[modId] = [];
                     pendingWaiters[modId].push(resolve);
 
+                    const meta = getManifest(tradeId).find(m => m.id === modId);
                     const s = document.createElement('script');
-                    s.src = `nimi/data/${modId}.js`;
+                    s.src = (meta && meta.file) ? meta.file : `nimi/data/${modId}.js`;
                     s.onerror = () => reject(new Error(`Failed to load ${modId}`));
                     document.body.appendChild(s);
                 });
             }
 
+            function populateTradeOptions() {
+                tradeSelect.innerHTML = CBT_TRADES.map(t =>
+                    `<option value="${t.id}">${escapeHtml(t.name)}${t.available ? ` (Live • ${t.liveLabel})` : ' (Coming Soon)'}</option>`
+                ).join('');
+            }
+
+            function populateSemesterOptions() {
+                const trade = CBT_TRADES.find(t => t.id === tradeSelect.value) || CBT_TRADES[0];
+                if (trade.id === 'electronic_mechanic') {
+                    semSelect.disabled = false;
+                    semSelect.innerHTML = `
+                        <option value="1">Semester 1 (Basic Workshop, AC/DC, Batteries, Instruments)</option>
+                        <option value="2">Semester 2 (Amplifiers, Oscillators, Digital, IC, CRO)</option>
+                        <option value="3">Semester 3 (Communication, Microcontroller, Sensors, Fiber)</option>
+                        <option value="4">Semester 4 (SMPS, UPS, Inverter, Solar, LCD/LED TV)</option>
+                        <option value="all">All Semesters Mixed (Random 20 Questions)</option>
+                    `;
+                } else if (trade.id === 'fitter') {
+                    semSelect.disabled = false;
+                    semSelect.innerHTML = `
+                        <option value="1">Semester 1 (Safety, Basic Fitting, Sheet Metal, Welding)</option>
+                        <option value="2">Semester 2 (Drilling, Fitting Assembly, Turning, Maintenance)</option>
+                        <option value="3">Semester 3 (Assembly, Gauges, Pipe and Pipe fitting)</option>
+                        <option value="4">Semester 4 (Drill jig, Repairing, Hydraulic &amp; Pneumatics, Maintenance, Erection)</option>
+                        <option value="all">All Semesters Mixed (Random 20 Questions)</option>
+                    `;
+                } else {
+                    semSelect.disabled = false;
+                    const sems = Array.from({ length: trade.semesters }, (_, i) =>
+                        `<option value="${i + 1}">Semester ${i + 1}</option>`
+                    ).join('');
+                    semSelect.innerHTML = sems + `<option value="all">All Semesters Mixed</option>`;
+                }
+                populateModuleOptions();
+            }
+
+            window.selectCbtTrade = function (tradeId) {
+                tradeSelect.value = tradeId;
+                populateSemesterOptions();
+            };
+
             function populateModuleOptions() {
-                const manifest = getManifest();
+                const trade = CBT_TRADES.find(t => t.id === tradeSelect.value) || CBT_TRADES[0];
+                const manifest = getManifest(trade.id);
+                if (!trade.available || manifest.length === 0) {
+                    noticeTradeName.textContent = trade.name;
+                    tradeNotice.classList.remove('hidden');
+                    startCbtBtn.disabled = true;
+                    modSelect.disabled = true;
+                    modSelect.innerHTML = `<option value="">Coming Soon for ${escapeHtml(trade.name)}</option>`;
+                    setupQCount.textContent = 'Coming Soon';
+                    setupTimeLimit.textContent = '--';
+                    return;
+                }
+
                 const semVal = semSelect.value;
                 if (semVal === 'all') {
-                    modSelect.innerHTML = `<option value="mixed_all">All 38 Modules Mixed (20 Random Questions)</option>`;
+                    tradeNotice.classList.add('hidden');
+                    startCbtBtn.disabled = false;
+                    modSelect.disabled = false;
+                    modSelect.innerHTML = `<option value="mixed_all">All ${manifest.length} Live Modules Mixed (20 Random Questions)</option>`;
                     setupQCount.textContent = '20 Questions';
                     setupTimeLimit.textContent = '20 Minutes';
                     return;
@@ -398,6 +526,20 @@
 
                 const semNum = Number(semVal);
                 const mods = manifest.filter(m => m.sem === semNum);
+                if (mods.length === 0) {
+                    noticeTradeName.textContent = `${trade.name} (Semester ${semNum})`;
+                    tradeNotice.classList.remove('hidden');
+                    startCbtBtn.disabled = true;
+                    modSelect.disabled = true;
+                    modSelect.innerHTML = `<option value="">Coming Soon for Semester ${semNum}</option>`;
+                    setupQCount.textContent = 'Coming Soon';
+                    setupTimeLimit.textContent = '--';
+                    return;
+                }
+
+                tradeNotice.classList.add('hidden');
+                startCbtBtn.disabled = false;
+                modSelect.disabled = false;
                 modSelect.innerHTML =
                     `<option value="mixed_sem_${semNum}">Semester ${semNum} Mixed CBT Set (20 Random Questions)</option>` +
                     mods.map(m => `<option value="${m.id}">${escapeHtml(m.title)} (${m.count} Q)</option>`).join('');
@@ -406,6 +548,11 @@
 
             function updateSetupSummary() {
                 const val = modSelect.value;
+                if (!val) {
+                    setupQCount.textContent = 'Coming Soon';
+                    setupTimeLimit.textContent = '--';
+                    return;
+                }
                 if (val.startsWith('mixed_')) {
                     setupQCount.textContent = '20 Questions';
                     setupTimeLimit.textContent = '20 Minutes';
@@ -438,12 +585,16 @@
             }
 
             window.startCbtTest = async function () {
-                const manifest = getManifest();
+                const trade = CBT_TRADES.find(t => t.id === tradeSelect.value);
+                if (!trade || !trade.available) return;
+
+                const manifest = getManifest(trade.id);
                 if (manifest.length === 0) return;
 
                 const semVal = semSelect.value;
                 const modVal = modSelect.value;
-                lastSelection = { semVal, modVal };
+                if (!modVal) return;
+                lastSelection = { tradeId: trade.id, semVal, modVal };
 
                 showView('loading');
 
@@ -452,19 +603,19 @@
                     let targetCount = 20;
 
                     if (modVal === 'mixed_all') {
-                        currentTestTitle = 'All Semesters Mixed CBT Mock Test';
+                        currentTestTitle = `${trade.name} • Mixed CBT Mock Test`;
                         const pickedMods = shuffleArray(manifest).slice(0, 8);
-                        const loaded = await Promise.all(pickedMods.map(m => loadModuleScript(m.id)));
+                        const loaded = await Promise.all(pickedMods.map(m => loadModuleScript(m.id, trade.id)));
                         loaded.forEach(m => { pool = pool.concat(m.questions); });
                     } else if (modVal.startsWith('mixed_sem_')) {
                         const semNum = Number(semVal);
-                        currentTestTitle = `Semester ${semNum} Mixed CBT Mock Test`;
+                        currentTestTitle = `${trade.name} • Semester ${semNum} Mixed CBT Mock Test`;
                         const semMods = manifest.filter(m => m.sem === semNum);
-                        const loaded = await Promise.all(semMods.map(m => loadModuleScript(m.id)));
+                        const loaded = await Promise.all(semMods.map(m => loadModuleScript(m.id, trade.id)));
                         loaded.forEach(m => { pool = pool.concat(m.questions); });
                     } else {
-                        const mod = await loadModuleScript(modVal);
-                        currentTestTitle = `Sem ${mod.sem} • ${mod.title}`;
+                        const mod = await loadModuleScript(modVal, trade.id);
+                        currentTestTitle = `${trade.name} • Sem ${mod.sem} • ${mod.title}`;
                         pool = mod.questions.slice();
                         targetCount = Math.min(pool.length, 25);
                     }
@@ -562,9 +713,13 @@
                     const badgeCls = isSelected
                         ? 'bg-primary border-primary text-white'
                         : 'bg-white border-gray-300 text-gray-700';
+                    const optImgHtml = (q.oImgs && q.oImgs[idx])
+                        ? `<img src="${q.oImgs[idx]}" alt="${escapeHtml(opt)}" class="h-12 w-auto rounded border border-gray-200 bg-white p-1 object-contain">`
+                        : '';
                     return `
-                        <button type="button" onclick="selectCbtOption(${idx})" class="w-full text-left px-4 py-3.5 rounded-2xl border transition flex items-start gap-3 text-sm sm:text-base ${rowCls}">
-                            <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
+                        <button type="button" onclick="selectCbtOption(${idx})" class="w-full text-left px-4 py-3.5 rounded-2xl border transition flex items-center gap-3 text-sm sm:text-base ${rowCls}">
+                            <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${badgeCls}">${letters[idx]}</span>
+                            ${optImgHtml}
                             <span class="leading-snug">${escapeHtml(opt)}</span>
                         </button>
                     `;
@@ -748,6 +903,8 @@
 
             window.retakeSameCbtTest = function () {
                 if (lastSelection) {
+                    tradeSelect.value = lastSelection.tradeId || 'electronic_mechanic';
+                    populateSemesterOptions();
                     semSelect.value = lastSelection.semVal;
                     populateModuleOptions();
                     modSelect.value = lastSelection.modVal;
@@ -773,10 +930,16 @@
                 modal.classList.remove('flex');
             };
 
+            tradeSelect.addEventListener('change', populateSemesterOptions);
             semSelect.addEventListener('change', populateModuleOptions);
             modSelect.addEventListener('change', updateSetupSummary);
 
-            populateModuleOptions();
+            populateTradeOptions();
+            const urlTrade = new URLSearchParams(window.location.search).get('trade');
+            if (urlTrade && CBT_TRADES.some(t => t.id === urlTrade)) {
+                tradeSelect.value = urlTrade;
+            }
+            populateSemesterOptions();
             renderHistory();
         })();
     </script>

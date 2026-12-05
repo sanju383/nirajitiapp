@@ -93,17 +93,53 @@
     <section id="nimi-bank" class="py-16 bg-gradient-to-b from-gray-50 to-orange-50/40 border-t border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <span class="inline-block bg-gray-900 text-orange-400 font-bold px-4 py-1.5 rounded-full text-sm mb-3">
+                <span id="nimi-top-badge" class="inline-block bg-gray-900 text-orange-400 font-bold px-4 py-1.5 rounded-full text-sm mb-3">
                     <i class="fas fa-book-open-reader mr-1"></i> Official NIMI Question Bank • 4 Semesters • 38 Modules • 1,004 MCQs + Diagrams
                 </span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Electronic Mechanic — Module-Wise Question Bank</h2>
+                <h2 id="nimi-main-heading" class="text-3xl md:text-4xl font-extrabold text-gray-900">Electronic Mechanic — Module-Wise Question Bank</h2>
                 <p class="text-gray-600 mt-3 max-w-3xl mx-auto">
-                    सभी सवाल एक साथ लोड नहीं किए गए हैं — नीचे से पहले अपना <strong>Semester</strong> और फिर एक-एक करके अपना <strong>Module</strong> चुनें (Module 1, Module 2, Module 3...). हर Module के साथ उसके आधिकारिक चित्र (Diagrams) भी शामिल हैं।
+                    सभी सवाल एक साथ लोड नहीं किए गए हैं — नीचे से पहले अपना <strong>Trade</strong>, फिर <strong>Semester</strong> और उसके बाद एक-एक करके अपना <strong>Module</strong> चुनें (Module 1, Module 2, Module 3...). हर Module के साथ उसके आधिकारिक चित्र (Diagrams) भी शामिल हैं।
                 </p>
                 <div class="h-1 w-24 bg-primary mx-auto mt-4 rounded"></div>
             </div>
 
-            <!-- Semester Switcher -->
+            <!-- Step 1: Trade Selector -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-primary text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-base sm:text-lg leading-tight">Select Your Trade <span class="text-gray-500 font-medium text-sm">(अपना ट्रेड चुनें)</span></h3>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5" id="nimi-trade-cat-tabs">
+                        <button type="button" data-cat="all" onclick="setNimiTradeCategory('all')" class="px-3 py-1 rounded-full text-xs font-bold bg-primary text-white transition">All (36)</button>
+                        <button type="button" data-cat="engineering" onclick="setNimiTradeCategory('engineering')" class="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700 hover:bg-orange-50 hover:text-primary transition">Engineering (23)</button>
+                        <button type="button" data-cat="non-engineering" onclick="setNimiTradeCategory('non-engineering')" class="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700 hover:bg-orange-50 hover:text-primary transition">Non-Engineering (13)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-3.5">
+                    <div class="md:col-span-7">
+                        <label for="nimi-trade-select" class="sr-only">ITI Trade चुनें</label>
+                        <select id="nimi-trade-select" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-semibold text-gray-800"></select>
+                    </div>
+                    <div class="md:col-span-5 relative">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input id="nimi-trade-search" type="text" aria-label="Trade खोजें" placeholder="Trade खोजें (e.g. Electrician, Fitter, COPA)..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-primary text-sm">
+                    </div>
+                </div>
+
+                <div id="nimi-trade-pills" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Step 2: Semester Switcher -->
+            <div class="mb-2 text-center">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-500">
+                    <span class="w-5 h-5 rounded-full bg-gray-800 text-white text-[11px] inline-flex items-center justify-center">2</span>
+                    Semester चुनें
+                </span>
+            </div>
             <div class="flex flex-wrap justify-center gap-2.5 mb-6" id="nimi-sem-tabs"></div>
 
             <!-- Module Selector Grid (for selected Semester) -->
@@ -119,7 +155,7 @@
             </div>
 
             <!-- Active Module Banner & Controls -->
-            <div class="bg-white rounded-2xl shadow-md p-4 sm:p-5 mb-6 border border-orange-100">
+            <div id="nimi-active-banner" class="bg-white rounded-2xl shadow-md p-4 sm:p-5 mb-6 border border-orange-100">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4 pb-4 border-b border-gray-100">
                     <div>
                         <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1" id="nimi-active-badge">Semester 1 • Module 1</div>
@@ -174,7 +210,7 @@
             <div id="nimi-questions-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
 
             <!-- Bottom Module Next/Prev Navigation -->
-            <div class="mt-8 flex flex-wrap justify-between items-center gap-3 bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
+            <div id="nimi-bottom-nav" class="mt-8 flex flex-wrap justify-between items-center gap-3 bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
                 <button onclick="navigateNimiModule(-1)" id="nimi-prev-bottom" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-gray-300 text-gray-700 hover:bg-gray-100 transition disabled:opacity-40">
                     <i class="fas fa-arrow-left mr-2"></i> पिछला Module
                 </button>
@@ -246,6 +282,7 @@
     </footer>
 
     <script src="nimi/data/manifest.js"></script>
+    <script src="nimi/data/fitter/manifest.js"></script>
     <script>
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -264,19 +301,68 @@
             return String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
         (function () {
+            const ITI_TRADES = [
+                { id: 'electronic_mechanic', name: 'Electronic Mechanic', category: 'engineering', semesters: 4, duration: '2 Years', available: true, liveLabel: '1,004 MCQs', popular: true },
+                { id: 'electrician', name: 'Electrician', category: 'engineering', semesters: 4, duration: '2 Years', available: false, popular: true },
+                { id: 'fitter', name: 'Fitter', category: 'engineering', semesters: 4, duration: '2 Years', available: true, liveLabel: '984 MCQs', popular: true },
+                { id: 'wireman', name: 'Wireman', category: 'engineering', semesters: 4, duration: '2 Years', available: false, popular: true },
+                { id: 'welder', name: 'Welder', category: 'engineering', semesters: 2, duration: '1 Year', available: false, popular: true },
+                { id: 'copa', name: 'Computer Operator & Programming Assistant (COPA)', shortName: 'COPA', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false, popular: true },
+                { id: 'mmv', name: 'Mechanic Motor Vehicle (MMV)', shortName: 'MMV', category: 'engineering', semesters: 4, duration: '2 Years', available: false, popular: true },
+                { id: 'mechanic_diesel', name: 'Mechanic Diesel', category: 'engineering', semesters: 2, duration: '1 Year', available: false, popular: true },
+                { id: 'turner', name: 'Turner', category: 'engineering', semesters: 4, duration: '2 Years', available: false, popular: true },
+                { id: 'machinist', name: 'Machinist', category: 'engineering', semesters: 4, duration: '2 Years', available: false, popular: true },
+                { id: 'rac', name: 'Refrigeration & Air Conditioning (RAC)', shortName: 'RAC', category: 'engineering', semesters: 4, duration: '2 Years', available: false, popular: true },
+                { id: 'plumber', name: 'Plumber', category: 'engineering', semesters: 2, duration: '1 Year', available: false, popular: true },
+                { id: 'machinist_grinder', name: 'Machinist (Grinder)', category: 'engineering', semesters: 4, duration: '2 Years', available: false },
+                { id: 'draughtsman_civil', name: 'Draughtsman (Civil)', category: 'engineering', semesters: 4, duration: '2 Years', available: false },
+                { id: 'draughtsman_mechanical', name: 'Draughtsman (Mechanical)', category: 'engineering', semesters: 4, duration: '2 Years', available: false },
+                { id: 'instrument_mechanic', name: 'Instrument Mechanic', category: 'engineering', semesters: 4, duration: '2 Years', available: false },
+                { id: 'ictsm', name: 'Information & Communication Tech (ICTSM)', shortName: 'ICTSM', category: 'engineering', semesters: 4, duration: '2 Years', available: false },
+                { id: 'tool_die_maker', name: 'Tool & Die Maker (Press Tools & Jigs)', category: 'engineering', semesters: 4, duration: '2 Years', available: false },
+                { id: 'surveyor', name: 'Surveyor', category: 'engineering', semesters: 4, duration: '2 Years', available: false },
+                { id: 'sheet_metal_worker', name: 'Sheet Metal Worker', category: 'engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'carpenter', name: 'Carpenter', category: 'engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'mason', name: 'Mason (Building Constructor)', category: 'engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'foundryman', name: 'Foundryman', category: 'engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'mechanic_agri', name: 'Mechanic Agricultural Machinery', category: 'engineering', semesters: 4, duration: '2 Years', available: false },
+                { id: 'steno_english', name: 'Stenographer & Secretarial Assistant (English)', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'steno_hindi', name: 'Stenographer & Secretarial Assistant (Hindi)', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'dressmaking', name: 'Dressmaking', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'sewing_tech', name: 'Sewing Technology', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'fashion_design', name: 'Fashion Design & Technology', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'digital_photographer', name: 'Digital Photographer', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'dtp', name: 'Desktop Publishing Operator (DTP)', shortName: 'DTP', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'basic_cosmetology', name: 'Basic Cosmetology', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'food_production', name: 'Food Production (General)', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'health_sanitary', name: 'Health Sanitary Inspector', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'secretarial_practice', name: 'Secretarial Practice (English)', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false },
+                { id: 'cad_embroidery', name: 'Computer Aided Embroidery & Designing', category: 'non-engineering', semesters: 2, duration: '1 Year', available: false }
+            ];
+
             const nimiCache = {};
             const nimiAnswers = {};
+            let activeTradeId = 'electronic_mechanic';
+            let activeTradeCategory = 'all';
+            let showAllTradePills = false;
             let activeSem = 1;
             let activeModuleId = null;
             let nimiShowAllAnswers = false;
             let nimiImgOnly = false;
 
+            const topBadgeEl = document.getElementById('nimi-top-badge');
+            const mainHeadingEl = document.getElementById('nimi-main-heading');
+            const tradeSelectEl = document.getElementById('nimi-trade-select');
+            const tradeSearchEl = document.getElementById('nimi-trade-search');
+            const tradePillsEl = document.getElementById('nimi-trade-pills');
             const semTabsEl = document.getElementById('nimi-sem-tabs');
             const semHeadingEl = document.getElementById('nimi-sem-heading');
             const moduleListEl = document.getElementById('nimi-module-list');
+            const activeBannerEl = document.getElementById('nimi-active-banner');
             const activeBadgeEl = document.getElementById('nimi-active-badge');
             const activeTitleEl = document.getElementById('nimi-active-title');
             const qContainerEl = document.getElementById('nimi-questions-container');
+            const bottomNavEl = document.getElementById('nimi-bottom-nav');
             const countLabelEl = document.getElementById('nimi-count-label');
             const searchEl = document.getElementById('nimi-search');
             const imgFilterBtn = document.getElementById('nimi-img-filter-btn');
@@ -290,26 +376,225 @@
                 }
             };
 
-            function getManifest() {
-                return Array.isArray(window.NIMI_MANIFEST) ? window.NIMI_MANIFEST : [];
+            function getManifest(tradeId = activeTradeId) {
+                if (tradeId === 'electronic_mechanic') {
+                    return Array.isArray(window.NIMI_MANIFEST) ? window.NIMI_MANIFEST : [];
+                }
+                if (tradeId === 'fitter') {
+                    return Array.isArray(window.NIMI_MANIFEST_FITTER) ? window.NIMI_MANIFEST_FITTER : [];
+                }
+                return [];
             }
 
-            function renderSemTabs() {
-                const manifest = getManifest();
-                const semStats = [1, 2, 3, 4].map(s => {
-                    const mods = manifest.filter(m => m.sem === s);
-                    const totalQ = mods.reduce((sum, m) => sum + m.count, 0);
-                    return { sem: s, mods: mods.length, q: totalQ };
+            function getActiveTrade() {
+                return ITI_TRADES.find(t => t.id === activeTradeId) || ITI_TRADES[0];
+            }
+
+            function getFilteredTrades() {
+                const q = tradeSearchEl.value.trim().toLowerCase();
+                return ITI_TRADES.filter(t => {
+                    if (activeTradeCategory !== 'all' && t.category !== activeTradeCategory) return false;
+                    if (q) {
+                        const hay = `${t.name} ${t.shortName || ''} ${t.category}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+            }
+
+            function renderTradeSelector() {
+                const filtered = getFilteredTrades();
+
+                // Update category buttons
+                document.querySelectorAll('#nimi-trade-cat-tabs button').forEach(btn => {
+                    const isCat = btn.getAttribute('data-cat') === activeTradeCategory;
+                    btn.className = isCat
+                        ? 'px-3 py-1 rounded-full text-xs font-bold bg-primary text-white transition'
+                        : 'px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700 hover:bg-orange-50 hover:text-primary transition';
                 });
 
-                semTabsEl.innerHTML = semStats.map(st => {
-                    const isActive = st.sem === activeSem;
+                // Populate select dropdown (always include active trade if filtered out)
+                const dropdownList = filtered.length > 0 ? filtered : ITI_TRADES;
+                tradeSelectEl.innerHTML = dropdownList.map(t => {
+                    const tag = t.available ? ` (Live • ${t.liveLabel})` : ` (${t.duration} • Coming Soon)`;
+                    return `<option value="${t.id}">${escapeHtml(t.name)}${tag}</option>`;
+                }).join('');
+                if (dropdownList.some(t => t.id === activeTradeId)) {
+                    tradeSelectEl.value = activeTradeId;
+                }
+
+                // Render quick-pick pills
+                const q = tradeSearchEl.value.trim();
+                let visiblePills;
+                if (q || showAllTradePills || activeTradeCategory !== 'all') {
+                    visiblePills = filtered;
+                } else {
+                    visiblePills = filtered.filter(t => t.popular || t.id === activeTradeId);
+                }
+
+                if (visiblePills.length === 0) {
+                    tradePillsEl.innerHTML = `<span class="text-xs text-gray-500 py-1">कोई Trade नहीं मिला। कृपया दूसरा नाम सर्च करें।</span>`;
+                    return;
+                }
+
+                let pillsHtml = visiblePills.map(t => {
+                    const isActive = t.id === activeTradeId;
+                    const label = t.shortName || t.name;
+                    const badge = t.available
+                        ? `<span class="ml-1.5 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-green-100 text-green-700'}">Live</span>`
+                        : '';
                     return `
-                        <button type="button" onclick="selectNimiSemester(${st.sem})" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition shadow-sm ${isActive ? 'bg-primary text-white' : 'bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary'}">
-                            Semester ${st.sem} <span class="opacity-85 font-normal">(${st.mods} Modules • ${st.q} Q)</span>
+                        <button type="button" onclick="selectNimiTrade('${t.id}')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition inline-flex items-center ${isActive ? 'bg-primary text-white border-primary shadow-sm' : 'bg-gray-50 text-gray-700 border-gray-200 hover:border-primary hover:text-primary hover:bg-orange-50/50'}">
+                            ${escapeHtml(label)}${badge}
                         </button>
                     `;
                 }).join('');
+
+                if (!q && activeTradeCategory === 'all') {
+                    pillsHtml += `
+                        <button type="button" onclick="toggleAllNimiTradePills()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-dashed border-gray-300 text-gray-600 hover:border-primary hover:text-primary transition">
+                            ${showAllTradePills ? '<i class="fas fa-chevron-up mr-1"></i> कम दिखाएं' : `<i class="fas fa-plus mr-1"></i> सभी ${ITI_TRADES.length} Trades देखें`}
+                        </button>
+                    `;
+                }
+
+                tradePillsEl.innerHTML = pillsHtml;
+            }
+
+            window.setNimiTradeCategory = function (cat) {
+                activeTradeCategory = cat;
+                renderTradeSelector();
+            };
+
+            window.toggleAllNimiTradePills = function () {
+                showAllTradePills = !showAllTradePills;
+                renderTradeSelector();
+            };
+
+            window.selectNimiTrade = function (tradeId) {
+                const trade = ITI_TRADES.find(t => t.id === tradeId);
+                if (!trade) return;
+                activeTradeId = tradeId;
+                const manifest = getManifest(tradeId);
+
+                if (activeSem > trade.semesters || (trade.available && !manifest.some(m => m.sem === activeSem) && manifest.length > 0)) {
+                    activeSem = manifest.length > 0 ? manifest[0].sem : 1;
+                }
+
+                renderTradeSelector();
+                updateTradeHeader();
+                renderSemTabs();
+
+                if (trade.available) {
+                    const mods = manifest.filter(m => m.sem === activeSem);
+                    if (mods.length > 0) {
+                        activeBannerEl.classList.remove('hidden');
+                        qContainerEl.classList.remove('hidden');
+                        bottomNavEl.classList.remove('hidden');
+                        const keepSame = mods.some(m => m.id === activeModuleId);
+                        window.loadNimiModule(keepSame ? activeModuleId : mods[0].id);
+                    } else {
+                        renderComingSoonTrade(trade);
+                    }
+                } else {
+                    renderComingSoonTrade(trade);
+                }
+            };
+
+            function updateTradeHeader() {
+                const trade = getActiveTrade();
+                if (trade.available) {
+                    const manifest = getManifest(trade.id);
+                    const totalQ = manifest.reduce((sum, m) => sum + m.count, 0);
+                    const liveSems = Array.from(new Set(manifest.map(m => m.sem))).sort((a, b) => a - b);
+                    const semLabel = liveSems.length === trade.semesters
+                        ? `${trade.semesters} Semesters`
+                        : `Semester ${liveSems.join(', ')} Live`;
+                    topBadgeEl.innerHTML = `<i class="fas fa-book-open-reader mr-1"></i> Official NIMI Question Bank • ${semLabel} • ${manifest.length} Modules • ${totalQ.toLocaleString('en-IN')} MCQs + Diagrams`;
+                } else {
+                    topBadgeEl.innerHTML = `<i class="fas fa-book-open-reader mr-1"></i> Official NIMI Question Bank • ${trade.duration} • ${trade.semesters} Semesters`;
+                }
+                mainHeadingEl.textContent = `${trade.name} — Module-Wise Question Bank`;
+            }
+
+            function renderComingSoonTrade(trade) {
+                semHeadingEl.textContent = `${trade.name} — Semester ${activeSem} Modules`;
+                activeBannerEl.classList.add('hidden');
+                qContainerEl.classList.add('hidden');
+                bottomNavEl.classList.add('hidden');
+
+                const manifest = getManifest(trade.id);
+                const liveSems = Array.from(new Set(manifest.map(m => m.sem))).sort((a, b) => a - b);
+                const totalLiveQ = manifest.reduce((s, m) => s + m.count, 0);
+
+                const primaryAction = liveSems.length > 0
+                    ? liveSems.map(s => {
+                        const cnt = manifest.filter(m => m.sem === s).reduce((acc, m) => acc + m.count, 0);
+                        return `<button type="button" onclick="selectNimiSemester(${s})" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryDark text-white font-bold text-sm transition shadow-sm">
+                           <i class="fas fa-bolt mr-1.5"></i> Semester ${s} (${cnt} MCQs) देखें
+                       </button>`;
+                    }).join('')
+                    : `<button type="button" onclick="selectNimiTrade('electronic_mechanic')" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryDark text-white font-bold text-sm transition shadow-sm">
+                           <i class="fas fa-bolt mr-1.5"></i> Electronic Mechanic (1,004 MCQs) देखें
+                       </button>`;
+
+                const semListText = liveSems.length > 1
+                    ? `${liveSems.slice(0, -1).join(', ')} व ${liveSems[liveSems.length - 1]}`
+                    : `${liveSems[0]}`;
+                const liveStatusNote = liveSems.length > 0
+                    ? `<strong>${escapeHtml(trade.name)}</strong> के <strong>Semester ${semListText} (${totalLiveQ} NIMI MCQs + Diagrams)</strong> अभी लाइव हैं। Semester ${activeSem} के सवाल जल्द ही जोड़े जा रहे हैं।`
+                    : `अभी वेबसाइट पर <strong>Electronic Mechanic</strong> (38 Modules • 1,004 MCQs) और <strong>Fitter</strong> (16 Modules • 984 MCQs) लाइव हैं। <strong>${escapeHtml(trade.name)}</strong> के Module-Wise NIMI सवाल जल्द ही जोड़े जा रहे हैं।`;
+
+                moduleListEl.innerHTML = `
+                    <div class="col-span-full bg-gradient-to-br from-orange-50/70 to-white border border-orange-200 rounded-2xl p-6 sm:p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-secondary text-primary flex items-center justify-center text-2xl mb-3 border border-orange-200">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4 class="text-lg sm:text-xl font-extrabold text-gray-900">${escapeHtml(trade.name)} (Semester ${activeSem}) — Question Bank जल्द आ रहा है!</h4>
+                        <p class="text-sm text-gray-600 mt-2 max-w-2xl mx-auto">
+                            ${liveStatusNote}
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-3 mt-5">
+                            ${primaryAction}
+                            <a href="index.html#download" class="px-5 py-2.5 rounded-xl border border-primary text-primary hover:bg-secondary font-bold text-sm transition">
+                                <i class="fa-brands fa-android mr-1.5"></i> App में ${escapeHtml(trade.shortName || trade.name)} पढ़ें
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderSemTabs() {
+                const trade = getActiveTrade();
+                const sems = Array.from({ length: trade.semesters }, (_, i) => i + 1);
+
+                if (trade.available) {
+                    const manifest = getManifest(trade.id);
+                    const semStats = sems.map(s => {
+                        const mods = manifest.filter(m => m.sem === s);
+                        const totalQ = mods.reduce((sum, m) => sum + m.count, 0);
+                        return { sem: s, mods: mods.length, q: totalQ };
+                    });
+
+                    semTabsEl.innerHTML = semStats.map(st => {
+                        const isActive = st.sem === activeSem;
+                        const subLabel = st.mods > 0 ? `(${st.mods} Modules • ${st.q} Q)` : '(Coming Soon)';
+                        return `
+                            <button type="button" onclick="selectNimiSemester(${st.sem})" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition shadow-sm ${isActive ? 'bg-primary text-white' : 'bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary'}">
+                                Semester ${st.sem} <span class="opacity-85 font-normal">${subLabel}</span>
+                            </button>
+                        `;
+                    }).join('');
+                } else {
+                    semTabsEl.innerHTML = sems.map(s => {
+                        const isActive = s === activeSem;
+                        return `
+                            <button type="button" onclick="selectNimiSemester(${s})" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition shadow-sm ${isActive ? 'bg-primary text-white' : 'bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary'}">
+                                Semester ${s}
+                            </button>
+                        `;
+                    }).join('');
+                }
             }
 
             function renderModuleList() {
@@ -336,10 +621,20 @@
 
             window.selectNimiSemester = function (semNum) {
                 activeSem = semNum;
-                const mods = getManifest().filter(m => m.sem === semNum);
+                const trade = getActiveTrade();
                 renderSemTabs();
+                if (!trade.available) {
+                    renderComingSoonTrade(trade);
+                    return;
+                }
+                const mods = getManifest().filter(m => m.sem === semNum);
                 if (mods.length > 0) {
+                    activeBannerEl.classList.remove('hidden');
+                    qContainerEl.classList.remove('hidden');
+                    bottomNavEl.classList.remove('hidden');
                     window.loadNimiModule(mods[0].id);
+                } else {
+                    renderComingSoonTrade(trade);
                 }
             };
 
@@ -371,9 +666,9 @@
                         </div>
                     `;
                     const s = document.createElement('script');
-                    s.src = `nimi/data/${modId}.js`;
+                    s.src = meta.file || `nimi/data/${modId}.js`;
                     s.onerror = function () {
-                        qContainerEl.innerHTML = `<div class="col-span-full bg-red-50 text-red-700 p-6 rounded-2xl border border-red-200 text-center font-semibold">Module file load karne me samasya aayi (${modId}.js).</div>`;
+                        qContainerEl.innerHTML = `<div class="col-span-full bg-red-50 text-red-700 p-6 rounded-2xl border border-red-200 text-center font-semibold">Module file load karne me samasya aayi (${escapeHtml(s.src)}).</div>`;
                     };
                     document.body.appendChild(s);
                 }
@@ -494,7 +789,8 @@
                 const letters = ['A', 'B', 'C', 'D'];
 
                 const filtered = mod.questions.filter(item => {
-                    if (nimiImgOnly && (!item.imgs || item.imgs.length === 0)) return false;
+                    const hasAnyImg = (item.imgs && item.imgs.length > 0) || (item.oImgs && item.oImgs.length > 0);
+                    if (nimiImgOnly && !hasAnyImg) return false;
                     if (query) {
                         const hay = (item.n + ' ' + item.q + ' ' + item.o.join(' ')).toLowerCase();
                         if (!hay.includes(query)) return false;
@@ -518,6 +814,7 @@
                     const chosen = ansMap[item.n];
                     const hasAnswered = chosen !== undefined;
                     const reveal = nimiShowAllAnswers || hasAnswered;
+                    const hasAnyImg = (item.imgs && item.imgs.length > 0) || (item.oImgs && item.oImgs.length > 0);
 
                     const imgsHtml = (item.imgs && item.imgs.length > 0)
                         ? `<div class="my-3 space-y-2">
@@ -544,9 +841,14 @@
                             }
                         }
 
+                        const optImgHtml = (item.oImgs && item.oImgs[idx])
+                            ? `<img src="${item.oImgs[idx]}" alt="${escapeHtml(optText)}" loading="lazy" class="h-12 w-auto rounded border border-gray-200 bg-white p-1 object-contain">`
+                            : '';
+
                         return `
-                            <button type="button" onclick="selectNimiOption('${mod.id}', '${item.n}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border transition flex items-start gap-2.5 text-sm ${btnStyle}">
-                                <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeStyle}">${letters[idx]}</span>
+                            <button type="button" onclick="selectNimiOption('${mod.id}', '${item.n}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border transition flex items-center gap-2.5 text-sm ${btnStyle}">
+                                <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${badgeStyle}">${letters[idx]}</span>
+                                ${optImgHtml}
                                 <span class="leading-snug">${escapeHtml(optText)}</span>
                             </button>
                         `;
@@ -563,7 +865,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2">
                                     <span class="text-xs font-bold text-primary bg-secondary px-2.5 py-0.5 rounded-full">Q.${escapeHtml(item.n)}</span>
-                                    ${(item.imgs && item.imgs.length > 0) ? '<span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200"><i class="fas fa-image mr-1"></i>Diagram</span>' : ''}
+                                    ${hasAnyImg ? '<span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200"><i class="fas fa-image mr-1"></i>Diagram</span>' : ''}
                                 </div>
                                 <h4 class="font-bold text-gray-900 text-base leading-snug mb-3">${formatBilingualText(item.q)}</h4>
                                 ${imgsHtml}
@@ -577,13 +879,22 @@
                 }).join('');
             }
 
+            tradeSelectEl.addEventListener('change', function () {
+                window.selectNimiTrade(this.value);
+            });
+            tradeSearchEl.addEventListener('input', renderTradeSelector);
             searchEl.addEventListener('input', renderActiveNimiModule);
 
-            // Initialize with Semester 1, Module 1 only (module-by-module loading)
+            // Check optional ?trade= query param
+            const urlTrade = new URLSearchParams(window.location.search).get('trade');
+            const initialTrade = ITI_TRADES.find(t => t.id === urlTrade)?.id || 'electronic_mechanic';
+
+            // Initialize trade selector and default trade
             const manifest = getManifest();
             if (manifest.length > 0) {
-                window.loadNimiModule(manifest[0].id);
+                activeModuleId = manifest[0].id;
             }
+            window.selectNimiTrade(initialTrade);
         })();
     </script>
 </body>
