@@ -368,7 +368,7 @@
     </section>
 
     <!-- Detailed App Screens Showcase -->
-    <section id="screens" class="py-16 bg-gray-50">
+    <section id="screens" class="pt-16 pb-10 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-3xl font-bold text-gray-900">Humare App ke Sabhi Screens & Features</h2>
@@ -1326,6 +1326,54 @@
         </div>
     </section>
 
+    <!-- Website Visitor Stats (Only Home Page) -->
+    <section id="visitor-stats" class="pt-2 pb-14 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-secondary text-primary flex items-center justify-center text-base">
+                            <i class="fas fa-chart-line"></i>
+                        </span>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 leading-tight">Website Visitors</h3>
+                            <p class="text-xs text-gray-500">Niraj ITI Home Page Visitor Stats</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-secondary border border-orange-200 text-primaryDark text-xs font-bold">
+                        <i class="fas fa-home"></i> Home Page Stats
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- 1. All-Time Unique Visitors (No Repeats) -->
+                    <div class="rounded-2xl bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 p-4 sm:p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold uppercase tracking-wide text-indigo-700">All-Time Unique Users</div>
+                            <div id="stat-unique-visitors" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div class="text-[11px] text-gray-500 mt-0.5">1 user = 1 count (no repeat)</div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Last 7 Days Visits (Repeat Included) -->
+                    <div class="rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 p-4 sm:p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-secondary text-primary flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold uppercase tracking-wide text-primaryDark">Last 7 Days Visits</div>
+                            <div id="stat-week-visits" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div class="text-[11px] text-gray-500 mt-0.5">Repeat visits included</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Download CTA -->
     <section id="download" class="py-16 bg-primary text-white text-center">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1772,6 +1820,82 @@
                     }
                 } catch (e) {}
             }
+        })();
+
+        // Home Page Visitor Analytics (Option A: Abacus Free Counter API)
+        // - All-Time Unique Users: counted once per browser forever (localStorage)
+        // - Last 7 Days Visits: counts every visit including repeat users across last 7 IST days
+        (function initHomeVisitorStats() {
+            const API_BASE = 'https://abacus.jasoncameron.dev';
+            const NAMESPACE = 'sanju383.github.io-nirajitiapp';
+            const UNIQUE_KEY = 'unique_visitors';
+            const UNIQUE_STORAGE_KEY = 'niraj_iti_unique_counted_v1';
+            const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
+            const elWeek = document.getElementById('stat-week-visits');
+            const elUnique = document.getElementById('stat-unique-visitors');
+            if (!elWeek || !elUnique) return;
+
+            function safeGetStorage(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            }
+
+            function safeSetStorage(key, val) {
+                try { localStorage.setItem(key, val); } catch (e) {}
+            }
+
+            function formatCount(num) {
+                const n = Number(num);
+                if (!Number.isFinite(n) || n < 0) return '--';
+                return n.toLocaleString('en-IN');
+            }
+
+            function getIstDateString(daysAgo) {
+                const ms = Date.now() + IST_OFFSET_MS - (daysAgo * 24 * 60 * 60 * 1000);
+                return new Date(ms).toISOString().slice(0, 10);
+            }
+
+            async function callAbacus(action, key) {
+                const url = `${API_BASE}/${action}/${NAMESPACE}/${encodeURIComponent(key)}`;
+                const res = await fetch(url, { cache: 'no-store' });
+                if (res.status === 404) return 0;
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                return typeof data.value === 'number' ? data.value : 0;
+            }
+
+            // 1. All-Time Unique Visitors (counted strictly once per user/browser)
+            async function loadUniqueVisitors() {
+                try {
+                    const alreadyCounted = safeGetStorage(UNIQUE_STORAGE_KEY) === '1';
+                    const val = await callAbacus(alreadyCounted ? 'get' : 'hit', UNIQUE_KEY);
+                    if (!alreadyCounted) {
+                        safeSetStorage(UNIQUE_STORAGE_KEY, '1');
+                    }
+                    elUnique.textContent = formatCount(val);
+                } catch (e) {
+                    elUnique.textContent = '--';
+                }
+            }
+
+            // 2. Last 7 Days Visits (repeat visits counted)
+            async function loadLast7DaysVisits() {
+                try {
+                    const requests = [];
+                    for (let i = 0; i < 7; i++) {
+                        const dateKey = 'day_' + getIstDateString(i);
+                        requests.push(callAbacus(i === 0 ? 'hit' : 'get', dateKey).catch(() => 0));
+                    }
+                    const counts = await Promise.all(requests);
+                    const total7Days = counts.reduce((sum, v) => sum + (Number(v) || 0), 0);
+                    elWeek.textContent = formatCount(total7Days);
+                } catch (e) {
+                    elWeek.textContent = '--';
+                }
+            }
+
+            loadUniqueVisitors();
+            loadLast7DaysVisits();
         })();
     </script>
 </body>
