@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" width="420" height="460" role="img" aria-label="Smiling Indian ITI Student Girl Poster Illustration">
+  <defs>
+    <!-- Backdrop & Aura Gradients -->
+    <radialGradient id="haloGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="archGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#f97316" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b3a4b"/>
+      <stop offset="100%" stop-color="#0d1f29"/>
+    </linearGradient>
+
+    <!-- Skin & Hair Gradients -->
+    <linearGradient id="skinGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#fbd2b4"/>
+      <stop offset="65%" stop-color="#f2b891"/>
+      <stop offset="100%" stop-color="#e39c72"/>
+    </linearGradient>
+    <linearGradient id="skinShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d88c60"/>
+      <stop offset="100%" stop-color="#e7a278"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#2c1d27"/>
+      <stop offset="45%" stop-color="#1b1218"/>
+      <stop offset="100%" stop-color="#0f090d"/>
+    </linearGradient>
+    <linearGradient id="hairShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6b4c5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8b6279" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6b4c5e" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Outfit Gradients -->
+    <linearGradient id="kurtiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#fff4ea"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="blazerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#115e59"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="dupattaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="bookGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="bookCover2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <clipPath id="archClip">
+      <rect x="46" y="28" width="328" height="394" rx="164" ry="164"/>
+    </clipPath>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Ambient Glow -->
+  <circle cx="210" cy="220" r="205" fill="url(#haloGlow)"/>
+
+  <!-- Decorative Golden Arch Frame -->
+  <rect x="42" y="24" width="336" height="402" rx="168" ry="168" fill="url(#archBg)" stroke="url(#archGrad)" stroke-width="4" filter="url(#softShadow)"/>
+  <rect x="52" y="34" width="316" height="382" rx="158" ry="158" fill="none" stroke="#ffb703" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Subtle Geometric Stars / Sparkles inside Arch -->
+  <g fill="#ffb703" opacity="0.85">
+    <path d="M90 105 L93 114 L102 117 L93 120 L90 129 L87 120 L78 117 L87 114 Z"/>
+    <path d="M332 95 L334 102 L341 104 L334 106 L332 113 L330 106 L323 104 L330 102 Z"/>
+    <circle cx="78" cy="175" r="3" fill="#38bdf8"/>
+    <circle cx="346" cy="182" r="3.5" fill="#fb923c"/>
+    <circle cx="115" cy="70" r="2.5" fill="#fde047"/>
+  </g>
+
+  <!-- Clipped Character inside Arch -->
+  <g clip-path="url(#archClip)">
+    <!-- Soft Back Halo Behind Head -->
+    <circle cx="210" cy="175" r="108" fill="#ffb703" opacity="0.16"/>
+
+    <!-- Back Flowing Hair -->
+    <path d="M138 158 C124 205, 118 270, 126 330 C145 345, 275 345, 294 330 C302 270, 296 205, 282 158 C270 102, 245 78, 210 78 C175 78, 150 102, 138 158 Z" fill="url(#hairGrad)"/>
+    <!-- Soft Hair Strands / Highlights -->
+    <path d="M142 195 C135 235, 134 275, 140 310" stroke="#47303e" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55"/>
+    <path d="M278 195 C285 235, 286 275, 280 310" stroke="#47303e" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+    <!-- Neck & Collar Shadow -->
+    <path d="M190 218 L190 258 C190 268, 230 268, 230 258 L230 218 Z" fill="url(#skinGrad)"/>
+    <path d="M190 220 C197 236, 223 236, 230 220 L230 234 C220 242, 200 242, 190 234 Z" fill="url(#skinShadow)" opacity="0.55"/>
+
+    <!-- White/Cream Top + Teal Formal Student Jacket -->
+    <path d="M104 426 L120 302 C125 268, 154 252, 186 248 L210 270 L234 248 C266 252, 295 268, 300 302 L316 426 Z" fill="url(#blazerGrad)"/>
+    <!-- Inner White Kurti / Shirt -->
+    <path d="M178 250 L210 342 L242 250 C226 256, 194 256, 178 250 Z" fill="url(#kurtiGrad)"/>
+    <!-- Jacket Lapels -->
+    <path d="M178 250 L162 288 L196 332 L210 342 L188 265 Z" fill="#0d9488"/>
+    <path d="M242 250 L258 288 L224 332 L210 342 L232 265 Z" fill="#0d9488"/>
+    <!-- Delicate Gold Pendant -->
+    <path d="M192 254 Q210 278 228 254" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+    <circle cx="210" cy="268" r="3" fill="#fbbf24"/>
+
+    <!-- Saffron Orange Scarf / Dupatta Drape over Shoulder -->
+    <path d="M140 262 C152 252, 170 250, 178 255 C172 308, 176 365, 182 426 L132 426 C128 360, 130 300, 140 262 Z" fill="url(#dupattaGrad)" opacity="0.95"/>
+    <path d="M150 262 C148 310, 150 365, 154 426" stroke="#fed7aa" stroke-width="1.5" stroke-opacity="0.5" fill="none"/>
+
+    <!-- Ears & Pretty Jhumka/Stud Earrings -->
+    <ellipse cx="152" cy="176" rx="8" ry="13" fill="#f0b28b"/>
+    <ellipse cx="268" cy="176" rx="8" ry="13" fill="#f0b28b"/>
+    <circle cx="151" cy="189" r="4" fill="#fbbf24" stroke="#fff7ed" stroke-width="1"/>
+    <path d="M146 196 L156 196 L154 202 L148 202 Z" fill="#f59e0b"/>
+    <circle cx="269" cy="189" r="4" fill="#fbbf24" stroke="#fff7ed" stroke-width="1"/>
+    <path d="M264 196 L274 196 L272 202 L266 202 Z" fill="#f59e0b"/>
+
+    <!-- Face -->
+    <path d="M155 150 C155 106, 265 106, 265 150 C265 196, 244 232, 210 234 C176 232, 155 196, 155 150 Z" fill="url(#skinGrad)"/>
+
+    <!-- Soft Cheek Blush -->
+    <ellipse cx="176" cy="187" rx="14" ry="8" fill="#fb7185" opacity="0.24"/>
+    <ellipse cx="244" cy="187" rx="14" ry="8" fill="#fb7185" opacity="0.24"/>
+
+    <!-- Eyebrows -->
+    <path d="M170 153 Q184 146 196 151" fill="none" stroke="#23141c" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M224 151 Q236 146 250 153" fill="none" stroke="#23141c" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Expressive Eyes with Lashes & Catchlight -->
+    <!-- Left Eye -->
+    <ellipse cx="184" cy="167" rx="11.5" ry="8.5" fill="#ffffff"/>
+    <circle cx="185" cy="167" r="6.8" fill="#2b1912"/>
+    <circle cx="185" cy="167" r="3.4" fill="#0f0705"/>
+    <circle cx="187.5" cy="164.5" r="2.2" fill="#ffffff"/>
+    <circle cx="182.5" cy="169.5" r="1" fill="#ffffff" opacity="0.8"/>
+    <path d="M171.5 166 C176 158, 192 158, 196 166" fill="none" stroke="#180d12" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M171.5 165 L168 162" stroke="#180d12" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Right Eye -->
+    <ellipse cx="236" cy="167" rx="11.5" ry="8.5" fill="#ffffff"/>
+    <circle cx="235" cy="167" r="6.8" fill="#2b1912"/>
+    <circle cx="235" cy="167" r="3.4" fill="#0f0705"/>
+    <circle cx="237.5" cy="164.5" r="2.2" fill="#ffffff"/>
+    <circle cx="232.5" cy="169.5" r="1" fill="#ffffff" opacity="0.8"/>
+    <path d="M224 166 C228 158, 244 158, 248.5 166" fill="none" stroke="#180d12" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M248.5 165 L252 162" stroke="#180d12" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Small Pretty Bindi -->
+    <circle cx="210" cy="153" r="2.6" fill="#e11d48"/>
+
+    <!-- Soft Nose -->
+    <path d="M210 170 Q214 184 208 188 Q205 189 203 187" fill="none" stroke="#d58b60" stroke-width="2.1" stroke-linecap="round"/>
+
+    <!-- Bright Warm Smile -->
+    <path d="M193 200 Q210 215 227 200 Q210 205 193 200 Z" fill="#ffffff"/>
+    <path d="M192 200 Q210 216 228 200" fill="none" stroke="#be123c" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M198 206 Q210 214 222 206" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Front Hair Bangs & Side Parting -->
+    <path d="M148 156 C150 118, 178 96, 214 96 C248 96, 272 118, 272 156 C264 134, 248 122, 224 120 C206 130, 172 132, 148 156 Z" fill="url(#hairGrad)"/>
+    <path d="M158 118 Q208 98 258 118" fill="none" stroke="url(#hairShine)" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Books / Study Tablet Held in Arms -->
+    <g transform="translate(132, 318)" filter="url(#softShadow)">
+      <!-- Bottom Blue Book -->
+      <rect x="6" y="34" width="144" height="30" rx="6" fill="url(#bookCover2)" transform="rotate(-4 78 49)"/>
+      <rect x="14" y="39" width="128" height="7" rx="3" fill="#e0f2fe" transform="rotate(-4 78 49)"/>
+      <!-- Top Golden NIMI Study Book -->
+      <rect x="0" y="6" width="152" height="32" rx="7" fill="url(#bookGrad)" transform="rotate(-2 76 22)"/>
+      <rect x="10" y="13" width="132" height="16" rx="4" fill="#fffbeb" transform="rotate(-2 76 22)"/>
+      <text x="76" y="25" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#b45309" transform="rotate(-2 76 22)">NIMI QUESTION BANK</text>
+    </g>
+
+    <!-- Hands Holding the Books -->
+    <ellipse cx="152" cy="356" rx="14" ry="11" fill="url(#skinGrad)"/>
+    <ellipse cx="268" cy="350" rx="14" ry="11" fill="url(#skinGrad)"/>
+    <!-- Sleeves / Forearms -->
+    <path d="M116 334 C118 360, 134 374, 152 365 L146 346 C135 344, 132 325, 130 308 Z" fill="#0f766e"/>
+    <path d="M304 334 C302 360, 286 368, 268 359 L274 340 C285 338, 288 322, 290 308 Z" fill="#0f766e"/>
+  </g>
+
+  <!-- Floating Educational Badges around Frame -->
+  <!-- Top-left Graduation Cap Badge -->
+  <g transform="translate(26, 62)" filter="url(#softShadow)">
+    <circle cx="24" cy="24" r="24" fill="#ffffff"/>
+    <circle cx="24" cy="24" r="21" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+    <path d="M24 13 L39 20 L24 27 L9 20 Z" fill="#ea580c"/>
+    <path d="M15 24 L15 31 C15 34, 33 34, 33 31 L33 24 L24 28 Z" fill="#f97316"/>
+    <path d="M37 21 L37 31" stroke="#ffb703" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Top-right "TOPPER CHOICE" Star Pill -->
+  <g transform="translate(290, 34)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="114" height="30" rx="15" fill="#0f172a" stroke="#ffb703" stroke-width="2"/>
+    <text x="57" y="19" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#ffb703">★ TOPPER CHOICE</text>
+  </g>
+
+  <!-- Bottom Caption Ribbon -->
+  <g transform="translate(46, 404)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="328" height="42" rx="21" fill="url(#dupattaGrad)" stroke="#fff7ed" stroke-width="2"/>
+    <text x="164" y="25.5" text-anchor="middle" font-family="'Noto Sans Devanagari', sans-serif" font-size="13" font-weight="800" fill="#ffffff">ITI Exam की स्मार्ट तैयारी • हिंदी + English</text>
+  </g>
+</svg>
