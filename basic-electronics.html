@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Basic Electronics MCQ &amp; Subjective Q&amp;A - Niraj ITI App</title>
-    <meta name="description" content="Tata Excellent Basic Electronics 200 MCQs &amp; 35 Subjective Q&amp;A in Hindi, plus Electronic Mechanic, Electrician, Fitter, Welder, RAC, Basic Cosmetology &amp; Wireman NIMI Question Bank (148 Modules) and Live CBT Mock Tests on Niraj ITI App.">
-    <meta name="keywords" content="Niraj ITI, Niraj ITI App, ITI Electronic Mechanic, ITI Electrician, ITI Fitter, ITI Welder, ITI RAC, ITI Basic Cosmetology, ITI Wireman, NIMI Question Bank Hindi, Tata Excellent Basic Electronics MCQ, ITI Mock Test, Electronic Mechanic MCQ PDF, RAC NIMI MCQ, Wireman NIMI MCQ">
+    <meta name="description" content="Tata Excellent Basic Electronics 200 MCQs &amp; 35 Subjective Q&amp;A in Hindi, plus Electronic Mechanic, Electrician, Fitter, Welder, RAC, Carpenter, Basic Cosmetology &amp; Wireman NIMI Question Bank (160 Modules) and Live CBT Mock Tests on Niraj ITI App.">
+    <meta name="keywords" content="Niraj ITI, Niraj ITI App, ITI Electronic Mechanic, ITI Electrician, ITI Fitter, ITI Welder, ITI RAC, ITI Carpenter, ITI Basic Cosmetology, ITI Wireman, NIMI Question Bank Hindi, Tata Excellent Basic Electronics MCQ, ITI Mock Test, Electronic Mechanic MCQ PDF, RAC NIMI MCQ, Carpenter NIMI MCQ, Wireman NIMI MCQ">
     <meta name="author" content="Niraj ITI App">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sanju383.github.io/nirajitiapp/basic-electronics.html">
     <meta property="og:title" content="Basic Electronics MCQ &amp; Subjective Q&amp;A - Niraj ITI App">
-    <meta property="og:description" content="Tata Excellent Basic Electronics 200 MCQs &amp; 35 Subjective Q&amp;A, plus 148 NIMI Question Bank Modules &amp; Live CBT Tests.">
+    <meta property="og:description" content="Tata Excellent Basic Electronics 200 MCQs &amp; 35 Subjective Q&amp;A, plus 160 NIMI Question Bank Modules &amp; Live CBT Tests.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sanju383.github.io/nirajitiapp/">
     <meta property="og:image" content="https://sanju383.github.io/nirajitiapp/logo.png">
@@ -65,7 +65,7 @@
                     <a href="index.html#screens" class="text-gray-600 hover:text-primary transition text-sm font-medium">All Screens</a>
                     <a href="cbt-test.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">Live CBT Test</a>
                     <a href="basic-electronics.html" class="text-primary font-bold transition text-sm">Basic Electronics</a>
-                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (148 Modules)</a>
+                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (160 Modules)</a>
                     <a href="index.html#download" class="bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm">
                         <i class="fa-brands fa-android mr-2"></i> Download App
                     </a>
@@ -86,7 +86,7 @@
             <a href="index.html#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">All Screens &amp; Features</a>
             <a href="cbt-test.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">Live CBT Mock Test</a>
             <a href="basic-electronics.html" class="block px-4 py-3 text-primary font-semibold bg-secondary/60">Basic Electronics MCQ &amp; Q&amp;A</a>
-            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (148 Modules)</a>
+            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (160 Modules)</a>
             <a href="index.html#download" class="block px-4 py-3 text-primary font-bold hover:bg-secondary"><i class="fa-brands fa-android mr-2"></i> Download App</a>
         </div>
     </nav>
@@ -258,7 +258,7 @@
                 <h3 class="text-lg font-bold text-white mb-4">Important Links</h3>
                 <ul class="space-y-2 text-sm">
                     <li><a href="cbt-test.html" class="hover:text-primary transition">Live CBT Mock Test</a></li>
-                    <li><a href="nimi-question-bank.html" class="hover:text-primary transition">NIMI Question Bank (148 Modules)</a></li>
+                    <li><a href="nimi-question-bank.html" class="hover:text-primary transition">NIMI Question Bank (160 Modules)</a></li>
                     <li><a href="index.html#privacy" class="hover:text-primary transition">Privacy Policy</a></li>
                     <li><a href="index.html#terms" class="hover:text-primary transition">Terms &amp; Conditions</a></li>
                     <li><a href="index.html#support" class="hover:text-primary transition">Help &amp; Support</a></li>
@@ -570,6 +570,45 @@
         let starOnly = false;
         let userAnswers = { set1: {}, set2: {} };
         const optionLetters = ['A', 'B', 'C', 'D'];
+        const BE_PAGE_STATE_KEY = 'niraj_iti_basic_electronics_state_v1';
+
+        function isReloadNavigation() {
+            try {
+                const entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+                if (entries && entries.length > 0) return entries[0].type === 'reload';
+                if (performance.navigation) return performance.navigation.type === 1;
+            } catch (e) {}
+            return false;
+        }
+
+        function syncBeUrl() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                params.set('set', activeSet);
+                const newUrl = `${window.location.pathname}?${params.toString()}${window.location.hash || ''}`;
+                window.history.replaceState(null, '', newUrl);
+            } catch (e) {}
+        }
+
+        function saveBePageState() {
+            try {
+                const state = {
+                    activeSet,
+                    showAllAnswers,
+                    starOnly,
+                    mcqCat: categorySelect ? categorySelect.value : 'all',
+                    mcqSearch: searchInput ? searchInput.value : '',
+                    userAnswers,
+                    subjCat: typeof subjCategorySelect !== 'undefined' && subjCategorySelect ? subjCategorySelect.value : 'all',
+                    subjType: typeof subjTypeSelect !== 'undefined' && subjTypeSelect ? subjTypeSelect.value : 'all',
+                    subjSearch: typeof subjSearchInput !== 'undefined' && subjSearchInput ? subjSearchInput.value : '',
+                    subjExpandAll: typeof subjExpandAll !== 'undefined' ? subjExpandAll : false,
+                    subjOpenState: typeof subjOpenState !== 'undefined' ? subjOpenState : {},
+                    scrollY: window.scrollY || window.pageYOffset || 0
+                };
+                sessionStorage.setItem(BE_PAGE_STATE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
 
         const searchInput = document.getElementById('mcq-search');
         const categorySelect = document.getElementById('mcq-category');
@@ -586,9 +625,11 @@
                 cats.map((c, idx) => `<option value="${idx}">${c}</option>`).join('');
         }
 
-        function switchMcqSet(setKey) {
+        function switchMcqSet(setKey, preserveFilters = false) {
             activeSet = setKey;
-            starOnly = false;
+            if (!preserveFilters) {
+                starOnly = false;
+            }
             updateStarBtnUI();
 
             const tab1 = document.getElementById('tab-set1');
@@ -609,12 +650,15 @@
             renderRevisionBox();
             renderMcqs();
             updateScoreUI();
+            syncBeUrl();
+            if (!preserveFilters) saveBePageState();
         }
 
         function toggleStarFilter() {
             starOnly = !starOnly;
             updateStarBtnUI();
             renderMcqs();
+            saveBePageState();
         }
 
         function updateStarBtnUI() {
@@ -631,18 +675,21 @@
                 ? '<i class="fas fa-eye-slash mr-1"></i> उत्तर छुपाएं'
                 : '<i class="fas fa-eye mr-1"></i> सभी उत्तर देखें';
             renderMcqs();
+            saveBePageState();
         }
 
         function selectOption(qNum, optIdx) {
             userAnswers[activeSet][qNum] = optIdx;
             renderMcqs();
             updateScoreUI();
+            saveBePageState();
         }
 
         function resetQuizScore() {
             userAnswers[activeSet] = {};
             renderMcqs();
             updateScoreUI();
+            saveBePageState();
         }
 
         function updateScoreUI() {
@@ -760,14 +807,14 @@
             }).join('');
         }
 
-        searchInput.addEventListener('input', renderMcqs);
-        categorySelect.addEventListener('change', renderMcqs);
-
-        // Initial render
-        populateCategories();
-        renderRevisionBox();
-        renderMcqs();
-        updateScoreUI();
+        searchInput.addEventListener('input', function () {
+            renderMcqs();
+            saveBePageState();
+        });
+        categorySelect.addEventListener('change', function () {
+            renderMcqs();
+            saveBePageState();
+        });
 
         // ================= SUBJECTIVE Q&A DATA =================
         const subjectiveCategories = [
@@ -987,6 +1034,7 @@
             const currentlyOpen = subjOpenState[num] !== undefined ? subjOpenState[num] : subjExpandAll;
             subjOpenState[num] = !currentlyOpen;
             renderSubjective();
+            saveBePageState();
         }
 
         function toggleAllSubjective() {
@@ -996,6 +1044,7 @@
                 ? '<i class="fas fa-eye-slash mr-1"></i> सभी उत्तर बंद करें'
                 : '<i class="fas fa-eye mr-1"></i> सभी उत्तर खोलें';
             renderSubjective();
+            saveBePageState();
         }
 
         function renderSubjective() {
@@ -1062,12 +1111,77 @@
             }).join('');
         }
 
-        subjSearchInput.addEventListener('input', renderSubjective);
-        subjCategorySelect.addEventListener('change', renderSubjective);
-        subjTypeSelect.addEventListener('change', renderSubjective);
+        subjSearchInput.addEventListener('input', function () {
+            renderSubjective();
+            saveBePageState();
+        });
+        subjCategorySelect.addEventListener('change', function () {
+            renderSubjective();
+            saveBePageState();
+        });
+        subjTypeSelect.addEventListener('change', function () {
+            renderSubjective();
+            saveBePageState();
+        });
+        window.addEventListener('pagehide', saveBePageState);
+        window.addEventListener('beforeunload', saveBePageState);
 
         populateSubjectiveCategories();
-        renderSubjective();
+
+        (function initBasicElectronicsPage() {
+            const urlSet = new URLSearchParams(window.location.search).get('set');
+            const isReload = isReloadNavigation();
+            let saved = null;
+            if (isReload) {
+                try {
+                    saved = JSON.parse(sessionStorage.getItem(BE_PAGE_STATE_KEY) || 'null');
+                } catch (e) { saved = null; }
+            }
+
+            const initialSet = (urlSet === 'set1' || urlSet === 'set2')
+                ? urlSet
+                : ((saved && (saved.activeSet === 'set1' || saved.activeSet === 'set2')) ? saved.activeSet : 'set1');
+
+            if (saved) {
+                if (saved.userAnswers && typeof saved.userAnswers === 'object') {
+                    userAnswers = {
+                        set1: saved.userAnswers.set1 || {},
+                        set2: saved.userAnswers.set2 || {}
+                    };
+                }
+                showAllAnswers = Boolean(saved.showAllAnswers);
+                toggleAnswersBtn.innerHTML = showAllAnswers
+                    ? '<i class="fas fa-eye-slash mr-1"></i> उत्तर छुपाएं'
+                    : '<i class="fas fa-eye mr-1"></i> सभी उत्तर देखें';
+                starOnly = Boolean(saved.starOnly);
+                if (typeof saved.mcqSearch === 'string') searchInput.value = saved.mcqSearch;
+                if (typeof saved.subjSearch === 'string') subjSearchInput.value = saved.subjSearch;
+                if (saved.subjCat !== undefined && Array.from(subjCategorySelect.options).some(o => o.value === String(saved.subjCat))) {
+                    subjCategorySelect.value = String(saved.subjCat);
+                }
+                if (saved.subjType !== undefined && Array.from(subjTypeSelect.options).some(o => o.value === String(saved.subjType))) {
+                    subjTypeSelect.value = String(saved.subjType);
+                }
+                subjExpandAll = Boolean(saved.subjExpandAll);
+                subjToggleAllBtn.innerHTML = subjExpandAll
+                    ? '<i class="fas fa-eye-slash mr-1"></i> सभी उत्तर बंद करें'
+                    : '<i class="fas fa-eye mr-1"></i> सभी उत्तर खोलें';
+                if (saved.subjOpenState && typeof saved.subjOpenState === 'object') {
+                    subjOpenState = saved.subjOpenState;
+                }
+            }
+
+            switchMcqSet(initialSet, Boolean(saved));
+            if (saved && saved.mcqCat !== undefined && Array.from(categorySelect.options).some(o => o.value === String(saved.mcqCat))) {
+                categorySelect.value = String(saved.mcqCat);
+                renderMcqs();
+            }
+            renderSubjective();
+
+            if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {
+                requestAnimationFrame(() => window.scrollTo(0, saved.scrollY));
+            }
+        })();
     </script>
 </body>
 </html>
