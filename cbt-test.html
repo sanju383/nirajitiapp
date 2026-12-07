@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live CBT Mock Test - Niraj ITI App</title>
-    <meta name="description" content="Free ITI Electronic Mechanic (38 Modules), Electrician (26 Modules), Fitter (16 Modules), Wireman (34 Modules), Welder (8 Modules), RAC (19 Modules), Carpenter (12 Modules) &amp; Basic Cosmetology (7 Modules) Live NCVT CBT Mock Test with Countdown Timer, 20-Question Sets, Diagrams, Instant Result &amp; Test History on Niraj ITI App.">
+    <meta name="description" content="Free ITI Electronic Mechanic (38 Modules), Electrician (26 Modules), Fitter (16 Modules), Wireman (34 Modules), Welder (8 Modules), COPA (15 Modules), RAC (19 Modules), Carpenter (12 Modules), Basic Cosmetology (7 Modules) &amp; W.C.S (Workshop Calculation &amp; Science — Common for All Trades, 10 Modules) Live NCVT CBT Mock Test with Countdown Timer, 20-Question Sets, Diagrams, Instant Result &amp; Test History on Niraj ITI App.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sanju383.github.io/nirajitiapp/cbt-test.html">
     <link rel="icon" type="image/png" href="logo.png">
@@ -58,7 +58,7 @@
                     <a href="index.html#screens" class="text-gray-600 hover:text-primary transition text-sm font-medium">All Screens</a>
                     <a href="cbt-test.html" class="text-primary font-bold transition text-sm">Live CBT Test</a>
                     <a href="basic-electronics.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">Basic Electronics</a>
-                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (160 Modules)</a>
+                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (185 Modules)</a>
                     <a href="index.html#download" class="bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm">
                         <i class="fa-brands fa-android mr-2"></i> Download App
                     </a>
@@ -79,7 +79,7 @@
             <a href="index.html#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">All Screens &amp; Features</a>
             <a href="cbt-test.html" class="block px-4 py-3 text-primary font-semibold bg-secondary/60">Live CBT Mock Test</a>
             <a href="basic-electronics.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">Basic Electronics MCQ &amp; Q&amp;A</a>
-            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (160 Modules)</a>
+            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (185 Modules)</a>
             <a href="index.html#download" class="block px-4 py-3 text-primary font-bold hover:bg-secondary"><i class="fa-brands fa-android mr-2"></i> Download App</a>
         </div>
     </nav>
@@ -96,23 +96,37 @@
                         </span>
                         <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900">Live CBT Mock Test</h1>
                         <p class="text-gray-600 mt-2 max-w-2xl mx-auto">
-                            अपना Trade, Semester और Quiz Set / Module चुनें और असली CBT परीक्षा की तरह लाइव टाइमर के साथ टेस्ट दें।
+                            अपना Trade, Subject, Semester और Quiz Set / Module चुनें और असली CBT परीक्षा की तरह लाइव टाइमर के साथ टेस्ट दें।
                         </p>
                     </div>
 
                     <div class="bg-white rounded-3xl shadow-md border border-gray-200 p-6 sm:p-8 space-y-6">
-                        <div>
-                            <label for="cbt-trade-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                1. Trade चुनें (Select ITI Trade)
-                            </label>
-                            <select id="cbt-trade-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-semibold text-gray-800"></select>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="cbt-trade-select" class="block text-sm font-bold text-gray-700 mb-2">
+                                    1. Trade चुनें (Select ITI Trade)
+                                </label>
+                                <select id="cbt-trade-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-semibold text-gray-800"></select>
+                            </div>
+                            <div>
+                                <label for="cbt-subject-select" class="block text-sm font-bold text-gray-700 mb-2">
+                                    2. Subject चुनें (Select Subject)
+                                </label>
+                                <select id="cbt-subject-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-semibold text-gray-800"></select>
+                            </div>
                         </div>
 
                         <div id="cbt-trade-notice" class="hidden bg-orange-50 border border-orange-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div class="text-sm text-gray-700">
-                                <span class="font-bold text-gray-900" id="cbt-notice-trade-name">Trade</span> के CBT Mock Test सेट जल्द ही वेबसाइट पर जोड़े जा रहे हैं। अभी <strong>Electronic Mechanic (4 Semesters)</strong>, <strong>Electrician (4 Semesters)</strong>, <strong>Fitter (4 Semesters)</strong>, <strong>Wireman (4 Semesters)</strong>, <strong>Welder (2 Semesters)</strong>, <strong>RAC (3 Semesters)</strong>, <strong>Carpenter (2 Semesters)</strong> और <strong>Basic Cosmetology (2 Semesters)</strong> के लाइव CBT टेस्ट उपलब्ध हैं।
+                                <span class="font-bold text-gray-900" id="cbt-notice-trade-name">Trade</span> के CBT Mock Test सेट जल्द ही वेबसाइट पर जोड़े जा रहे हैं। अभी <strong>Electronic Mechanic (4 Semesters)</strong>, <strong>Electrician (4 Semesters)</strong>, <strong>Fitter (4 Semesters)</strong>, <strong>Wireman (4 Semesters)</strong>, <strong>Welder (2 Semesters)</strong>, <strong>COPA (2 Semesters)</strong>, <strong>RAC (3 Semesters)</strong>, <strong>Carpenter (2 Semesters)</strong>, <strong>Basic Cosmetology (2 Semesters)</strong> और <strong>W.C.S — Workshop Calculation &amp; Science (Common for All Trades)</strong> के लाइव CBT टेस्ट उपलब्ध हैं।
                             </div>
                             <div class="flex flex-wrap gap-2 shrink-0">
+                                <button type="button" onclick="document.getElementById('cbt-subject-select').value='wcs'; document.getElementById('cbt-subject-select').dispatchEvent(new Event('change'));" class="px-3.5 py-2 rounded-xl bg-white border border-primary text-primary hover:bg-secondary font-bold text-xs sm:text-sm transition">
+                                    W.C.S (Common)
+                                </button>
+                                <button type="button" onclick="selectCbtTrade('copa'); document.getElementById('cbt-sem-select').value='1'; document.getElementById('cbt-sem-select').dispatchEvent(new Event('change'));" class="px-3.5 py-2 rounded-xl bg-white border border-primary text-primary hover:bg-secondary font-bold text-xs sm:text-sm transition">
+                                    COPA
+                                </button>
                                 <button type="button" onclick="selectCbtTrade('electrician'); document.getElementById('cbt-sem-select').value='1'; document.getElementById('cbt-sem-select').dispatchEvent(new Event('change'));" class="px-3.5 py-2 rounded-xl bg-white border border-primary text-primary hover:bg-secondary font-bold text-xs sm:text-sm transition">
                                     Electrician
                                 </button>
@@ -143,7 +157,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
                                 <label for="cbt-sem-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                    2. Semester चुनें
+                                    3. Semester चुनें
                                 </label>
                                 <select id="cbt-sem-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-medium">
                                     <option value="1">Semester 1 (Basic Workshop, AC/DC, Batteries, Instruments)</option>
@@ -156,7 +170,7 @@
 
                             <div>
                                 <label for="cbt-mod-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                    3. Module / Set चुनें
+                                    4. Module / Set चुनें
                                 </label>
                                 <select id="cbt-mod-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-medium">
                                 </select>
@@ -370,6 +384,8 @@
     <script src="nimi/data/rac/manifest.js"></script>
     <script src="nimi/data/wireman/manifest.js"></script>
     <script src="nimi/data/carpenter/manifest.js"></script>
+    <script src="nimi/data/copa/manifest.js"></script>
+    <script src="nimi/data/wcs/manifest.js"></script>
     <script>
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -395,7 +411,7 @@
                 { id: 'fitter', name: 'Fitter', semesters: 4, available: true, liveLabel: '984 MCQs' },
                 { id: 'wireman', name: 'Wireman', semesters: 4, available: true, liveLabel: '1,009 MCQs' },
                 { id: 'welder', name: 'Welder', semesters: 2, available: true, liveLabel: '478 MCQs' },
-                { id: 'copa', name: 'Computer Operator & Programming Assistant (COPA)', semesters: 2, available: false },
+                { id: 'copa', name: 'Computer Operator & Programming Assistant (COPA)', semesters: 2, available: true, liveLabel: '511 MCQs' },
                 { id: 'mmv', name: 'Mechanic Motor Vehicle (MMV)', semesters: 4, available: false },
                 { id: 'mechanic_diesel', name: 'Mechanic Diesel', semesters: 2, available: false },
                 { id: 'turner', name: 'Turner', semesters: 4, available: false },
@@ -425,7 +441,8 @@
                 { id: 'food_production', name: 'Food Production (General)', semesters: 2, available: false },
                 { id: 'health_sanitary', name: 'Health Sanitary Inspector', semesters: 2, available: false },
                 { id: 'secretarial_practice', name: 'Secretarial Practice (English)', semesters: 2, available: false },
-                { id: 'cad_embroidery', name: 'Computer Aided Embroidery & Designing', semesters: 2, available: false }
+                { id: 'cad_embroidery', name: 'Computer Aided Embroidery & Designing', semesters: 2, available: false },
+                { id: 'wcs', name: 'W.C.S — Workshop Calculation & Science (Common for All Trades)', semesters: 1, available: true, liveLabel: '247 MCQs' }
             ];
 
             const moduleCache = {};
@@ -457,6 +474,7 @@
                 try {
                     const params = new URLSearchParams(window.location.search);
                     if (tradeSelect && tradeSelect.value) params.set('trade', tradeSelect.value);
+                    if (subjectSelect && subjectSelect.value) params.set('subject', subjectSelect.value);
                     if (semSelect && semSelect.value) params.set('sem', semSelect.value);
                     else params.delete('sem');
                     if (modSelect && modSelect.value) params.set('mod', modSelect.value);
@@ -471,6 +489,7 @@
                     const state = {
                         view: currentViewName === 'loading' ? 'setup' : currentViewName,
                         tradeId: tradeSelect ? tradeSelect.value : 'electronic_mechanic',
+                        subjectVal: subjectSelect ? subjectSelect.value : 'theory',
                         semVal: semSelect ? semSelect.value : '1',
                         modVal: modSelect ? modSelect.value : '',
                         lastSelection,
@@ -488,6 +507,7 @@
             }
 
             const tradeSelect = document.getElementById('cbt-trade-select');
+            const subjectSelect = document.getElementById('cbt-subject-select');
             const tradeNotice = document.getElementById('cbt-trade-notice');
             const noticeTradeName = document.getElementById('cbt-notice-trade-name');
             const startCbtBtn = document.getElementById('start-cbt-btn');
@@ -509,7 +529,18 @@
                 }
             };
 
-            function getManifest(tradeId = tradeSelect.value) {
+            function getEffectiveSubject(tradeId = tradeSelect.value, subjectId = subjectSelect ? subjectSelect.value : 'theory') {
+                return tradeId === 'wcs' ? 'wcs' : (subjectId || 'theory');
+            }
+
+            function getManifest(tradeId = tradeSelect.value, subjectId = subjectSelect ? subjectSelect.value : 'theory') {
+                const effSubj = getEffectiveSubject(tradeId, subjectId);
+                if (effSubj === 'wcs') {
+                    return Array.isArray(window.NIMI_MANIFEST_WCS) ? window.NIMI_MANIFEST_WCS : [];
+                }
+                if (effSubj !== 'theory') {
+                    return [];
+                }
                 if (tradeId === 'electronic_mechanic') {
                     return Array.isArray(window.NIMI_MANIFEST) ? window.NIMI_MANIFEST : [];
                 }
@@ -534,10 +565,13 @@
                 if (tradeId === 'carpenter') {
                     return Array.isArray(window.NIMI_MANIFEST_CARPENTER) ? window.NIMI_MANIFEST_CARPENTER : [];
                 }
+                if (tradeId === 'copa') {
+                    return Array.isArray(window.NIMI_MANIFEST_COPA) ? window.NIMI_MANIFEST_COPA : [];
+                }
                 return [];
             }
 
-            function loadModuleScript(modId, tradeId = tradeSelect.value) {
+            function loadModuleScript(modId, tradeId = tradeSelect.value, subjectId = subjectSelect ? subjectSelect.value : 'theory') {
                 return new Promise((resolve, reject) => {
                     if (moduleCache[modId]) {
                         resolve(moduleCache[modId]);
@@ -546,7 +580,7 @@
                     if (!pendingWaiters[modId]) pendingWaiters[modId] = [];
                     pendingWaiters[modId].push(resolve);
 
-                    const meta = getManifest(tradeId).find(m => m.id === modId);
+                    const meta = getManifest(tradeId, subjectId).find(m => m.id === modId);
                     const s = document.createElement('script');
                     s.src = (meta && meta.file) ? meta.file : `nimi/data/${modId}.js`;
                     s.onerror = () => reject(new Error(`Failed to load ${modId}`));
@@ -560,9 +594,46 @@
                 ).join('');
             }
 
+            function populateSubjectOptions(preserveSelection = false) {
+                const trade = CBT_TRADES.find(t => t.id === tradeSelect.value) || CBT_TRADES[0];
+                const prev = preserveSelection ? subjectSelect.value : null;
+                if (trade.id === 'wcs') {
+                    subjectSelect.innerHTML = `
+                        <option value="wcs">W.C.S — Workshop Calculation &amp; Science (Common • Live • 247 MCQs)</option>
+                    `;
+                    subjectSelect.value = 'wcs';
+                } else {
+                    subjectSelect.innerHTML = `
+                        <option value="theory">Trade Theory (${trade.available ? `Live • ${escapeHtml(trade.liveLabel)}` : 'Coming Soon'})</option>
+                        <option value="wcs">W.C.S — Workshop Calculation &amp; Science (Common • Live • 247 MCQs)</option>
+                        <option value="es">Employability Skills (E.S) (Common • Coming Soon)</option>
+                        <option value="ed">Engineering Drawing (E.D) (Coming Soon)</option>
+                    `;
+                    if (prev && Array.from(subjectSelect.options).some(o => o.value === prev)) {
+                        subjectSelect.value = prev;
+                    } else {
+                        subjectSelect.value = 'theory';
+                    }
+                }
+                populateSemesterOptions();
+            }
+
             function populateSemesterOptions() {
                 const trade = CBT_TRADES.find(t => t.id === tradeSelect.value) || CBT_TRADES[0];
-                if (trade.id === 'electronic_mechanic') {
+                const effSubj = getEffectiveSubject(trade.id);
+                if (effSubj === 'wcs') {
+                    semSelect.disabled = false;
+                    semSelect.innerHTML = `
+                        <option value="1">Year 1 — Common for All Trades (Units, Square Root, Material Science, Mass/Density, Speed/Energy, Heat, Electricity, Mensuration, Levers, Trigonometry)</option>
+                        <option value="all">All 10 W.C.S Modules Mixed (Random 20 Questions)</option>
+                    `;
+                } else if (effSubj !== 'theory') {
+                    semSelect.disabled = false;
+                    const sems = Array.from({ length: trade.semesters }, (_, i) =>
+                        `<option value="${i + 1}">Semester ${i + 1}</option>`
+                    ).join('');
+                    semSelect.innerHTML = sems + `<option value="all">All Semesters Mixed</option>`;
+                } else if (trade.id === 'electronic_mechanic') {
                     semSelect.disabled = false;
                     semSelect.innerHTML = `
                         <option value="1">Semester 1 (Basic Workshop, AC/DC, Batteries, Instruments)</option>
@@ -628,6 +699,13 @@
                         <option value="2">Semester 2 (Wood Working Machines, Pattern, Fitting Work, Sheet Metal Work, Building Construction)</option>
                         <option value="all">All Semesters Mixed (Random 20 Questions)</option>
                     `;
+                } else if (trade.id === 'copa') {
+                    semSelect.disabled = false;
+                    semSelect.innerHTML = `
+                        <option value="1">Semester 1 (Computer Basics, Windows, DOS &amp; Linux, Word, Excel, DBMS, Networking, WebPages)</option>
+                        <option value="2">Semester 2 (JavaScript, VBA Programming, Accounting Software, E-Commerce, Cyber Security)</option>
+                        <option value="all">All Semesters Mixed (Random 20 Questions)</option>
+                    `;
                 } else {
                     semSelect.disabled = false;
                     const sems = Array.from({ length: trade.semesters }, (_, i) =>
@@ -640,18 +718,27 @@
 
             window.selectCbtTrade = function (tradeId) {
                 tradeSelect.value = tradeId;
-                populateSemesterOptions();
+                populateSubjectOptions(false);
             };
 
             function populateModuleOptions() {
                 const trade = CBT_TRADES.find(t => t.id === tradeSelect.value) || CBT_TRADES[0];
-                const manifest = getManifest(trade.id);
-                if (!trade.available || manifest.length === 0) {
-                    noticeTradeName.textContent = trade.name;
+                const effSubj = getEffectiveSubject(trade.id);
+                const subjLabelMap = {
+                    theory: 'Trade Theory',
+                    wcs: 'W.C.S (Common Subject)',
+                    es: 'Employability Skills (E.S)',
+                    ed: 'Engineering Drawing (E.D)'
+                };
+                const manifest = getManifest(trade.id, effSubj);
+                const isLive = effSubj === 'wcs' || (effSubj === 'theory' && trade.available);
+
+                if (!isLive || manifest.length === 0) {
+                    noticeTradeName.textContent = `${trade.name} (${subjLabelMap[effSubj] || 'Subject'})`;
                     tradeNotice.classList.remove('hidden');
                     startCbtBtn.disabled = true;
                     modSelect.disabled = true;
-                    modSelect.innerHTML = `<option value="">Coming Soon for ${escapeHtml(trade.name)}</option>`;
+                    modSelect.innerHTML = `<option value="">Coming Soon for ${escapeHtml(trade.name)} (${escapeHtml(subjLabelMap[effSubj] || '')})</option>`;
                     setupQCount.textContent = 'Coming Soon';
                     setupTimeLimit.textContent = '--';
                     syncCbtUrl();
@@ -690,8 +777,11 @@
                 tradeNotice.classList.add('hidden');
                 startCbtBtn.disabled = false;
                 modSelect.disabled = false;
+                const mixedLabel = effSubj === 'wcs'
+                    ? 'W.C.S Year 1 (Common for All Trades) Mixed CBT Set (20 Random Questions)'
+                    : `Semester ${semNum} Mixed CBT Set (20 Random Questions)`;
                 modSelect.innerHTML =
-                    `<option value="mixed_sem_${semNum}">Semester ${semNum} Mixed CBT Set (20 Random Questions)</option>` +
+                    `<option value="mixed_sem_${semNum}">${mixedLabel}</option>` +
                     mods.map(m => `<option value="${m.id}">${escapeHtml(m.title)} (${m.count} Q)</option>`).join('');
                 updateSetupSummary();
                 syncCbtUrl();
@@ -744,36 +834,45 @@
 
             window.startCbtTest = async function () {
                 const trade = CBT_TRADES.find(t => t.id === tradeSelect.value);
-                if (!trade || !trade.available) return;
+                const effSubj = getEffectiveSubject(trade ? trade.id : '');
+                const isLive = effSubj === 'wcs' || (effSubj === 'theory' && trade && trade.available);
+                if (!trade || !isLive) return;
 
-                const manifest = getManifest(trade.id);
+                const manifest = getManifest(trade.id, effSubj);
                 if (manifest.length === 0) return;
 
                 const semVal = semSelect.value;
                 const modVal = modSelect.value;
                 if (!modVal) return;
-                lastSelection = { tradeId: trade.id, semVal, modVal };
+                lastSelection = { tradeId: trade.id, subjectVal: effSubj, semVal, modVal };
 
                 showView('loading');
 
                 try {
                     let pool = [];
                     let targetCount = 20;
+                    const testPrefix = (effSubj === 'wcs' && trade.id !== 'wcs')
+                        ? `${trade.name} • W.C.S (Common)`
+                        : (effSubj === 'wcs' ? trade.name : `${trade.name} • Trade Theory`);
 
                     if (modVal === 'mixed_all') {
-                        currentTestTitle = `${trade.name} • Mixed CBT Mock Test`;
+                        currentTestTitle = `${testPrefix} • Mixed CBT Mock Test`;
                         const pickedMods = shuffleArray(manifest).slice(0, 8);
-                        const loaded = await Promise.all(pickedMods.map(m => loadModuleScript(m.id, trade.id)));
+                        const loaded = await Promise.all(pickedMods.map(m => loadModuleScript(m.id, trade.id, effSubj)));
                         loaded.forEach(m => { pool = pool.concat(m.questions); });
                     } else if (modVal.startsWith('mixed_sem_')) {
                         const semNum = Number(semVal);
-                        currentTestTitle = `${trade.name} • Semester ${semNum} Mixed CBT Mock Test`;
+                        currentTestTitle = effSubj === 'wcs'
+                            ? `${testPrefix} • Year 1 Mixed CBT Mock Test`
+                            : `${testPrefix} • Semester ${semNum} Mixed CBT Mock Test`;
                         const semMods = manifest.filter(m => m.sem === semNum);
-                        const loaded = await Promise.all(semMods.map(m => loadModuleScript(m.id, trade.id)));
+                        const loaded = await Promise.all(semMods.map(m => loadModuleScript(m.id, trade.id, effSubj)));
                         loaded.forEach(m => { pool = pool.concat(m.questions); });
                     } else {
-                        const mod = await loadModuleScript(modVal, trade.id);
-                        currentTestTitle = `${trade.name} • Sem ${mod.sem} • ${mod.title}`;
+                        const mod = await loadModuleScript(modVal, trade.id, effSubj);
+                        currentTestTitle = effSubj === 'wcs'
+                            ? `${testPrefix} • Year 1 • ${mod.title}`
+                            : `${testPrefix} • Sem ${mod.sem} • ${mod.title}`;
                         pool = mod.questions.slice();
                         targetCount = Math.min(pool.length, 25);
                     }
@@ -1073,12 +1172,16 @@
             window.retakeSameCbtTest = function () {
                 if (lastSelection) {
                     tradeSelect.value = lastSelection.tradeId || 'electronic_mechanic';
-                    populateSemesterOptions();
+                    populateSubjectOptions(false);
+                    if (lastSelection.subjectVal && Array.from(subjectSelect.options).some(o => o.value === lastSelection.subjectVal)) {
+                        subjectSelect.value = lastSelection.subjectVal;
+                        populateSemesterOptions();
+                    }
                     semSelect.value = lastSelection.semVal;
                     populateModuleOptions();
                     modSelect.value = lastSelection.modVal;
                 }
-                window.startCbtTest();
+                return window.startCbtTest();
             };
 
             window.backToCbtSetup = function () {
@@ -1099,7 +1202,8 @@
                 modal.classList.remove('flex');
             };
 
-            tradeSelect.addEventListener('change', populateSemesterOptions);
+            tradeSelect.addEventListener('change', () => populateSubjectOptions(false));
+            subjectSelect.addEventListener('change', populateSemesterOptions);
             semSelect.addEventListener('change', populateModuleOptions);
             modSelect.addEventListener('change', updateSetupSummary);
 
@@ -1108,6 +1212,7 @@
 
             const urlParams = new URLSearchParams(window.location.search);
             const urlTrade = urlParams.get('trade');
+            const urlSubject = urlParams.get('subject');
             const urlSem = urlParams.get('sem');
             const urlMod = urlParams.get('mod');
             const isReload = isReloadNavigation();
@@ -1126,7 +1231,13 @@
                     ? savedSession.tradeId
                     : 'electronic_mechanic');
             tradeSelect.value = initialTrade;
-            populateSemesterOptions();
+            populateSubjectOptions(false);
+
+            const targetSubject = urlSubject || (savedSession && savedSession.tradeId === initialTrade ? savedSession.subjectVal : null);
+            if (targetSubject && Array.from(subjectSelect.options).some(o => o.value === targetSubject)) {
+                subjectSelect.value = targetSubject;
+                populateSemesterOptions();
+            }
 
             const targetSem = urlSem || (savedSession && savedSession.tradeId === initialTrade ? savedSession.semVal : null);
             if (targetSem && Array.from(semSelect.options).some(o => o.value === String(targetSem))) {
