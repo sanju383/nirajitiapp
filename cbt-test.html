@@ -96,21 +96,30 @@
                         </span>
                         <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900">Live CBT Mock Test</h1>
                         <p class="text-gray-600 mt-2 max-w-2xl mx-auto">
-                            अपना Trade, Subject, Semester और Quiz Set / Module चुनें और असली CBT परीक्षा की तरह लाइव टाइमर के साथ टेस्ट दें।
+                            <span data-hi-ui="अपना Trade, Language, Subject, Semester और Quiz Set / Module चुनें और असली CBT परीक्षा की तरह लाइव टाइमर के साथ टेस्ट दें।">अपना Trade, Language, Subject, Semester और Quiz Set / Module चुनें और असली CBT परीक्षा की तरह लाइव टाइमर के साथ टेस्ट दें।</span>
                         </p>
                     </div>
 
                     <div class="bg-white rounded-3xl shadow-md border border-gray-200 p-6 sm:p-8 space-y-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                             <div>
                                 <label for="cbt-trade-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                    1. Trade चुनें (Select ITI Trade)
+                                    1. Trade <span data-hi-ui="चुनें">चुनें</span> (Select ITI Trade)
                                 </label>
                                 <select id="cbt-trade-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-semibold text-gray-800"></select>
                             </div>
                             <div>
+                                <label for="cbt-lang-select" class="block text-sm font-bold text-gray-700 mb-2">
+                                    2. Language <span data-hi-ui="चुनें">चुनें</span> (22 Indian Languages)
+                                </label>
+                                <select id="cbt-lang-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-semibold text-gray-800"></select>
+                                <p class="mt-1.5 text-[11px] text-blue-700 font-medium">
+                                    <i class="fas fa-info-circle mr-1"></i>Note: English unchanged — <span data-hi-ui="केवल हिंदी भाषा चुनी हुई भाषा में बदलेगी">केवल हिंदी भाषा चुनी हुई भाषा में बदलेगी</span>
+                                </p>
+                            </div>
+                            <div>
                                 <label for="cbt-subject-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                    2. Subject चुनें (Select Subject)
+                                    3. Subject <span data-hi-ui="चुनें">चुनें</span> (Select Subject)
                                 </label>
                                 <select id="cbt-subject-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-semibold text-gray-800"></select>
                             </div>
@@ -166,7 +175,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
                                 <label for="cbt-sem-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                    3. Semester चुनें
+                                    4. Semester <span data-hi-ui="चुनें">चुनें</span>
                                 </label>
                                 <select id="cbt-sem-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-medium">
                                     <option value="1">Semester 1 (Basic Workshop, AC/DC, Batteries, Instruments)</option>
@@ -179,7 +188,7 @@
 
                             <div>
                                 <label for="cbt-mod-select" class="block text-sm font-bold text-gray-700 mb-2">
-                                    4. Module / Set चुनें
+                                    5. Module / Set <span data-hi-ui="चुनें">चुनें</span>
                                 </label>
                                 <select id="cbt-mod-select" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-primary text-sm font-medium">
                                 </select>
@@ -205,7 +214,7 @@
                                 <span class="w-10 h-10 rounded-xl bg-white text-primary flex items-center justify-center shadow-sm"><i class="fas fa-language"></i></span>
                                 <div>
                                     <div class="text-xs text-gray-500 font-semibold">Language</div>
-                                    <div class="text-sm font-extrabold text-gray-900">English + हिंदी</div>
+                                    <div id="setup-lang-label" class="text-sm font-extrabold text-gray-900">English + हिन्दी</div>
                                 </div>
                             </div>
                         </div>
@@ -213,7 +222,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
                             <p class="text-xs sm:text-sm text-gray-500">
                                 <i class="fas fa-info-circle text-primary mr-1"></i>
-                                कोई Negative Marking नहीं है। समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।
+                                <span data-hi-ui="कोई Negative Marking नहीं है। समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।">कोई Negative Marking नहीं है। समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।</span>
                             </p>
                             <button id="start-cbt-btn" type="button" onclick="startCbtTest()" class="w-full sm:w-auto bg-primary hover:bg-primaryDark text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
                                 <i class="fas fa-play-circle"></i> Start CBT Test Now
@@ -398,6 +407,7 @@
     <script src="nimi/data/mmv/manifest.js"></script>
     <script src="nimi/data/copa/manifest.js"></script>
     <script src="nimi/data/wcs/manifest.js"></script>
+    <script src="indian-languages.js"></script>
     <script>
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -472,6 +482,7 @@
             let lastSelection = null;
             let currentViewName = 'setup';
             let lastResultMeta = null;
+            let activeLang = window.NirajLangEngine ? window.NirajLangEngine.getSavedLanguage() : 'hi';
 
             function isReloadNavigation() {
                 try {
@@ -486,6 +497,7 @@
                 try {
                     const params = new URLSearchParams(window.location.search);
                     if (tradeSelect && tradeSelect.value) params.set('trade', tradeSelect.value);
+                    params.set('lang', activeLang);
                     if (subjectSelect && subjectSelect.value) params.set('subject', subjectSelect.value);
                     if (semSelect && semSelect.value) params.set('sem', semSelect.value);
                     else params.delete('sem');
@@ -501,6 +513,7 @@
                     const state = {
                         view: currentViewName === 'loading' ? 'setup' : currentViewName,
                         tradeId: tradeSelect ? tradeSelect.value : 'electronic_mechanic',
+                        lang: activeLang,
                         subjectVal: subjectSelect ? subjectSelect.value : 'theory',
                         semVal: semSelect ? semSelect.value : '1',
                         modVal: modSelect ? modSelect.value : '',
@@ -519,6 +532,8 @@
             }
 
             const tradeSelect = document.getElementById('cbt-trade-select');
+            const langSelect = document.getElementById('cbt-lang-select');
+            const setupLangLabel = document.getElementById('setup-lang-label');
             const subjectSelect = document.getElementById('cbt-subject-select');
             const tradeNotice = document.getElementById('cbt-trade-notice');
             const noticeTradeName = document.getElementById('cbt-notice-trade-name');
@@ -928,6 +943,9 @@
                     }
 
                     examQuestions = shuffleArray(pool).slice(0, targetCount);
+                    if (activeLang !== 'hi' && window.NirajLangEngine) {
+                        await window.NirajLangEngine.translateQuestions(examQuestions, activeLang);
+                    }
                     examAnswers = {};
                     currentIdx = 0;
                     totalSeconds = examQuestions.length * 60;
@@ -974,13 +992,33 @@
             }
 
             function formatBilingualText(text) {
-                const parts = String(text ?? '').split('|');
-                if (parts.length >= 2) {
-                    const eng = parts[0].trim();
-                    const hin = parts.slice(1).join('|').trim();
-                    return `${escapeHtml(eng)}${hin ? `<span class="block text-gray-600 font-medium text-base mt-1.5">${escapeHtml(hin)}</span>` : ''}`;
+                const engEngine = window.NirajLangEngine;
+                const parts = engEngine ? engEngine.splitBilingual(text) : (() => {
+                    const p = String(text ?? '').split('|');
+                    return p.length >= 2 ? { eng: p[0].trim(), hin: p.slice(1).join('|').trim() } : { eng: String(text ?? '').trim(), hin: '' };
+                })();
+                if (parts.hin) {
+                    const translatedHin = (engEngine && activeLang !== 'hi')
+                        ? engEngine.getTranslated(activeLang, parts.hin)
+                        : parts.hin;
+                    return `${escapeHtml(parts.eng)}<span dir="auto" class="block text-gray-600 font-medium text-base mt-1.5">${escapeHtml(translatedHin)}</span>`;
                 }
-                return escapeHtml(text);
+                return escapeHtml(parts.eng);
+            }
+
+            function formatOptionText(optText) {
+                const engEngine = window.NirajLangEngine;
+                const parts = engEngine ? engEngine.splitBilingual(optText) : (() => {
+                    const p = String(optText ?? '').split('|');
+                    return p.length >= 2 ? { eng: p[0].trim(), hin: p.slice(1).join('|').trim() } : { eng: String(optText ?? '').trim(), hin: '' };
+                })();
+                if (parts.hin) {
+                    const translatedHin = (engEngine && activeLang !== 'hi' && engEngine.containsHindi(parts.hin))
+                        ? engEngine.getTranslated(activeLang, parts.hin)
+                        : parts.hin;
+                    return `${escapeHtml(parts.eng)} <span class="text-gray-600 font-normal">| <span dir="auto">${escapeHtml(translatedHin)}</span></span>`;
+                }
+                return escapeHtml(parts.eng);
             }
 
             function renderExamQuestion() {
@@ -1027,7 +1065,7 @@
                         <button type="button" onclick="selectCbtOption(${idx})" class="w-full text-left px-4 py-3.5 rounded-2xl border transition flex items-center gap-3 text-sm sm:text-base ${rowCls}">
                             <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${badgeCls}">${letters[idx]}</span>
                             ${optImgHtml}
-                            <span class="leading-snug">${escapeHtml(opt)}</span>
+                            <span class="leading-snug">${formatOptionText(opt)}</span>
                         </button>
                     `;
                 }).join('');
@@ -1154,8 +1192,8 @@
                             </div>
                             <div class="font-bold text-gray-900 text-sm sm:text-base mb-2">${formatBilingualText(q.q)}</div>
                             <div class="text-xs sm:text-sm space-y-1">
-                                ${chosen !== undefined ? `<div class="${isRight ? 'text-green-700' : 'text-red-600'} font-semibold">Your Answer: ${letters[chosen]}) ${escapeHtml(q.o[chosen])}</div>` : ''}
-                                <div class="text-green-700 font-bold">Correct Answer: ${letters[q.a]}) ${escapeHtml(q.o[q.a])}</div>
+                                ${chosen !== undefined ? `<div class="${isRight ? 'text-green-700' : 'text-red-600'} font-semibold">Your Answer: ${letters[chosen]}) ${formatOptionText(q.o[chosen])}</div>` : ''}
+                                <div class="text-green-700 font-bold">Correct Answer: ${letters[q.a]}) ${formatOptionText(q.o[q.a])}</div>
                             </div>
                         </div>
                     `;
@@ -1252,7 +1290,40 @@
                 modal.classList.remove('flex');
             };
 
+            function populateLanguageOptions() {
+                const eng = window.NirajLangEngine;
+                if (!eng || !langSelect) return;
+                langSelect.innerHTML = eng.languages.map(l => {
+                    const suffix = l.isDefault ? ' — Default' : '';
+                    return `<option value="${l.code}">${escapeHtml(l.name)} (${escapeHtml(l.native)})${suffix}</option>`;
+                }).join('');
+                langSelect.value = activeLang;
+                updateSetupLangLabel();
+            }
+
+            function updateSetupLangLabel() {
+                const eng = window.NirajLangEngine;
+                if (!eng || !setupLangLabel) return;
+                const info = eng.getLanguageInfo(activeLang);
+                setupLangLabel.textContent = `English + ${info.native}`;
+            }
+
+            async function applySelectedLanguage(langCode) {
+                const eng = window.NirajLangEngine;
+                if (!eng || !eng.isValidLanguage(langCode)) return;
+                activeLang = langCode;
+                eng.saveLanguage(langCode);
+                if (langSelect) langSelect.value = langCode;
+                updateSetupLangLabel();
+                syncCbtUrl();
+                saveCbtSessionState();
+                await eng.translateMarkedUi(langCode);
+            }
+
             tradeSelect.addEventListener('change', () => populateSubjectOptions(false));
+            if (langSelect) {
+                langSelect.addEventListener('change', () => applySelectedLanguage(langSelect.value));
+            }
             subjectSelect.addEventListener('change', populateSemesterOptions);
             semSelect.addEventListener('change', populateModuleOptions);
             modSelect.addEventListener('change', updateSetupSummary);
@@ -1262,6 +1333,7 @@
 
             const urlParams = new URLSearchParams(window.location.search);
             const urlTrade = urlParams.get('trade');
+            const urlLang = urlParams.get('lang');
             const urlSubject = urlParams.get('subject');
             const urlSem = urlParams.get('sem');
             const urlMod = urlParams.get('mod');
@@ -1274,7 +1346,18 @@
                 } catch (e) { savedSession = null; }
             }
 
+            if (urlLang && window.NirajLangEngine && window.NirajLangEngine.isValidLanguage(urlLang)) {
+                activeLang = urlLang;
+                window.NirajLangEngine.saveLanguage(urlLang);
+            } else if (savedSession && savedSession.lang && window.NirajLangEngine && window.NirajLangEngine.isValidLanguage(savedSession.lang)) {
+                activeLang = savedSession.lang;
+            }
+
             populateTradeOptions();
+            populateLanguageOptions();
+            if (activeLang !== 'hi' && window.NirajLangEngine) {
+                window.NirajLangEngine.translateMarkedUi(activeLang);
+            }
             const initialTrade = (urlTrade && CBT_TRADES.some(t => t.id === urlTrade))
                 ? urlTrade
                 : ((savedSession && savedSession.tradeId && CBT_TRADES.some(t => t.id === savedSession.tradeId))
@@ -1304,34 +1387,41 @@
             renderHistory();
 
             if (savedSession && savedSession.tradeId === initialTrade && Array.isArray(savedSession.examQuestions) && savedSession.examQuestions.length > 0) {
-                if (savedSession.view === 'exam') {
-                    lastSelection = savedSession.lastSelection || null;
-                    currentTestTitle = savedSession.currentTestTitle || '';
-                    examQuestions = savedSession.examQuestions;
-                    examAnswers = savedSession.examAnswers || {};
-                    currentIdx = Math.min(Math.max(0, Number(savedSession.currentIdx) || 0), examQuestions.length - 1);
-                    totalSeconds = Number(savedSession.totalSeconds) || (examQuestions.length * 60);
-                    secondsLeft = Math.max(1, Number(savedSession.secondsLeft) || totalSeconds);
-                    startExamTimer();
-                    renderExamQuestion();
-                    showView('exam');
-                } else if (savedSession.view === 'result') {
-                    lastSelection = savedSession.lastSelection || null;
-                    currentTestTitle = savedSession.currentTestTitle || '';
-                    examQuestions = savedSession.examQuestions;
-                    examAnswers = savedSession.examAnswers || {};
-                    totalSeconds = Number(savedSession.totalSeconds) || (examQuestions.length * 60);
-                    secondsLeft = Number(savedSession.secondsLeft) || 0;
-                    const meta = savedSession.lastResultMeta || {};
-                    finishCbtTest(Boolean(meta.autoSubmitted), {
-                        skipSaveHistory: true,
-                        skipScroll: true,
-                        timeSpentSec: meta.timeSpentSec
-                    });
-                }
-            }
-
-            if (savedSession && typeof savedSession.scrollY === 'number' && savedSession.scrollY > 0) {
+                const restoreSavedExam = async () => {
+                    if (activeLang !== 'hi' && window.NirajLangEngine) {
+                        await window.NirajLangEngine.translateQuestions(savedSession.examQuestions, activeLang);
+                    }
+                    if (savedSession.view === 'exam') {
+                        lastSelection = savedSession.lastSelection || null;
+                        currentTestTitle = savedSession.currentTestTitle || '';
+                        examQuestions = savedSession.examQuestions;
+                        examAnswers = savedSession.examAnswers || {};
+                        currentIdx = Math.min(Math.max(0, Number(savedSession.currentIdx) || 0), examQuestions.length - 1);
+                        totalSeconds = Number(savedSession.totalSeconds) || (examQuestions.length * 60);
+                        secondsLeft = Math.max(1, Number(savedSession.secondsLeft) || totalSeconds);
+                        startExamTimer();
+                        renderExamQuestion();
+                        showView('exam');
+                    } else if (savedSession.view === 'result') {
+                        lastSelection = savedSession.lastSelection || null;
+                        currentTestTitle = savedSession.currentTestTitle || '';
+                        examQuestions = savedSession.examQuestions;
+                        examAnswers = savedSession.examAnswers || {};
+                        totalSeconds = Number(savedSession.totalSeconds) || (examQuestions.length * 60);
+                        secondsLeft = Number(savedSession.secondsLeft) || 0;
+                        const meta = savedSession.lastResultMeta || {};
+                        finishCbtTest(Boolean(meta.autoSubmitted), {
+                            skipSaveHistory: true,
+                            skipScroll: true,
+                            timeSpentSec: meta.timeSpentSec
+                        });
+                    }
+                    if (typeof savedSession.scrollY === 'number' && savedSession.scrollY > 0) {
+                        requestAnimationFrame(() => window.scrollTo(0, savedSession.scrollY));
+                    }
+                };
+                restoreSavedExam();
+            } else if (savedSession && typeof savedSession.scrollY === 'number' && savedSession.scrollY > 0) {
                 requestAnimationFrame(() => window.scrollTo(0, savedSession.scrollY));
             }
         })();
