@@ -1392,10 +1392,15 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl md:text-4xl font-bold mb-6">Apni ITI ki taiyari aaj hi shuru karein!</h2>
             <p class="text-lg text-orange-100 mb-8">Niraj ITI App download karein aur upar diye gaye sabhi modern features aur screens ka faida uthayein. Bilkul free aur easy to use!</p>
-            <button type="button" onclick="openInfoModal('download')" class="bg-white text-primary px-10 py-4 rounded-full font-bold text-xl hover:bg-gray-100 transition shadow-xl transform hover:scale-105 flex items-center mx-auto">
-                <i class="fa-brands fa-android mr-3 text-2xl"></i> Download APK Now
-            </button>
-            <p class="mt-4 text-sm text-orange-200">* Available for Android Smartphones &bull; <a href="cbt-test.html" class="underline hover:text-white">Or start Live CBT Mock Test online</a></p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="downloads/NirajITIApp.apk" download="NirajITIApp.apk" class="bg-white text-primary px-10 py-4 rounded-full font-bold text-xl hover:bg-gray-100 transition shadow-xl transform hover:scale-105 inline-flex items-center justify-center">
+                    <i class="fa-brands fa-android mr-3 text-2xl"></i> Download APK Now (v1.0 &bull; 88.4 MB)
+                </a>
+                <button type="button" onclick="openInfoModal('download')" class="border-2 border-white/80 text-white px-6 py-3.5 rounded-full font-semibold text-base hover:bg-white/10 transition inline-flex items-center justify-center">
+                    <i class="fas fa-circle-info mr-2"></i> Install Guide
+                </button>
+            </div>
+            <p class="mt-4 text-sm text-orange-200">* Android 9.0+ (API 28+) &bull; Direct Signed APK &bull; <a href="cbt-test.html" class="underline hover:text-white">Or start Live CBT Mock Test online</a></p>
         </div>
     </section>
 
@@ -1722,17 +1727,20 @@
         const infoModalContent = {
             download: {
                 icon: '<i class="fa-brands fa-android"></i>',
-                title: 'Download Niraj ITI Android App',
+                title: 'Download Niraj ITI Android App (v1.0)',
                 body: `
-                    <p><strong>Niraj ITI App</strong> Android APK is currently being distributed through your ITI Instructor / Official Student Channel.</p>
-                    <p>To get the latest signed APK link directly, email us at <a href="mailto:nirajitiapp@gmail.com?subject=Request%20Niraj%20ITI%20App%20APK" class="text-primary font-bold underline">nirajitiapp@gmail.com</a>.</p>
-                    <p class="bg-orange-50 border border-orange-200 rounded-xl p-3 text-sm text-gray-800">
-                        <strong>Use Web Study Tools Now:</strong> You can already practice all <strong>262 NIMI Modules (9,506 MCQs)</strong> including <strong>MMV (1,021 MCQs)</strong>, <strong>Draughtsman Civil (1,001 MCQs)</strong>, <strong>Plumber (500 MCQs)</strong>, <strong>COPA (511 MCQs)</strong> &amp; <strong>W.C.S (Common for All Trades)</strong>, <strong>Live CBT Mock Tests</strong>, and <strong>Basic Electronics MCQs</strong> right here in your browser!
-                    </p>
+                    <p><strong>Niraj ITI App</strong> ka official Android APK (<strong>88.4 MB</strong>, Android 9.0+) ab direct download ke liye live hai.</p>
+                    <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 text-sm text-gray-800 space-y-1">
+                        <p><strong>Install karne ka tarika:</strong></p>
+                        <p>1. Neeche <strong>Download APK Now</strong> par click karein.</p>
+                        <p>2. Download hone ke baad APK file par tap karein.</p>
+                        <p>3. Agar phone pooche to <strong>Settings &rarr; Allow from this source</strong> on karke <strong>Install</strong> par click karein.</p>
+                    </div>
+                    <p class="text-xs text-gray-500">Help chahiye? Email karein: <a href="mailto:nirajitiapp@gmail.com?subject=Niraj%20ITI%20App%20Support" class="text-primary font-bold underline">nirajitiapp@gmail.com</a></p>
                 `,
                 actions: `
-                    <a href="cbt-test.html" class="px-4 py-2 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primaryDark transition">Start Live CBT Test</a>
-                    <a href="mailto:nirajitiapp@gmail.com?subject=Request%20Niraj%20ITI%20App%20APK" class="px-4 py-2 rounded-xl border border-primary text-primary font-bold text-sm hover:bg-secondary transition">Request APK via Email</a>
+                    <a href="downloads/NirajITIApp.apk" download="NirajITIApp.apk" class="px-5 py-2.5 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primaryDark transition inline-flex items-center"><i class="fa-brands fa-android mr-2"></i> Download APK Now</a>
+                    <a href="cbt-test.html" class="px-4 py-2.5 rounded-xl border border-primary text-primary font-bold text-sm hover:bg-secondary transition">Start Live CBT Test</a>
                 `
             },
             privacy: {
