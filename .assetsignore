@@ -1,0 +1,5 @@
+.git/
+downloads/
+extract_pages.py
+wrangler.toml
+.assetsignore
