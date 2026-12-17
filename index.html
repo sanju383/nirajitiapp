@@ -46,37 +46,268 @@
             font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            overflow-x: clip;
         }
         h1, h2, h3, h4, .font-heading {
             font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
         }
-        .fade-in { animation: fadeIn 1s ease-in-out; }
+
+        /* Scroll Progress Bar */
+        #scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #f97316, #fb923c, #f59e0b, #ea580c);
+            background-size: 200% 100%;
+            transform-origin: left center;
+            transform: scaleX(0);
+            z-index: 60;
+            pointer-events: none;
+            animation: gradientFlow 4s linear infinite;
+        }
+
+        /* Modern Keyframes */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heroRise {
+            from { opacity: 0; transform: translateY(26px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes phoneFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            33% { transform: translate3d(18px, -22px, 0) scale(1.06); }
+            66% { transform: translate3d(-14px, 14px, 0) scale(0.96); }
+        }
+        @keyframes haloPulse {
+            0%, 100% { opacity: 0.5; transform: scale(0.96); }
+            50% { opacity: 0.85; transform: scale(1.05); }
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.93) translateY(14px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes langFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in { animation: fadeIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .lang-fade { animation: langFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .modal-pop { animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        /* Hero Ambient & Staggered Entrance */
+        .hero-grid-bg {
+            background-image: radial-gradient(rgba(249, 115, 22, 0.16) 1.2px, transparent 1.2px);
+            background-size: 26px 26px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+        }
+        .hero-orb-1 {
+            animation: orbFloat 11s ease-in-out infinite;
+            will-change: transform;
+        }
+        .hero-orb-2 {
+            animation: orbFloat 14s ease-in-out infinite reverse;
+            will-change: transform;
+        }
+        .hero-stagger {
+            opacity: 0;
+            animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: var(--hero-delay, 0ms);
+        }
+        .hero-phone-float {
+            animation: phoneFloat 5.5s ease-in-out infinite;
+            will-change: transform;
+        }
+        .hero-halo {
+            animation: haloPulse 4.5s ease-in-out infinite;
+        }
+        .gradient-text-shimmer {
+            background: linear-gradient(95deg, #ea580c 0%, #f97316 35%, #f59e0b 55%, #ea580c 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 5s ease infinite;
+        }
+
+        /* Shimmer Sweep CTA Button */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -65%;
+            width: 45%;
+            height: 140%;
+            background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+            transform: skewX(-22deg);
+            transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .btn-shimmer:hover::after {
+            left: 130%;
+        }
+
+        /* Scroll-Triggered Reveal System */
+        .reveal, .reveal-left, .reveal-right, .reveal-scale {
+            opacity: 0;
+            transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+        .reveal { transform: translate3d(0, 28px, 0); }
+        .reveal-left { transform: translate3d(-28px, 0, 0); }
+        .reveal-right { transform: translate3d(28px, 0, 0); }
+        .reveal-scale { transform: scale(0.94) translate3d(0, 14px, 0); }
+
+        .reveal.is-visible,
+        .reveal-left.is-visible,
+        .reveal-right.is-visible,
+        .reveal-scale.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-line {
+            transform-origin: center;
+            transform: scaleX(0);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+        }
+        .reveal-line.is-visible {
+            transform: scaleX(1);
+        }
+
+        /* Modern Interactive Showcase & Mockup Polish */
+        .showcase-card {
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease;
+        }
+        .showcase-card:hover {
+            box-shadow: 0 22px 45px -15px rgba(249, 115, 22, 0.14), 0 8px 20px -8px rgba(15, 23, 42, 0.08);
+            border-color: rgba(249, 115, 22, 0.32);
+        }
+        .phone-mockup {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+        .phone-mockup:hover {
+            transform: translateY(-6px) scale(1.015);
+            box-shadow: 0 28px 50px -12px rgba(15, 23, 42, 0.28);
+        }
+        .mini-game-tile {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .mini-game-tile:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 18px -6px rgba(15, 23, 42, 0.25);
+        }
+        .pill-pop {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+        .pill-pop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -6px rgba(249, 115, 22, 0.28);
+        }
+
+        /* Pulsing Live Dot */
+        .live-dot {
+            position: relative;
+            display: inline-flex;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #22c55e;
+        }
+        .live-dot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #22c55e;
+            animation: pingDot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes pingDot {
+            0% { transform: scale(1); opacity: 0.85; }
+            75%, 100% { transform: scale(2.4); opacity: 0; }
+        }
+
+        /* Nav Link Animated Underline */
+        .nav-link-anim {
+            position: relative;
+        }
+        .nav-link-anim::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background: #f97316;
+            border-radius: 9999px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-link-anim:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Respect Reduced Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .hero-stagger, .reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-line {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
 <body class="font-sans antialiased text-gray-800 bg-gray-50">
 
+    <!-- Top Reading Scroll Progress Bar -->
+    <div id="scroll-progress-bar" aria-hidden="true"></div>
+
     <!-- Navbar -->
-    <nav class="fixed w-full z-50 bg-white shadow-md">
+    <nav id="main-nav" class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100/80 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo & Title -->
-                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
-                    <img src="logo.png" alt="Niraj ITI Logo" class="w-12 h-12 rounded-full object-contain bg-white p-1 shadow-sm">
-                    <span class="font-bold text-xl text-gray-900 whitespace-nowrap">Niraj ITI App</span>
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    <img src="logo.png" alt="Niraj ITI Logo" class="w-12 h-12 rounded-full object-contain bg-white p-1 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                    <span class="font-bold text-xl text-gray-900 whitespace-nowrap group-hover:text-primary transition-colors">Niraj ITI App</span>
                 </div>
 
                 <!-- Desktop Menu -->
                 <div class="hidden lg:flex space-x-5 items-center whitespace-nowrap">
-                    <a href="#register" class="text-gray-600 hover:text-primary transition text-sm font-medium">How to Register</a>
-                    <a href="#screens" class="text-gray-600 hover:text-primary transition text-sm font-medium">All Screens</a>
-                    <a href="cbt-test.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">Live CBT Test</a>
-                    <a href="basic-electronics.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">Basic Electronics</a>
-                    <a href="nimi-question-bank.html" class="text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (262 Modules)</a>
-                    <a href="#download" class="bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm">
+                    <a href="#register" class="nav-link-anim text-gray-600 hover:text-primary transition text-sm font-medium">How to Register</a>
+                    <a href="#screens" class="nav-link-anim text-gray-600 hover:text-primary transition text-sm font-medium">All Screens</a>
+                    <a href="cbt-test.html" class="nav-link-anim text-gray-600 hover:text-primary transition text-sm font-medium">Live CBT Test</a>
+                    <a href="basic-electronics.html" class="nav-link-anim text-gray-600 hover:text-primary transition text-sm font-medium">Basic Electronics</a>
+                    <a href="nimi-question-bank.html" class="nav-link-anim text-gray-600 hover:text-primary transition text-sm font-medium">NIMI Bank (262 Modules)</a>
+                    <a href="#download" class="btn-shimmer bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm">
                         <i class="fa-brands fa-android mr-2"></i> Download App
                     </a>
                 </div>
@@ -91,63 +322,73 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100">
-            <a href="#register" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">How to Register</a>
-            <a href="#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">All Screens &amp; Features</a>
-            <a href="cbt-test.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">Live CBT Mock Test</a>
-            <a href="basic-electronics.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">Basic Electronics MCQ &amp; Q&amp;A</a>
-            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary">NIMI Question Bank (262 Modules)</a>
-            <a href="#download" class="block px-4 py-3 text-primary font-bold hover:bg-secondary"><i class="fa-brands fa-android mr-2"></i> Download App</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-md border-t border-gray-100">
+            <a href="#register" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary transition">How to Register</a>
+            <a href="#screens" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary transition">All Screens &amp; Features</a>
+            <a href="cbt-test.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary transition">Live CBT Mock Test</a>
+            <a href="basic-electronics.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary transition">Basic Electronics MCQ &amp; Q&amp;A</a>
+            <a href="nimi-question-bank.html" class="block px-4 py-3 text-gray-600 hover:bg-secondary hover:text-primary transition">NIMI Question Bank (262 Modules)</a>
+            <a href="#download" class="block px-4 py-3 text-primary font-bold hover:bg-secondary transition"><i class="fa-brands fa-android mr-2"></i> Download App</a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-28 pb-16 bg-gradient-to-br from-secondary to-white fade-in">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+    <section class="relative overflow-hidden pt-28 pb-16 bg-gradient-to-br from-secondary via-orange-50/40 to-white">
+        <!-- Ambient Animated Background -->
+        <div class="hero-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-orb-1 absolute -top-20 -left-20 w-72 h-72 rounded-full bg-orange-300/25 blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-orb-2 absolute bottom-0 right-0 w-96 h-96 rounded-full bg-amber-200/25 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
             <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0">
-                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
-                    Aapki ITI Taiyari, <span class="text-primary">Ab Aur Bhi Aasan!</span>
+                <div class="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-orange-200 shadow-sm text-xs font-bold text-primaryDark mb-5" style="--hero-delay: 40ms;">
+                    <span class="live-dot"></span>
+                    <span>v1.2 Live • 262 NIMI Modules &amp; 36 Trades CBT</span>
+                </div>
+                <h1 class="hero-stagger text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-6" style="--hero-delay: 120ms;">
+                    Aapki ITI Taiyari, <span class="gradient-text-shimmer">Ab Aur Bhi Aasan!</span>
                 </h1>
-                <p class="text-lg text-gray-600 mb-8">
+                <p class="hero-stagger text-lg text-gray-600 mb-8" style="--hero-delay: 220ms;">
                     Welcome to Niraj ITI App. Explore trades, take mock tests, read the latest news, play educational games, and get extra study materials—all in one place.
                 </p>
-                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
-                    <a href="https://sanju383.github.io/nirajitiapp/downloads/NirajITIApp.apk" download="NirajITIApp.apk" class="bg-primary text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-primaryDark transition shadow-lg hover:shadow-xl flex items-center justify-center">
+                <div class="hero-stagger flex flex-col sm:flex-row justify-center md:justify-start gap-4" style="--hero-delay: 320ms;">
+                    <a href="https://sanju383.github.io/nirajitiapp/downloads/NirajITIApp.apk" download="NirajITIApp.apk" class="btn-shimmer bg-primary text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-primaryDark transition shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center">
                         <i class="fa-brands fa-android mr-2 text-xl"></i> Download APK (v1.2 &bull; 60.88 MB)
                     </a>
-                    <a href="#screens" class="bg-white text-primary border-2 border-primary px-8 py-3 rounded-full font-bold text-lg hover:bg-secondary transition flex items-center justify-center">
+                    <a href="#screens" class="bg-white text-primary border-2 border-primary px-8 py-3 rounded-full font-bold text-lg hover:bg-secondary hover:-translate-y-0.5 transition shadow-sm hover:shadow-md flex items-center justify-center">
                         View All Screens
                     </a>
                 </div>
-                <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-2.5">
-                    <a href="cbt-test.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                <div class="hero-stagger mt-6 flex flex-wrap justify-center md:justify-start gap-2.5" style="--hero-delay: 420ms;">
+                    <a href="cbt-test.html" class="pill-pop inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm">
                         <i class="fas fa-laptop-code text-primary"></i> Live CBT Test
                     </a>
-                    <a href="nimi-question-bank.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                    <a href="nimi-question-bank.html" class="pill-pop inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm">
                         <i class="fas fa-book-open text-primary"></i> NIMI Bank (262 Modules)
                     </a>
-                    <a href="nimi-question-bank.html?trade=wcs" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                    <a href="nimi-question-bank.html?trade=wcs" class="pill-pop inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm">
                         <i class="fas fa-calculator text-primary"></i> W.C.S (Common • 247 Q)
                     </a>
-                    <a href="nimi-question-bank.html?trade=mmv" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                    <a href="nimi-question-bank.html?trade=mmv" class="pill-pop inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm">
                         <i class="fas fa-car text-primary"></i> MMV (1,021 Q)
                     </a>
-                    <a href="nimi-question-bank.html?trade=draughtsman_civil" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                    <a href="nimi-question-bank.html?trade=draughtsman_civil" class="pill-pop inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm">
                         <i class="fas fa-compass-drafting text-primary"></i> Draughtsman Civil (1,001 Q)
                     </a>
-                    <a href="nimi-question-bank.html?trade=plumber" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                    <a href="nimi-question-bank.html?trade=plumber" class="pill-pop inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm">
                         <i class="fas fa-wrench text-primary"></i> Plumber (500 Q)
                     </a>
-                    <a href="nimi-question-bank.html?trade=copa" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                    <a href="nimi-question-bank.html?trade=copa" class="pill-pop inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm">
                         <i class="fas fa-laptop text-primary"></i> COPA (511 Q)
                     </a>
-                    <a href="basic-electronics.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm transition">
+                    <a href="basic-electronics.html" class="pill-pop inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-xs sm:text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary shadow-sm">
                         <i class="fas fa-microchip text-primary"></i> Basic Electronics (200 MCQs)
                     </a>
                 </div>
             </div>
-            <div class="md:w-1/2 md:pl-8 flex justify-center">
-                <img src="home-screen.png" alt="Niraj ITI App Home" class="w-full max-w-xl drop-shadow-[0_22px_35px_rgba(0,0,0,0.22)] hover:scale-[1.02] transition duration-500 object-contain">
+            <div id="hero-phone-wrap" class="hero-stagger md:w-1/2 md:pl-8 flex justify-center relative" style="--hero-delay: 240ms; perspective: 1000px;">
+                <div class="hero-halo absolute inset-6 rounded-full bg-gradient-to-tr from-orange-400/30 via-amber-300/20 to-indigo-300/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+                <img id="hero-phone-img" src="home-screen.png" alt="Niraj ITI App Home" class="hero-phone-float relative w-full max-w-xl drop-shadow-[0_22px_35px_rgba(0,0,0,0.22)] transition-transform duration-300 object-contain">
             </div>
         </div>
     </section>
@@ -155,14 +396,14 @@
     <!-- Registration & College Info Section -->
     <section id="register" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-14">
+            <div class="text-center mb-14 reveal">
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900">App Me Register Kaise Karein?</h2>
                 <p class="text-gray-600 text-base md:text-lg mt-3 max-w-2xl mx-auto">Registration Instructions &amp; Step-by-Step Guide (English &amp; हिंदी) — Bina kisi jhanjhat ke turant apna account banayein aur padhai shuru karein.</p>
-                <div class="h-1 w-20 bg-primary mx-auto mt-4 rounded"></div>
+                <div class="h-1 w-20 bg-primary mx-auto mt-4 rounded reveal-line"></div>
             </div>
 
             <!-- Screen 1: Registration Instructions / पंजीकरण सूचना -->
-            <div class="mb-20 bg-gradient-to-br from-indigo-50/70 via-white to-orange-50/60 border border-indigo-100 rounded-3xl p-6 md:p-10 shadow-sm">
+            <div class="showcase-card reveal mb-20 bg-gradient-to-br from-indigo-50/70 via-white to-orange-50/60 border border-indigo-100 rounded-3xl p-6 md:p-10 shadow-sm">
                 <div class="flex flex-col lg:flex-row items-start gap-10">
                     <!-- Notice Details (English + Hindi) -->
                     <div class="lg:w-7/12 space-y-6">
@@ -240,7 +481,7 @@
 
                     <!-- Enhanced First Screen Screenshot -->
                     <div class="lg:w-5/12 w-full flex flex-col items-center lg:sticky lg:top-24">
-                        <img src="register-notice-screen.png" alt="Niraj ITI App Registration Instructions Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                        <img src="register-notice-screen.png" alt="Niraj ITI App Registration Instructions Screen" class="reveal-scale w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
                         <span class="mt-2 text-sm font-medium text-gray-500">First Screen: Registration Instructions / पंजीकरण सूचना</span>
                     </div>
                 </div>
@@ -250,7 +491,7 @@
             <div class="flex flex-col lg:flex-row items-start gap-12 mb-16">
                 <!-- Enhanced Registration Screen Screenshot -->
                 <div class="lg:w-5/12 w-full flex flex-col items-center lg:sticky lg:top-24">
-                    <img src="register-screen.png" alt="Niraj ITI App Registration Screen" class="w-full max-w-[340px] object-contain hover:scale-[1.02] transition duration-300">
+                    <img src="register-screen.png" alt="Niraj ITI App Registration Screen" class="reveal-scale w-full max-w-[340px] object-contain hover:scale-[1.02] transition duration-300">
                     <span class="mt-2 text-sm font-medium text-gray-500">Registration Screen (Photo, Basic Details, OTP &amp; Password)</span>
                 </div>
 
@@ -267,7 +508,7 @@
                     </div>
 
                     <!-- English Step-by-Step Guide -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-7 space-y-5">
+                    <div class="reveal-right showcase-card bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-7 space-y-5">
                         <h4 class="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2.5">
                             <span class="px-3 py-1 text-xs md:text-sm font-bold uppercase bg-indigo-600 text-white rounded-full">English</span>
                             How to Register — Step by Step
@@ -307,7 +548,7 @@
                     </div>
 
                     <!-- Hindi Step-by-Step Guide -->
-                    <div class="bg-orange-50/70 border border-orange-200 rounded-2xl p-6 md:p-7 space-y-5">
+                    <div class="reveal-right showcase-card bg-orange-50/70 border border-orange-200 rounded-2xl p-6 md:p-7 space-y-5" style="--reveal-delay: 100ms;">
                         <h4 class="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2.5">
                             <span class="px-3 py-1 text-xs md:text-sm font-bold bg-primary text-white rounded-full">हिंदी</span>
                             रजिस्ट्रेशन कैसे करें — चरण-दर-चरण (Step by Step)
@@ -349,7 +590,7 @@
             </div>
 
             <!-- Step 2 Overview Card: College & Category Info -->
-            <div class="bg-gradient-to-r from-secondary via-white to-secondary border border-orange-200 rounded-3xl p-6 md:p-8 shadow-sm">
+            <div class="reveal showcase-card bg-gradient-to-r from-secondary via-white to-secondary border border-orange-200 rounded-3xl p-6 md:p-8 shadow-sm">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                     <div class="space-y-3 md:w-2/3">
                         <div class="flex items-center gap-3">
@@ -364,15 +605,15 @@
                         </p>
                     </div>
                     <div class="md:w-1/3 w-full grid grid-cols-1 gap-2.5 text-sm font-semibold">
-                        <div class="bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
+                        <div class="pill-pop bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
                             <i class="fas fa-user-graduate text-primary text-lg"></i>
                             <span>Present ITI Student (10 Fields + Teacher Verification)</span>
                         </div>
-                        <div class="bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
+                        <div class="pill-pop bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
                             <i class="fas fa-chalkboard-teacher text-indigo-600 text-lg"></i>
                             <span>ITI Trade Class Teacher (College, Trade &amp; Multi-Units)</span>
                         </div>
-                        <div class="bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
+                        <div class="pill-pop bg-white border border-orange-100 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
                             <i class="fas fa-award text-emerald-600 text-lg"></i>
                             <span>Passout Ya Other (Direct Access)</span>
                         </div>
@@ -385,16 +626,16 @@
     <!-- Detailed App Screens Showcase -->
     <section id="screens" class="pt-16 pb-10 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16 reveal">
                 <h2 class="text-3xl font-bold text-gray-900">Humare App ke Sabhi Screens & Features</h2>
                 <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Niraj ITI App ke andar kya-kya features hain, aaiye sabhi screens ko detail me samajhte hain.</p>
-                <div class="h-1 w-20 bg-primary mx-auto mt-4 rounded"></div>
+                <div class="h-1 w-20 bg-primary mx-auto mt-4 rounded reveal-line"></div>
             </div>
 
             <!-- 1. Home / Dashboard Screen -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <div class="lg:w-5/12 w-full flex flex-col items-center">
-                    <img src="dashboard-screen.png" alt="Niraj ITI App Home Dashboard Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <img src="dashboard-screen.png" alt="Niraj ITI App Home Dashboard Screen" class="reveal-scale w-full max-w-[330px] object-contain hover:scale-[1.03] transition duration-300">
                     <span class="mt-2 text-sm font-medium text-gray-500">Home / Dashboard Screen</span>
                 </div>
                 <div class="lg:w-7/12 w-full space-y-5">
@@ -476,7 +717,7 @@
             </div>
 
             <!-- 2. Trade Screen -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <div class="lg:w-7/12 w-full order-2 lg:order-1 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
@@ -554,15 +795,15 @@
                     </div>
                 </div>
                 <div class="lg:w-5/12 w-full order-1 lg:order-2 flex flex-col items-center">
-                    <img src="trade-screen.png" alt="Niraj ITI App Trade Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <img src="trade-screen.png" alt="Niraj ITI App Trade Screen" class="reveal-scale w-full max-w-[330px] object-contain hover:scale-[1.03] transition duration-300">
                     <span class="mt-2 text-sm font-medium text-gray-500">Trade Screen (1st/2nd Year, Subjects &amp; Study Material)</span>
                 </div>
             </div>
 
             <!-- 3. W.C.S Subject Material Screen (Photo, Video, PDF, Link) -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <div class="lg:w-5/12 w-full flex flex-col items-center">
-                    <img src="wcs-material-screen.png" alt="Niraj ITI App W.C.S Subject Material Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <img src="wcs-material-screen.png" alt="Niraj ITI App W.C.S Subject Material Screen" class="reveal-scale w-full max-w-[330px] object-contain hover:scale-[1.03] transition duration-300">
                     <span class="mt-2 text-sm font-medium text-gray-500">W.C.S Subject Screen (All, Photo, Video, PDF &amp; Link)</span>
                 </div>
                 <div class="lg:w-7/12 w-full space-y-5">
@@ -636,7 +877,7 @@
             </div>
 
             <!-- 4. CBT Test & Mock Quiz Screen -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <div class="lg:w-7/12 w-full order-2 lg:order-1 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
@@ -706,7 +947,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <a href="cbt-test.html" class="inline-flex items-center justify-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full font-bold text-base hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <a href="cbt-test.html" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full font-bold text-base hover:bg-primaryDark transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                             <i class="fas fa-play-circle text-lg"></i> Start Test
                         </a>
                     </div>
@@ -739,9 +980,9 @@
             </div>
 
             <!-- 5. Chat & Community Messages Screen -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <div class="lg:w-5/12 w-full flex flex-col items-center">
-                    <img src="chat-screen.png" alt="Niraj ITI App Chat Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <img src="chat-screen.png" alt="Niraj ITI App Chat Screen" class="reveal-scale w-full max-w-[330px] object-contain hover:scale-[1.03] transition duration-300">
                     <span class="mt-2 text-sm font-medium text-gray-500">Chat Screen (Messages, Trade Groups &amp; Mentors)</span>
                 </div>
                 <div class="lg:w-7/12 w-full space-y-5">
@@ -815,9 +1056,9 @@
             </div>
 
             <!-- 6. Your Site (Saved Sites & Web Portals) Screen -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <div class="lg:w-5/12 w-full flex flex-col items-center">
-                    <img src="view-site-screen.png" alt="Niraj ITI App View Saved Sites Screen" class="w-full max-w-[330px] object-contain hover:scale-[1.02] transition duration-300">
+                    <img src="view-site-screen.png" alt="Niraj ITI App View Saved Sites Screen" class="reveal-scale w-full max-w-[330px] object-contain hover:scale-[1.03] transition duration-300">
                     <span class="mt-2 text-sm font-medium text-gray-500">Your Site Screen (Official Portals &amp; Saved Links)</span>
                 </div>
                 <div class="lg:w-7/12 w-full space-y-5">
@@ -891,7 +1132,7 @@
             </div>
 
             <!-- 7. H-News & Updates Screen -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <div class="lg:w-7/12 w-full order-2 lg:order-1 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
@@ -963,7 +1204,7 @@
 
                 <!-- Realistic H-News Phone UI Mockup -->
                 <div class="lg:w-5/12 w-full order-1 lg:order-2 flex flex-col items-center">
-                    <div class="w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-gray-50 shadow-2xl overflow-hidden">
+                    <div class="phone-mockup reveal-scale w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-gray-50 shadow-2xl overflow-hidden">
                         <!-- Status Bar -->
                         <div class="bg-white px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-bold text-gray-800">
                             <span>9:41</span>
@@ -1038,10 +1279,10 @@
             </div>
 
             <!-- 8. Extra Material Screen -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 mb-20 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <!-- Realistic Extra Material Phone UI Mockup -->
                 <div class="lg:w-5/12 w-full flex flex-col items-center">
-                    <div class="w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-slate-50 shadow-2xl overflow-hidden">
+                    <div class="phone-mockup reveal-scale w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-slate-50 shadow-2xl overflow-hidden">
                         <!-- Status Bar -->
                         <div class="bg-indigo-50 px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-bold text-gray-800">
                             <span>9:41</span>
@@ -1183,7 +1424,7 @@
             </div>
 
             <!-- 9. Fun Learning Games Screen -->
-            <div class="flex flex-col lg:flex-row items-center gap-10 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal flex flex-col lg:flex-row items-center gap-10 bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-200">
                 <div class="lg:w-7/12 w-full order-2 lg:order-1 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <h3 class="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2.5">
@@ -1255,7 +1496,7 @@
 
                 <!-- Realistic Fun Learning Games Phone UI Mockup -->
                 <div class="lg:w-5/12 w-full order-1 lg:order-2 flex flex-col items-center">
-                    <div class="w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-slate-50 shadow-2xl overflow-hidden">
+                    <div class="phone-mockup reveal-scale w-full max-w-[320px] rounded-[2.2rem] border-[6px] border-gray-900 bg-slate-50 shadow-2xl overflow-hidden">
                         <!-- Status Bar -->
                         <div class="bg-indigo-950 px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-bold text-white">
                             <span>9:41</span>
@@ -1290,35 +1531,35 @@
                         <div class="p-3 space-y-2.5">
                             <div class="flex items-center justify-between text-[11px] font-extrabold text-gray-800">
                                 <span>🎮 Choose Mini Game</span>
-                                <span class="text-indigo-600">6 Games Active</span>
+                                <span class="text-indigo-600 inline-flex items-center gap-1.5"><span class="live-dot"></span>6 Games Active</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2 text-white">
-                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-orange-500 to-amber-500 shadow-sm">
+                                <div class="mini-game-tile rounded-xl p-2.5 bg-gradient-to-br from-orange-500 to-amber-500 shadow-sm cursor-pointer">
                                     <div class="flex justify-between items-center mb-1"><i class="fas fa-bolt text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">HOT</span></div>
                                     <div class="text-[11px] font-extrabold leading-tight">Rapid Fire Blitz</div>
                                     <div class="text-[9px] text-orange-100 mt-0.5">+50 Coins</div>
                                 </div>
-                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-indigo-600 to-blue-500 shadow-sm">
+                                <div class="mini-game-tile rounded-xl p-2.5 bg-gradient-to-br from-indigo-600 to-blue-500 shadow-sm cursor-pointer">
                                     <div class="flex justify-between items-center mb-1"><i class="fas fa-plug text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">PUZZLE</span></div>
                                     <div class="text-[11px] font-extrabold leading-tight">Circuit Connect</div>
                                     <div class="text-[9px] text-blue-100 mt-0.5">+75 Coins</div>
                                 </div>
-                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-teal-600 to-green-500 shadow-sm">
+                                <div class="mini-game-tile rounded-xl p-2.5 bg-gradient-to-br from-teal-600 to-green-500 shadow-sm cursor-pointer">
                                     <div class="flex justify-between items-center mb-1"><i class="fas fa-tools text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">POPULAR</span></div>
                                     <div class="text-[11px] font-extrabold leading-tight">Symbol Matcher</div>
                                     <div class="text-[9px] text-green-100 mt-0.5">+40 Coins</div>
                                 </div>
-                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-purple-600 to-pink-500 shadow-sm">
+                                <div class="mini-game-tile rounded-xl p-2.5 bg-gradient-to-br from-purple-600 to-pink-500 shadow-sm cursor-pointer">
                                     <div class="flex justify-between items-center mb-1"><i class="fas fa-brain text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">FUN</span></div>
                                     <div class="text-[11px] font-extrabold leading-tight">True / False</div>
                                     <div class="text-[9px] text-pink-100 mt-0.5">+30 Coins</div>
                                 </div>
-                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-violet-700 to-purple-500 shadow-sm">
+                                <div class="mini-game-tile rounded-xl p-2.5 bg-gradient-to-br from-violet-700 to-purple-500 shadow-sm cursor-pointer">
                                     <div class="flex justify-between items-center mb-1"><i class="fas fa-th text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">NEW</span></div>
                                     <div class="text-[11px] font-extrabold leading-tight">Tic Tac Toe</div>
                                     <div class="text-[9px] text-purple-100 mt-0.5">+40 Coins</div>
                                 </div>
-                                <div class="rounded-xl p-2.5 bg-gradient-to-br from-rose-600 to-pink-500 shadow-sm">
+                                <div class="mini-game-tile rounded-xl p-2.5 bg-gradient-to-br from-rose-600 to-pink-500 shadow-sm cursor-pointer">
                                     <div class="flex justify-between items-center mb-1"><i class="fas fa-braille text-xs"></i><span class="text-[8px] font-bold bg-white/25 px-1.5 py-0.5 rounded-full">NEW</span></div>
                                     <div class="text-[11px] font-extrabold leading-tight">Bubble Tubs</div>
                                     <div class="text-[9px] text-rose-100 mt-0.5">+60 Coins</div>
@@ -1344,7 +1585,7 @@
     <!-- Website Visitor Stats (Only Home Page) -->
     <section id="visitor-stats" class="pt-2 pb-14 bg-gray-50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200">
+            <div class="showcase-card reveal bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
                     <div class="flex items-center gap-2.5">
                         <span class="w-9 h-9 rounded-xl bg-secondary text-primary flex items-center justify-center text-base">
@@ -1356,30 +1597,30 @@
                         </div>
                     </div>
                     <span class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-secondary border border-orange-200 text-primaryDark text-xs font-bold">
-                        <i class="fas fa-home"></i> Home Page Stats
+                        <span class="live-dot"></span> Home Page Stats
                     </span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <!-- 1. All-Time Unique Visitors (No Repeats) -->
-                    <div class="rounded-2xl bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 p-4 sm:p-5 flex items-center gap-4">
+                    <div class="pill-pop rounded-2xl bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 p-4 sm:p-5 flex items-center gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">
                             <i class="fas fa-users"></i>
                         </div>
                         <div class="min-w-0">
                             <div class="text-xs font-bold uppercase tracking-wide text-indigo-700">User</div>
-                            <div id="stat-unique-visitors" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div id="stat-unique-visitors" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-0.5 tabular-nums">--</div>
                         </div>
                     </div>
 
                     <!-- 2. Last 7 Days Visits (Repeat Included) -->
-                    <div class="rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 p-4 sm:p-5 flex items-center gap-4">
+                    <div class="pill-pop rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100 p-4 sm:p-5 flex items-center gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-secondary text-primary flex items-center justify-center text-xl shrink-0">
                             <i class="fas fa-calendar-week"></i>
                         </div>
                         <div class="min-w-0">
                             <div class="text-xs font-bold uppercase tracking-wide text-primaryDark">Last 7 Days Visits</div>
-                            <div id="stat-week-visits" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div id="stat-week-visits" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-0.5 tabular-nums">--</div>
                         </div>
                     </div>
                 </div>
@@ -1388,12 +1629,14 @@
     </section>
 
     <!-- Download CTA -->
-    <section id="download" class="py-16 bg-primary text-white text-center">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="download" class="relative overflow-hidden py-16 bg-gradient-to-br from-primary via-orange-500 to-primaryDark text-white text-center">
+        <div class="hero-orb-1 absolute -top-24 -left-16 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-orb-2 absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-amber-300/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <h2 class="text-3xl md:text-4xl font-bold mb-6">Apni ITI ki taiyari aaj hi shuru karein!</h2>
             <p class="text-lg text-orange-100 mb-8">Niraj ITI App download karein aur upar diye gaye sabhi modern features aur screens ka faida uthayein. Bilkul free aur easy to use!</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://sanju383.github.io/nirajitiapp/downloads/NirajITIApp.apk" download="NirajITIApp.apk" class="bg-white text-primary px-10 py-4 rounded-full font-bold text-xl hover:bg-gray-100 transition shadow-xl transform hover:scale-105 inline-flex items-center justify-center">
+                <a href="https://sanju383.github.io/nirajitiapp/downloads/NirajITIApp.apk" download="NirajITIApp.apk" class="btn-shimmer bg-white text-primary px-10 py-4 rounded-full font-bold text-xl hover:bg-gray-100 transition shadow-xl transform hover:scale-105 inline-flex items-center justify-center">
                     <i class="fa-brands fa-android mr-3 text-2xl"></i> Download APK Now (v1.2 &bull; 60.88 MB)
                 </a>
                 <button type="button" onclick="openInfoModal('download')" class="border-2 border-white/80 text-white px-6 py-3.5 rounded-full font-semibold text-base hover:bg-white/10 transition inline-flex items-center justify-center">
@@ -1410,7 +1653,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
 
             <!-- About -->
-            <div>
+            <div class="reveal" style="--reveal-delay: 0ms;">
                 <div class="flex items-center gap-3 mb-4">
                     <img src="logo.png" alt="Niraj ITI Logo" class="w-10 h-10 rounded-full object-contain bg-white p-1">
                     <span class="font-bold text-xl text-white">Niraj ITI App</span>
@@ -1421,7 +1664,7 @@
             </div>
 
             <!-- Quick Links -->
-            <div>
+            <div class="reveal" style="--reveal-delay: 100ms;">
                 <h3 class="text-lg font-bold text-white mb-4">Important Links</h3>
                 <ul class="space-y-2 text-sm">
                     <li><a href="cbt-test.html" class="hover:text-primary transition">Live CBT Mock Test</a></li>
@@ -1434,7 +1677,7 @@
             </div>
 
             <!-- Contact -->
-            <div>
+            <div class="reveal" style="--reveal-delay: 200ms;">
                 <h3 class="text-lg font-bold text-white mb-4">Contact Us</h3>
                 <ul class="space-y-3 text-sm">
                     <li class="flex items-center">
@@ -1456,7 +1699,7 @@
 
     <!-- Info / Download / Policy Modal -->
     <div id="site-info-modal" onclick="closeInfoModal()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
-        <div class="relative max-w-lg w-full bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-gray-100" onclick="event.stopPropagation()">
+        <div class="modal-pop relative max-w-lg w-full bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-gray-100" onclick="event.stopPropagation()">
             <button type="button" onclick="closeInfoModal()" aria-label="Close dialog" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-primary flex items-center justify-center transition">
                 <i class="fas fa-times"></i>
             </button>
@@ -1500,14 +1743,18 @@
 
             if (lang === 'hi') {
                 enBox.classList.add('hidden');
-                hiBox.classList.remove('hidden');
+                hiBox.classList.remove('hidden', 'lang-fade');
+                void hiBox.offsetWidth;
+                hiBox.classList.add('lang-fade');
                 btnHi.classList.add(...activeClasses);
                 btnHi.classList.remove(...inactiveClasses);
                 btnEn.classList.remove(...activeClasses);
                 btnEn.classList.add(...inactiveClasses);
             } else {
                 hiBox.classList.add('hidden');
-                enBox.classList.remove('hidden');
+                enBox.classList.remove('hidden', 'lang-fade');
+                void enBox.offsetWidth;
+                enBox.classList.add('lang-fade');
                 btnEn.classList.add(...activeClasses);
                 btnEn.classList.remove(...inactiveClasses);
                 btnHi.classList.remove(...activeClasses);
@@ -1886,6 +2133,64 @@
                 return typeof data.value === 'number' ? data.value : 0;
             }
 
+            const statsSection = document.getElementById('visitor-stats');
+            let statsVisible = false;
+            const pendingCounts = { unique: null, week: null };
+            const animatedFlags = { unique: false, week: false };
+
+            function animateCountUp(el, target) {
+                const n = Number(target);
+                if (!Number.isFinite(n) || n < 0) {
+                    el.textContent = '--';
+                    return;
+                }
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    el.textContent = formatCount(n);
+                    return;
+                }
+                const duration = 900;
+                const start = performance.now();
+                function step(now) {
+                    const progress = Math.min(1, (now - start) / duration);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(n * eased);
+                    el.textContent = formatCount(current);
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        el.textContent = formatCount(n);
+                    }
+                }
+                requestAnimationFrame(step);
+            }
+
+            function renderOrAnimateStats() {
+                if (!statsVisible) return;
+                if (pendingCounts.unique !== null && !animatedFlags.unique) {
+                    animatedFlags.unique = true;
+                    animateCountUp(elUnique, pendingCounts.unique);
+                }
+                if (pendingCounts.week !== null && !animatedFlags.week) {
+                    animatedFlags.week = true;
+                    animateCountUp(elWeek, pendingCounts.week);
+                }
+            }
+
+            if (statsSection && 'IntersectionObserver' in window) {
+                const statsObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            statsVisible = true;
+                            renderOrAnimateStats();
+                            statsObserver.disconnect();
+                        }
+                    });
+                }, { threshold: 0.2 });
+                statsObserver.observe(statsSection);
+            } else {
+                statsVisible = true;
+            }
+
             // 1. All-Time Unique Visitors (counted strictly once per user/browser)
             async function loadUniqueVisitors() {
                 try {
@@ -1894,7 +2199,9 @@
                     if (!alreadyCounted) {
                         safeSetStorage(UNIQUE_STORAGE_KEY, '1');
                     }
-                    elUnique.textContent = formatCount(val);
+                    pendingCounts.unique = val;
+                    if (statsVisible) renderOrAnimateStats();
+                    else elUnique.textContent = formatCount(val);
                 } catch (e) {
                     elUnique.textContent = '--';
                 }
@@ -1910,7 +2217,9 @@
                     }
                     const counts = await Promise.all(requests);
                     const total7Days = counts.reduce((sum, v) => sum + (Number(v) || 0), 0);
-                    elWeek.textContent = formatCount(total7Days);
+                    pendingCounts.week = total7Days;
+                    if (statsVisible) renderOrAnimateStats();
+                    else elWeek.textContent = formatCount(total7Days);
                 } catch (e) {
                     elWeek.textContent = '--';
                 }
@@ -1918,6 +2227,80 @@
 
             loadUniqueVisitors();
             loadLast7DaysVisits();
+        })();
+
+        // Modern Scroll Progress Bar, Navbar Depth, Reveal Observer & Hero Phone Tilt
+        (function initModernAnimations() {
+            const progressBar = document.getElementById('scroll-progress-bar');
+            const nav = document.getElementById('main-nav');
+            let scrollTicking = false;
+
+            function updateScrollUI() {
+                scrollTicking = false;
+                const scrollTop = window.scrollY || window.pageYOffset || 0;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+                if (progressBar) {
+                    progressBar.style.transform = `scaleX(${progress})`;
+                }
+                if (nav) {
+                    if (scrollTop > 20) {
+                        nav.classList.add('shadow-md', 'bg-white/95');
+                        nav.classList.remove('shadow-sm', 'bg-white/90');
+                    } else {
+                        nav.classList.remove('shadow-md', 'bg-white/95');
+                        nav.classList.add('shadow-sm', 'bg-white/90');
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    scrollTicking = true;
+                    requestAnimationFrame(updateScrollUI);
+                }
+            }, { passive: true });
+            updateScrollUI();
+
+            // IntersectionObserver for Scroll-Triggered Reveals
+            const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-line');
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (prefersReduced || !('IntersectionObserver' in window)) {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+            } else {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.08,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+
+                revealEls.forEach(el => revealObserver.observe(el));
+            }
+
+            // Subtle 3D Tilt on Hero Phone Image (Desktop Fine Pointer Only)
+            const phoneWrap = document.getElementById('hero-phone-wrap');
+            const phoneImg = document.getElementById('hero-phone-img');
+            if (!prefersReduced && phoneWrap && phoneImg && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+                phoneWrap.addEventListener('mousemove', (e) => {
+                    const rect = phoneWrap.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    phoneImg.style.animationPlayState = 'paused';
+                    phoneImg.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg) scale(1.02)`;
+                });
+                phoneWrap.addEventListener('mouseleave', () => {
+                    phoneImg.style.transform = '';
+                    phoneImg.style.animationPlayState = 'running';
+                });
+            }
         })();
     </script>
 </body>
